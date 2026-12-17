@@ -52,7 +52,7 @@ $tokens = AntiSpamGate::generateFormTokens();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Authentication Required — Mzito Business Hub</title>
-<?= mbh_head_meta_tags('Admin Sign In — Mzito Business Hub', 'Mzito Business Hub — Verified Alumni Business Directory of Strathmore University.', '/admin/login.php') ?>
+<?= mbh_head_meta_tags('Admin Sign In — Mzito Business Hub', 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/admin/login.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>

@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Mzito Business Hub — Strathmore University Alumni Business Directory",
+  "name": "Mzito Business Hub — BCom Entrepreneurship (Mzito Case Study)",
   "short_name": "Mzito Hub",
-  "description": "Discover, map, and book verified businesses owned by alumni of Strathmore University.",
+  "description": "Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -38,7 +38,7 @@
     {
       "name": "Search Directory",
       "short_name": "Search",
-      "description": "Search verified Strathmore businesses by keyword or specialty",
+      "description": "Search businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study",
       "url": "/?source=pwa#search-q",
       "icons": [
         {
@@ -62,9 +62,9 @@
       ]
     },
     {
-      "name": "Strathmore Alumni Perks",
+      "name": "Mzito Cohort Perks",
       "short_name": "Perks",
-      "description": "View businesses offering exclusive Strathmore University alumni perks",
+      "description": "View businesses offering exclusive Mzito Case Study student & cohort perks",
       "url": "/?source=pwa&filter=has_perk",
       "icons": [
         {
@@ -77,7 +77,7 @@
     {
       "name": "List Your Business",
       "short_name": "List Business",
-      "description": "Submit a verified Strathmore University alumni business",
+      "description": "Submit a business owned by a BCom Entrepreneurship student affiliated with the Mzito Case Study",
       "url": "/submit.php?source=pwa",
       "icons": [
         {

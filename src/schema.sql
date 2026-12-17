@@ -27,8 +27,8 @@ CREATE TABLE IF NOT EXISTS businesses (
     tagline VARCHAR(180) NOT NULL,
     description TEXT NOT NULL,
 
-    -- Strathmore Affiliation Badge ONLY (No Cohort/Referee, Programme, or Student Number EVER stored here)
-    school_badge VARCHAR(24) NOT NULL DEFAULT 'SU',
+    -- BCom Entrepreneurship / Mzito Case Study Cohort Badge ONLY (No Group/Referee, Track, or Student Number EVER stored here)
+    school_badge VARCHAR(24) NOT NULL DEFAULT 'MZITO',
 
     -- Founder / Co-Founder Attribution (Opt-in display)
     founder_role ENUM('none', 'founder', 'co_founder') NOT NULL DEFAULT 'none',
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS businesses (
 -- Supports prototype mode (graduation year + cohort/referee) and future strict mode (school + programme + student number)
 CREATE TABLE IF NOT EXISTS business_vetting_queue (
     business_id INT UNSIGNED PRIMARY KEY,
-    school_code VARCHAR(24) NOT NULL DEFAULT 'SU',
+    school_code VARCHAR(24) NOT NULL DEFAULT 'MZITO',
     house_name VARCHAR(120) NOT NULL DEFAULT '',
     programme_name VARCHAR(120) NULL DEFAULT NULL,
     year_left SMALLINT UNSIGNED NOT NULL,

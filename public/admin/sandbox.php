@@ -176,7 +176,7 @@ $sqlitePath = Database::env('DB_SQLITE_PATH', 'storage/preprod.sqlite');
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($tokens['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
           <input type="hidden" name="sandbox_action" value="seed_dummies">
           <strong style="color:#065F46;display:block;margin-bottom:0.3rem;">➕ Seed Dummy Test Listings</strong>
-          <p style="margin:0 0 0.75rem 0;font-size:0.8rem;color:#374151;">Adds 3 approved + 2 pending Strathmore alumni demo listings (with Maps pin URLs, Plus Codes, regulated LSK badge, diaspora state, and vetting queue records).</p>
+          <p style="margin:0 0 0.75rem 0;font-size:0.8rem;color:#374151;">Adds 3 approved + 2 pending BCom Entrepreneurship (Mzito Case Study) demo listings (with Maps pin URLs, Plus Codes, regulated LSK badge, diaspora state, and vetting queue records).</p>
           <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;">Seed 5 Dummy Listings</button>
         </form>
 

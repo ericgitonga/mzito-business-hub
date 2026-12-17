@@ -148,7 +148,7 @@ $tokens = AntiSpamGate::generateFormTokens();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Businesses — Mzito Business Hub Owner Portal</title>
-<?= mbh_head_meta_tags('My Businesses — Mzito Business Hub Owner Portal', 'Manage and update your verified Strathmore alumni business listings.', '/owner/index.php') ?>
+<?= mbh_head_meta_tags('My Businesses — Mzito Business Hub Owner Portal', 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/owner/index.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>
@@ -287,13 +287,13 @@ $tokens = AntiSpamGate::generateFormTokens();
         <?php endif; ?>
       </div>
       <p style="margin:0 0 0.9rem 0;font-size:0.82rem;color:#4B5563;line-height:1.5;">
-        You can recommend and vouch for alumni businesses across the directory. To prevent fake endorsements, recommendations are restricted to verified Strathmore alumni. <strong>Your Chapter / Cohort or Referee detail is confidential and used strictly for identity grounding — it is never displayed publicly on recommendations.</strong>
+        You can recommend and vouch for student ventures across the directory. To prevent fake endorsements, recommendations are restricted to verified BCom Entrepreneurship (Mzito Case Study) members. <strong>Your Case Study Group / Stream or Referee detail is confidential and used strictly for identity grounding — it is never displayed publicly on recommendations.</strong>
       </p>
       <form method="POST" action="/owner/index.php" data-testid="owner-alumni-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.85rem;align-items:end;">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($tokens['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="action" value="update_alumni_profile">
         <div>
-          <label style="font-weight:700;font-size:0.8rem;display:block;margin-bottom:0.25rem;">Strathmore School / Institute</label>
+          <label style="font-weight:700;font-size:0.8rem;display:block;margin-bottom:0.25rem;">BCom Entrepreneurship Cohort / Level</label>
           <select name="alumni_school" id="owner-alumni-school" class="input-control" style="background:#fff;">
             <?php
               $currentSchool = ($alumniProfile && !empty($alumniProfile['school'])) ? $alumniProfile['school'] : \MzitoBusinessHub\Config\StrathmoreSchools::DEFAULT_SCHOOL;
@@ -306,8 +306,8 @@ $tokens = AntiSpamGate::generateFormTokens();
           </select>
         </div>
         <div>
-          <label style="font-weight:700;font-size:0.8rem;display:block;margin-bottom:0.25rem;">Alumni Chapter / Cohort or Referee (Confidential)</label>
-          <input type="text" name="alumni_house" id="owner-alumni-house" list="owner-su-chapters" maxlength="120" class="input-control" required style="background:#fff;" value="<?= htmlspecialchars((string)($alumniProfile['house'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. Class of 2016 Group or Ref: Jane Wanjiku">
+          <label style="font-weight:700;font-size:0.8rem;display:block;margin-bottom:0.25rem;">Mzito Case Study Group / Stream or Referee (Confidential)</label>
+          <input type="text" name="alumni_house" id="owner-alumni-house" list="owner-su-chapters" maxlength="120" class="input-control" required style="background:#fff;" value="<?= htmlspecialchars((string)($alumniProfile['house'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. Mzito Case Study Group 2 or Class Rep">
           <datalist id="owner-su-chapters">
             <?php foreach (\MzitoBusinessHub\Config\StrathmoreSchools::SUGGESTED_CHAPTERS as $chap): ?>
               <option value="<?= htmlspecialchars($chap, ENT_QUOTES, 'UTF-8') ?>"></option>
@@ -315,8 +315,8 @@ $tokens = AntiSpamGate::generateFormTokens();
           </datalist>
         </div>
         <div>
-          <label style="font-weight:700;font-size:0.8rem;display:block;margin-bottom:0.25rem;">Graduation Year / Cohort</label>
-          <input type="number" name="alumni_year" min="<?= \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= (int)date('Y') + 1 ?>" class="input-control" value="<?= $alumniProfile && !empty($alumniProfile['year']) ? (int)$alumniProfile['year'] : '' ?>" placeholder="e.g. 2016">
+          <label style="font-weight:700;font-size:0.8rem;display:block;margin-bottom:0.25rem;">Cohort / Expected Graduation Year</label>
+          <input type="number" name="alumni_year" min="<?= \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= \MzitoBusinessHub\Config\StrathmoreSchools::maxGraduationYear() ?>" class="input-control" value="<?= $alumniProfile && !empty($alumniProfile['year']) ? (int)$alumniProfile['year'] : '' ?>" placeholder="e.g. 2027">
         </div>
         <div>
           <button type="submit" data-testid="owner-save-alumni-btn" class="btn btn-green" style="width:100%;justify-content:center;">

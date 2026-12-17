@@ -59,10 +59,10 @@ function assertTrue(bool $cond, string $label): void
 
 $pdo = Database::getConnection();
 
-// 1. Verify Confirmed Strathmore University Schools & Prototype/Strict Vetting Rules
-assertTrue(count(StrathmoreSchools::SCHOOLS) === 10, 'StrathmoreSchools defines all 10 confirmed Strathmore schools/institutes');
-assertTrue(isset(StrathmoreSchools::SCHOOLS['SBS']) && isset(StrathmoreSchools::SCHOOLS['SCES']) && isset(StrathmoreSchools::SCHOOLS['SLS']), 'StrathmoreSchools includes SBS, SCES, and SLS');
-assertTrue(StrathmoreSchools::validateVettingFields('SU', 'Class of 2016 Alumni Group', 2016, '') === [], 'Prototype mode accepts graduation year + chapter/referee with optional student number');
+// 1. Verify Confirmed BCom Entrepreneurship (Mzito Case Study) Cohorts & Prototype/Strict Vetting Rules
+assertTrue(count(StrathmoreSchools::SCHOOLS) === 7, 'StrathmoreSchools defines all 7 BCom Entrepreneurship / Mzito Case Study cohorts');
+assertTrue(isset(StrathmoreSchools::SCHOOLS['MZITO']) && isset(StrathmoreSchools::SCHOOLS['BCOM-Y4']) && isset(StrathmoreSchools::SCHOOLS['BCOM-ALUM']), 'StrathmoreSchools includes MZITO, BCOM-Y4, and BCOM-ALUM');
+assertTrue(StrathmoreSchools::validateVettingFields('MZITO', 'Mzito Case Study — Group 2', 2028, '') === [], 'Prototype mode accepts active student future graduation year + Mzito group/referee with optional student number');
 
 // 2. Verify 2-Level Taxonomy & Synonym Expansion
 $tree = CategoryMatcher::getTaxonomyTree($pdo);
@@ -222,12 +222,12 @@ assertTrue(AdminAuth::verifyCredentials('test_admin_token_secret_12345'), 'Admin
 // 9. Verify Ticket #13: VettingPurger::enforceRetentionCeilings (>30-day storage limitation purge)
 $pdo->exec("
     INSERT INTO businesses (name, slug, tagline, description, school_badge, sector_id, specialty_id, service_mode, city_county, operating_hours_json, phone_primary, status)
-    VALUES ('Stale Pending Biz', 'stale-pending-biz', 'Tagline', 'Desc', 'SLS', 1, 2, 'physical', 'Nairobi', '{}', '+254700999888', 'pending')
+    VALUES ('Stale Pending Biz', 'stale-pending-biz', 'Tagline', 'Desc', 'BCOM-ALUM', 1, 2, 'physical', 'Nairobi', '{}', '+254700999888', 'pending')
 ");
 $staleBizId = (int)$pdo->lastInsertId();
 $pdo->prepare("
     INSERT INTO business_vetting_queue (business_id, school_code, house_name, year_left, school_number, submitter_name, submitter_email, submitter_phone, created_at)
-    VALUES (:id, 'SLS', 'Watson', 2008, '8821', 'Stale Submitter', 'stale@test.co.ke', '+254700999888', '2020-01-01 00:00:00')
+    VALUES (:id, 'BCOM-ALUM', 'Watson', 2008, '8821', 'Stale Submitter', 'stale@test.co.ke', '+254700999888', '2020-01-01 00:00:00')
 ")->execute([':id' => $staleBizId]);
 
 $purgeSummary = VettingPurger::enforceRetentionCeilings($pdo, 30);
@@ -515,12 +515,12 @@ assertTrue(
 // 20. Verify StrathmoreSchools strict vetting mode readiness
 putenv('MBH_VETTING_MODE=strict');
 assertTrue(
-    count(StrathmoreSchools::validateVettingFields('SU', 'Class of 2016', 2016, '')) >= 2,
-    'Strict vetting mode requires specific Strathmore school and student number'
+    count(StrathmoreSchools::validateVettingFields('MZITO', 'Mzito Case Study — Group 1', 2027, '')) >= 2,
+    'Strict vetting mode requires specific BCom Entrepreneurship cohort level and student number'
 );
 assertTrue(
-    StrathmoreSchools::validateVettingFields('SBS', 'SBS MBA 2018', 2018, '084521') === [],
-    'Strict vetting mode passes with specific Strathmore school, graduation year, and student number'
+    StrathmoreSchools::validateVettingFields('BCOM-Y4', 'Mzito Case Study — Group 1', 2027, '164521') === [],
+    'Strict vetting mode passes with specific BCom cohort level, graduation year, and student number'
 );
 putenv('MBH_VETTING_MODE=prototype');
 
@@ -717,8 +717,8 @@ assertTrue(
 // 29. Verify Ticket #130: Map legend in public/index.php reflects AHS (Green) & AGHS (Green & Maroon)
 $indexHtml = (string)file_get_contents(dirname(__DIR__) . '/public/index.php');
 assertTrue(
-    str_contains($indexHtml, 'Strathmore Blue = Verified Alumni') &&
-    str_contains($indexHtml, 'Blue &amp; Red = Law / Tech / Humanities') &&
+    str_contains($indexHtml, 'Strathmore Blue = Current Student Ventures') &&
+    str_contains($indexHtml, 'Blue &amp; Red = Graduate / SBS Ventures') &&
     !str_contains($indexHtml, 'Green = Open Now • Crimson = Closed'),
     'public/index.php map legend displays Green = AHS and Green & Maroon = AGHS (#130)'
 );
@@ -998,7 +998,7 @@ $palmBizId = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'Palm Ridge Test Stay',
     'tagline' => 'Coastal holiday home',
     'description' => 'Test listing with separate submitter and public emails',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'physical',
@@ -1065,7 +1065,7 @@ $critUnclaimedBizId = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'Crit02 Unclaimed Roasters',
     'tagline' => 'Pre-populated unclaimed listing',
     'description' => 'Claimable once via verified signed invite + verified mailbox.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'physical',
@@ -1165,7 +1165,7 @@ $pendingSelfBizId = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'Self Submitted Pending Tea Room',
     'tagline' => 'Pending listing submitted before login',
     'description' => 'Should link only when the same browser session authenticates as submitter_email.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'physical',
@@ -1177,7 +1177,7 @@ $pendingSelfBizId = VettingPurger::createBusinessDirectly($pdo, [
 $pdo->prepare("UPDATE businesses SET status = 'pending', owner_email = NULL WHERE id = :id")->execute([':id' => $pendingSelfBizId]);
 $pdo->prepare("
     INSERT INTO business_vetting_queue (business_id, school_code, house_name, year_left, submitter_name, submitter_email, submitter_phone)
-    VALUES (:bid, 'SLS', 'Watson', 2010, 'Victim Owner', 'victim.crit01@busherian-test.co.ke', '+254722111222')
+    VALUES (:bid, 'BCOM-ALUM', 'Watson', 2010, 'Victim Owner', 'victim.crit01@busherian-test.co.ke', '+254722111222')
 ")->execute([':bid' => $pendingSelfBizId]);
 
 OwnerAuth::recordSelfSubmittedPendingInSession($pendingSelfBizId, 'victim.crit01@busherian-test.co.ke');
@@ -1550,7 +1550,7 @@ $tdPendingBizId = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'High05 Pending Vetting Preserve Biz',
     'tagline' => 'Pending vetting row must survive quarantine',
     'description' => 'Never wipe business_vetting_queue during quarantine.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'physical',
@@ -1562,7 +1562,7 @@ $tdPendingBizId = VettingPurger::createBusinessDirectly($pdo, [
 $pdo->prepare("UPDATE businesses SET status = 'pending', verified_at = NULL WHERE id = :id")->execute([':id' => $tdPendingBizId]);
 $pdo->prepare("
     INSERT INTO business_vetting_queue (business_id, school_code, house_name, year_left, school_number, submitter_name, submitter_email, submitter_phone)
-    VALUES (:bid, 'SLS', 'Watson', 2012, '5501', 'Pending Submitter', 'pending168@test.co.ke', '+254722000168')
+    VALUES (:bid, 'BCOM-ALUM', 'Watson', 2012, '5501', 'Pending Submitter', 'pending168@test.co.ke', '+254722000168')
 ")->execute([':bid' => $tdPendingBizId]);
 
 VettingPurger::quarantineBusinessDpa($pdo, $tdPendingBizId);
@@ -2408,7 +2408,7 @@ $h03BizId = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'R2 High03 Public Email Boundary Co',
     'tagline' => 'Front desk email must never grant ownership',
     'description' => 'Testing strict separation between email_public and owner_email.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $validSecId,
     'specialty_id' => $validSpecId,
     'service_mode' => 'physical',
@@ -2750,7 +2750,7 @@ $noConsentCuratedId = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'R2 Med01 Unconsented Claim Probe',
     'tagline' => 'Ownership verification alone must not manufacture consent',
     'description' => 'Verifying separation between ownership link and publication consent.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $validSecId,
     'specialty_id' => $validSpecId,
     'service_mode' => 'physical',
@@ -3000,7 +3000,7 @@ $soleBizId215 = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'R2 Med07 Sole Venture Ltd',
     'tagline' => 'Deleted cleanly with disk media verification on sole-owner erasure',
     'description' => 'Sole-owned venture with uploaded photo.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $validSecId,
     'specialty_id' => $validSpecId,
     'service_mode' => 'physical',
@@ -3492,7 +3492,7 @@ $biz239 = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'R3 High04 Quarantine Race Studio',
     'tagline' => 'Private media staging before status lock',
     'description' => 'Quarantined listings must never leak staged photos to public uploads.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'physical',
@@ -3527,7 +3527,7 @@ $updRes239 = VettingPurger::updateBusinessByOwner($pdo, $biz239, (array)$ownerRe
     'name' => 'R3 High04 Quarantine Race Studio',
     'tagline' => 'Edited while quarantine landed',
     'description' => 'Quarantined listings must never leak staged photos to public uploads.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'physical',
@@ -3850,7 +3850,7 @@ $biz246 = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'R3 Med06 Adult Gate Venture',
     'tagline' => 'Testing 18+ attestation on owner updates',
     'description' => 'Owner edits must reject missing 18+ attestation.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => 1,
     'specialty_id' => 2,
     'service_mode' => 'online',
@@ -4092,7 +4092,7 @@ $dualBizId279 = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'Imani Press & Apps Studio 279',
     'tagline' => 'Book publishing house and custom mobile app developer',
     'description' => 'Cross-sector literary publishing and mobile software engineering.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $pubSecId279,
     'specialty_id' => $pubSpecId279,
     'secondary_sector_id' => $techSecId279,
@@ -4142,7 +4142,7 @@ VettingPurger::updateBusiness($pdo, $dualBizId279, [
     'name' => 'Imani Press & Apps Studio 279',
     'tagline' => 'Book publishing house',
     'description' => 'Focused literary publishing.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $pubSecId279,
     'specialty_id' => $pubSpecId279,
     'secondary_sector_id' => '',
@@ -4215,7 +4215,7 @@ $bookingBizId283 = VettingPurger::createBusinessDirectly($pdo, [
     'name' => 'Dr. Njeri Specialist Clinic 283',
     'tagline' => 'Outpatient & telehealth specialist consultations',
     'description' => 'Verified AGHS medical clinic offering direct appointment booking.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $pubSecId279,
     'specialty_id' => $pubSpecId279,
     'phone_primary' => '+254722283283',
@@ -4285,7 +4285,7 @@ VettingPurger::updateBusiness($pdo, $bookingBizId283, [
     'name' => 'Dr. Njeri Specialist Clinic 283',
     'tagline' => 'Built-in appointment requests enabled',
     'description' => 'Verified AGHS medical clinic.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $pubSecId279,
     'specialty_id' => $pubSpecId279,
     'phone_primary' => '+254722283283',
@@ -4541,7 +4541,7 @@ $engNewcomerBizId = \MzitoBusinessHub\Services\VettingPurger::createBusinessDire
     'name' => 'Savannah Newcomer Studio 51',
     'tagline' => 'Brand new verified Strathmore creative studio',
     'description' => 'Testing 14-day cold-start newcomer discovery boost and sybil-resistant engagement scoring.',
-    'school_badge' => 'SLS',
+    'school_badge' => 'BCOM-ALUM',
     'sector_id' => $sec51SectorId,
     'specialty_id' => $sec51SpecId,
     'service_mode' => 'hybrid',
@@ -4783,7 +4783,7 @@ $insZeroTie = $pdo->prepare("
         listing_provenance, admin_provenance_note
     ) VALUES (
         :bid, :bnum, :nm, :sl, 'Tie band test', 'Tie band test',
-        'SLS', :sec, :spec, 'physical', 'Kenya', 'Nairobi',
+        'BCOM-ALUM', :sec, :spec, 'physical', 'Kenya', 'Nairobi',
         '{}', '+254700310900', 'approved', :vat, 0.0000, 0,
         'admin_curated', 'Unit test #310'
     )
@@ -5553,7 +5553,7 @@ $pdo->exec("INSERT INTO businesses (
     'MBH-TESTGYM58', 5803, 'Savannah Fitness Hub', 'savannah-fitness-hub-58',
     'Modern strength gym, yoga classes, and cross-training studio.',
     'Full fitness center offering personal training, group yoga sessions, and steam wellness in Lavington.',
-    'SLS', 2, {$secGym}, 'physical', 0, 0,
+    'BCOM-ALUM', 2, {$secGym}, 'physical', 0, 0,
     'Nairobi', 'Lavington', 'Kenya', -1.2855, 36.7725,
     '{\"mon\":[\"06:00\",\"21:00\"],\"tue\":[\"06:00\",\"21:00\"],\"wed\":[\"06:00\",\"21:00\"],\"thu\":[\"06:00\",\"21:00\"],\"fri\":[\"06:00\",\"21:00\"],\"sat\":[\"07:00\",\"19:00\"],\"sun\":[\"08:00\",\"16:00\"]}',
     '+254711580300', 'approved', 2.1000
@@ -6455,33 +6455,33 @@ $member72 = OwnerAuth::upsertOwner($pdo, 'member72@mbh-demo.example', 'Wanjiku K
 $member72Id = (int)$member72['id'];
 
 putenv('MBH_VETTING_MODE=strict');
-$badSchoolRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'UnknownSchool', 'SBS Class of 2014', 2014);
+$badSchoolRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'UnknownSchool', 'Mzito Case Study Group 1', 2027);
 assertTrue(
-    $badSchoolRes['success'] === false && str_contains($badSchoolRes['error'], 'Invalid Strathmore'),
-    '72b (#510): saveAlumniProfile rejects invalid school in strict mode'
+    $badSchoolRes['success'] === false && str_contains($badSchoolRes['error'], 'Invalid BCom Entrepreneurship'),
+    '72b (#510): saveAlumniProfile rejects invalid cohort in strict mode'
 );
 putenv('MBH_VETTING_MODE=prototype');
 
-$badHouseRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'SBS', 'X', 2014);
+$badHouseRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'BCOM-Y4', 'X', 2027);
 assertTrue(
-    $badHouseRes['success'] === false && str_contains($badHouseRes['error'], 'Cohort or Referee'),
+    $badHouseRes['success'] === false && str_contains($badHouseRes['error'], 'Mzito Case Study Group'),
     '72b (#510): saveAlumniProfile rejects too-short cohort/referee'
 );
 
-$badCrossHouseRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'SBS', '', 2014);
+$badCrossHouseRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'BCOM-Y4', '', 2027);
 assertTrue(
-    $badCrossHouseRes['success'] === false && str_contains($badCrossHouseRes['error'], 'Cohort or Referee'),
+    $badCrossHouseRes['success'] === false && str_contains($badCrossHouseRes['error'], 'Mzito Case Study Group'),
     '72b (#510): saveAlumniProfile rejects empty cohort/referee'
 );
 
-$badYearRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'SBS', 'Class of 1950', 1950);
+$badYearRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'BCOM-Y4', 'Class of 1950', 1950);
 assertTrue(
-    $badYearRes['success'] === false && str_contains($badYearRes['error'], 'Graduation year'),
+    $badYearRes['success'] === false && str_contains($badYearRes['error'], 'Graduation / cohort year'),
     '72b (#510): saveAlumniProfile rejects out-of-range graduation year'
 );
 
 // 72c (#510): Valid alumni profile succeeds and grants verified alumnus status to member without business listings
-$validAgyRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'SBS', 'SBS Class of 2015', 2015);
+$validAgyRes = OwnerAuth::saveAlumniProfile($pdo, $member72Id, 'BCOM-Y4', 'SBS Class of 2015', 2027);
 assertTrue(
     $validAgyRes['success'] === true,
     '72c (#510): saveAlumniProfile successfully persists valid school, house, and year'
@@ -6490,9 +6490,9 @@ assertTrue(
 $savedProf72 = OwnerAuth::getAlumniProfile($pdo, $member72Id);
 assertTrue(
     $savedProf72 !== null &&
-    $savedProf72['school'] === 'SBS' &&
+    $savedProf72['school'] === 'BCOM-Y4' &&
     $savedProf72['house'] === 'SBS Class of 2015' &&
-    $savedProf72['year'] === 2015 &&
+    $savedProf72['year'] === 2027 &&
     !empty($savedProf72['completed_at']),
     '72c (#510): getAlumniProfile retrieves saved alumni profile'
 );
@@ -6556,7 +6556,7 @@ OwnerAuth::linkOwnerToBusiness($pdo, $vettedOwner73Id, $dummyBiz73Id, 'approved_
 
 $memberOnly73 = OwnerAuth::upsertOwner($pdo, 'member73@busherian.co.ke', 'Member Only 73');
 $memberOnly73Id = (int)$memberOnly73['id'];
-OwnerAuth::saveAlumniProfile($pdo, $memberOnly73Id, 'SLS', 'SLS Class of 2018', 2018);
+OwnerAuth::saveAlumniProfile($pdo, $memberOnly73Id, 'BCOM-ALUM', 'SLS Class of 2018', 2018);
 
 $unattested73 = OwnerAuth::upsertOwner($pdo, 'unattested73@busherian.co.ke', 'Unattested 73');
 $unattested73Id = (int)$unattested73['id'];
@@ -6583,7 +6583,7 @@ $mockTierRows = [
     [
         'owner_id' => $memberOnly73Id,
         'recommender_name' => 'Member Only 73',
-        'recommender_school' => 'SLS',
+        'recommender_school' => 'BCOM-ALUM',
         'recommender_year' => 2018,
         'visitor_token' => 'tok_member_73',
         'is_verified_alumnus' => 1,
@@ -6600,7 +6600,7 @@ assertTrue(
 // 73d (#514): Cross-account recommendation retraction authorization
 // Insert a recommendation owned by memberOnly73
 $insRecStmt73 = $pdo->prepare("INSERT INTO business_recommendations (business_id, owner_id, visitor_token, recommender_name, recommender_school, recommender_year, is_verified_alumnus, consent_18_publication, created_at)
-VALUES (:bid, :oid, 'tok_device_a', 'Member Only 73', 'SLS', 2018, 1, 1, :created)");
+VALUES (:bid, :oid, 'tok_device_a', 'Member Only 73', 'BCOM-ALUM', 2018, 1, 1, :created)");
 $insRecStmt73->execute([
     ':bid' => $dummyBiz73Id,
     ':oid' => $memberOnly73Id,
@@ -6649,7 +6649,7 @@ $dummyBiz74Id = (int)$pdo->lastInsertId();
 
 $member74 = OwnerAuth::upsertOwner($pdo, 'member74@busherian.co.ke', 'Member 74');
 $member74Id = (int)$member74['id'];
-OwnerAuth::saveAlumniProfile($pdo, $member74Id, 'SCES', 'SCES Class of 2010', 2010);
+OwnerAuth::saveAlumniProfile($pdo, $member74Id, 'BCOM-Y3', 'SCES Class of 2010', 2010);
 
 $insRec1 = $pdo->prepare("INSERT INTO business_recommendations (business_id, owner_id, visitor_token, recommender_name, recommender_school, recommender_year, is_verified_alumnus, consent_18_publication) VALUES (:bid, :oid, 'tok74_1', 'Member 74', 'SBS', 2010, 1, 1)");
 $insRec1->execute([':bid' => $dummyBiz74Id, ':oid' => $member74Id]);

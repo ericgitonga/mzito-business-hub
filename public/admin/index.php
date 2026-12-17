@@ -315,7 +315,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Business Management &amp; Vetting Triage — Mzito Business Hub</title>
-<?= mbh_head_meta_tags('Admin Console — Mzito Business Hub', 'Mzito Business Hub — Verified Alumni Business Directory of Strathmore University.', '/admin/index.php') ?>
+<?= mbh_head_meta_tags('Admin Console — Mzito Business Hub', 'Mzito Business Hub — Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/admin/index.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>
