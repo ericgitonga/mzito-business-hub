@@ -4,63 +4,62 @@ declare(strict_types=1);
 namespace MzitoBusinessHub\Config;
 
 /**
- * Strathmore University Alumni Schools, Institutes & Vetting Configuration.
+ * Mzito Business Hub — BCom Entrepreneurship (Mzito Case Study) Cohort & Vetting Configuration.
+ *
+ * Scoped specifically to businesses owned by BCom Entrepreneurship students (and graduates)
+ * at Strathmore Business School (SBS) affiliated with the Mzito Case Study.
  *
  * Prototype mode (default, MBH_VETTING_MODE=prototype):
- *   - Requires Graduation Year / Cohort (1961–present) and Alumni Chapter / Cohort or Referee Name.
- *   - Strathmore School/Institute defaults to 'SU' (Strathmore University) if omitted; Student Number is optional.
+ *   - Requires Cohort / Expected Graduation Year (1961 to current year + 6) and
+ *     Mzito Case Study Group / Class Stream or Referee Name.
+ *   - Cohort / Academic Level defaults to 'MZITO' if omitted; Student / Admission Number is optional.
  *
  * Strict mode (future client upgrade, MBH_VETTING_MODE=strict):
- *   - Requires a specific Strathmore School/Institute code (SBS, SCES, SLS, etc.), Graduation Year,
- *     and Student / Admission Number.
+ *   - Requires a specific BCom Entrepreneurship cohort level (Year 1–4, Graduate/Alumni, or SBS),
+ *     Cohort / Expected Graduation Year, and Student / Admission Number.
  *
  * Kenya DPA 2019 Zero-Retention Invariant:
  *   Vetting fields live strictly in `business_vetting_queue` while pending and are hard-deleted
- *   on approval or rejection. Only the chosen public affiliation badge (`school_badge`) is published.
+ *   on approval or rejection. Only the chosen public cohort badge (`school_badge`) is published.
  */
 final class StrathmoreSchools
 {
     public const FOUNDING_YEAR = 1961;
-    public const DEFAULT_SCHOOL = 'SU';
+    public const FUTURE_YEAR_HORIZON = 6;
+    public const DEFAULT_SCHOOL = 'MZITO';
+    public const SITE_DESCRIPTION = 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.';
 
     /** @var array<string, string> */
     public const SCHOOLS = [
-        'SU'   => 'Strathmore University (General Alumni)',
-        'SBS'  => 'Strathmore Business School (SBS)',
-        'SCES' => 'School of Computing & Engineering Sciences (SCES)',
-        'SLS'  => 'Strathmore Law School (SLS)',
-        'SHSS' => 'School of Humanities & Social Sciences (SHSS)',
-        'STH'  => 'School of Tourism & Hospitality (STH)',
-        'SIMS' => 'Strathmore Institute of Mathematical Sciences (SIMS)',
-        'SI'   => 'Strathmore Institute of Management & Technology (SI)',
-        'SGS'  => 'School of Graduate Studies (SGS)',
-        'SC'   => 'Strathmore College / School of Accountancy (SOA)',
+        'MZITO'     => 'Mzito Case Study (BCom Entrepreneurship)',
+        'BCOM-Y1'   => 'BCom Entrepreneurship — Year 1',
+        'BCOM-Y2'   => 'BCom Entrepreneurship — Year 2',
+        'BCOM-Y3'   => 'BCom Entrepreneurship — Year 3',
+        'BCOM-Y4'   => 'BCom Entrepreneurship — Year 4',
+        'BCOM-ALUM' => 'BCom Entrepreneurship — Graduate / Alumni',
+        'SBS'       => 'Strathmore Business School (SBS)',
     ];
 
     /** @var array<string, string> */
     public const BADGE_LABELS = [
-        'SU'   => 'Strathmore Alumni',
-        'SBS'  => 'SBS',
-        'SCES' => 'SCES',
-        'SLS'  => 'SLS',
-        'SHSS' => 'SHSS',
-        'STH'  => 'STH',
-        'SIMS' => 'SIMS',
-        'SI'   => 'SI',
-        'SGS'  => 'SGS',
-        'SC'   => 'SC / SOA',
+        'MZITO'     => 'Mzito Cohort',
+        'BCOM-Y1'   => 'BCom Yr 1',
+        'BCOM-Y2'   => 'BCom Yr 2',
+        'BCOM-Y3'   => 'BCom Yr 3',
+        'BCOM-Y4'   => 'BCom Yr 4',
+        'BCOM-ALUM' => 'BCom Alumni',
+        'SBS'       => 'SBS',
     ];
 
     /** @var list<string> */
     public const SUGGESTED_CHAPTERS = [
-        'Strathmore Alumni Association (SAA)',
-        'SBS Executive / MBA Alumni Network',
-        'SCES / FIT Tech Alumni',
-        'Strathmore Law School (SLS) Alumni',
-        'Strathmore College / Accountancy Alumni',
-        'Class Cohort WhatsApp Group',
-        'Diaspora Strathmore Alumni Chapter',
-        'Referred by Fellow Strathmore Alumnus',
+        'Mzito Case Study — Group 1',
+        'Mzito Case Study — Group 2',
+        'Mzito Case Study — Group 3',
+        'BCom Entrepreneurship Class Cohort',
+        'SBS Entrepreneurship Venture Lab',
+        'Referred by Course Lecturer / Faculty Mentor',
+        'Referred by Fellow Mzito Student Founder',
     ];
 
     public static function vettingMode(): string
@@ -72,6 +71,11 @@ final class StrathmoreSchools
     public static function isStrictVetting(): bool
     {
         return self::vettingMode() === 'strict';
+    }
+
+    public static function maxGraduationYear(): int
+    {
+        return (int)date('Y') + self::FUTURE_YEAR_HORIZON;
     }
 
     /** @return list<string> */
@@ -125,8 +129,7 @@ final class StrathmoreSchools
 
     public static function isValidGraduationYear(int $year): bool
     {
-        $maxYear = (int)date('Y') + 1;
-        return $year >= self::FOUNDING_YEAR && $year <= $maxYear;
+        return $year >= self::FOUNDING_YEAR && $year <= self::maxGraduationYear();
     }
 
     /**
@@ -146,21 +149,21 @@ final class StrathmoreSchools
 
         if ($strict) {
             if (!in_array($codeNorm, self::specificSchoolCodes(), true)) {
-                $errors[] = 'Please select your Strathmore University School or Institute.';
+                $errors[] = 'Please select your BCom Entrepreneurship cohort level (Year 1–4, Graduate/Alumni, or SBS).';
             }
         } elseif ($codeNorm !== '' && !self::isValidSchoolCode($codeNorm)) {
-            $errors[] = 'Please select a valid Strathmore University School or Institute.';
+            $errors[] = 'Please select a valid BCom Entrepreneurship / Mzito Case Study cohort option.';
         }
 
         if (!$strict && !self::isValidCohortOrReferee($cohortOrReferee)) {
-            $errors[] = 'Please provide your Alumni Chapter / Cohort or Referee Name (2 to 120 characters).';
+            $errors[] = 'Please provide your Mzito Case Study Group, Class Stream, or Referee Name (2 to 120 characters).';
         } elseif ($strict && $cohortOrReferee !== '' && mb_strlen(trim($cohortOrReferee)) > 120) {
-            $errors[] = 'Alumni Chapter / Cohort or Referee Name must be 120 characters or fewer.';
+            $errors[] = 'Mzito Case Study Group / Class Stream or Referee Name must be 120 characters or fewer.';
         }
 
-        $maxYear = (int)date('Y') + 1;
+        $maxYear = self::maxGraduationYear();
         if (!self::isValidGraduationYear($graduationYear)) {
-            $errors[] = "Please enter a valid Graduation Year / Cohort (between " . self::FOUNDING_YEAR . " and {$maxYear}).";
+            $errors[] = "Please enter a valid Cohort / Expected Graduation Year (between " . self::FOUNDING_YEAR . " and {$maxYear}).";
         }
 
         $numClean = trim($studentNumber);

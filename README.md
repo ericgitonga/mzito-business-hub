@@ -1,16 +1,16 @@
 # Mzito Business Hub
 
-Verified Strathmore University Alumni Business Directory (`https://mbh.ericgitonga.com`, migrating to `https://www.mzitobusinesshub.com`).
+Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study (`https://mbh.ericgitonga.com`, migrating to `https://www.mzitobusinesshub.com`).
 
 ## Features
 
 - **Strathmore University Brand Palette**: Styled in Strathmore Blue (`#00338D`), Strathmore Red (`#C8102E`), and Strathmore Gold (`#CBA052`) with custom MBH crest icons and PWA support.
-- **Discovery & Proximity Map**: Full-text & specialty search, Strathmore School filters (`SBS`, `SCES`, `SLS`, `STH`, `SIMS`, `SHSS`, `SI`, `SGS`, `SC`, `SU`), operating hours (`Open Now`), global phone normalization, B2B/LPO shortlist CSV/vCard export, direct appointment booking, and privacy-gated OpenStreetMap proximity pins.
-- **Flexible Alumni Vetting (Kenya DPA 2019 Zero-Retention)**:
-  - Prototype mode (`MBH_VETTING_MODE=prototype`, default): Graduation Year / Cohort + Alumni Chapter / Cohort or Referee Name, with optional Strathmore School/Institute, Programme, and Student/Admission Number.
-  - Strict mode (`MBH_VETTING_MODE=strict`): Requires specific Strathmore School/Institute + Graduation Year + Student/Admission Number without schema changes.
+- **Discovery & Proximity Map**: Full-text & specialty search, BCom Entrepreneurship / Mzito Case Study cohort filters (`Mzito Cohort`, `BCom Yr 1`–`Yr 4`, `BCom Alumni`, `SBS`), operating hours (`Open Now`), global phone normalization, B2B/LPO shortlist CSV/vCard export, direct appointment booking, and privacy-gated OpenStreetMap proximity pins.
+- **Flexible Student & Alumni Vetting (Kenya DPA 2019 Zero-Retention)**:
+  - Prototype mode (`MBH_VETTING_MODE=prototype`, default): Cohort / Expected Graduation Year (`1961` to current year `+ 6` for active students) + Mzito Case Study Group / Class Stream or Referee Name, with optional BCom Cohort Level, Venture Track, and Student/Admission Number.
+  - Strict mode (`MBH_VETTING_MODE=strict`): Requires specific BCom Entrepreneurship cohort level + Cohort/Graduation Year + Student/Admission Number without schema changes.
   - Ephemeral vetting rows live strictly in `business_vetting_queue` while pending and are permanently deleted upon approval or rejection.
-- **Strict Preview vs. Production Isolation**: Fictional Strathmore-themed demo listings are available exclusively in `/admin/preprod` sandbox and preview/testing environments — never seeded into or deployed to production.
+- **Strict Preview vs. Production Isolation**: Fictional BCom Entrepreneurship (Mzito Case Study) demo listings are available exclusively in `/admin/preprod` sandbox and preview/testing environments — never seeded into or deployed to production.
 
 ## Local Development & Testing
 

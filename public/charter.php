@@ -12,7 +12,7 @@ if (!headers_sent()) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Community Charter &amp; Free-Forever Guarantee — Mzito Business Hub</title>
-<?= mbh_head_meta_tags('Community Charter & Free-Forever Guarantee — Mzito Business Hub', 'How Mzito Business Hub keeps core Strathmore University alumni listings, direct bookings, and B2B inquiries 100% free forever while sustaining secure hosting and verification.', '/charter.php') ?>
+<?= mbh_head_meta_tags('Community Charter & Free-Forever Guarantee — Mzito Business Hub', 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/charter.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>
@@ -38,9 +38,9 @@ if (!headers_sent()) {
       <div style="display:inline-flex;align-items:center;gap:0.4rem;background:#ECFDF5;color:#065F46;border:1px solid #6EE7B7;border-radius:999px;padding:0.22rem 0.75rem;font-size:0.76rem;font-weight:800;margin-bottom:0.75rem;">
         📜 Community Charter &bull; Keep the Front Door 100% Free
       </div>
-      <h2 style="margin:0 0 0.55rem 0;color:#C8102E;font-size:1.45rem;">Our Promise to Every Strathmore Founder &amp; Visitor</h2>
+      <h2 style="margin:0 0 0.55rem 0;color:#C8102E;font-size:1.45rem;">Our Promise to Every Mzito Student Founder &amp; Visitor</h2>
       <p style="margin:0 0 1.35rem 0;color:#374151;font-size:0.95rem;">
-        <strong>Mzito Business Hub</strong> exists so verified alumni of <strong>Strathmore University</strong> can discover, trust, and hire one another without paywalls at the door. Here are the four clear commitments governing listings, bookings, optional tools, and verification integrity:
+        <strong>Mzito Business Hub</strong> showcases <strong>businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study</strong> at Strathmore Business School so peers, mentors, and clients can discover, trust, and support student-built ventures without paywalls at the door. Here are the four clear commitments governing listings, bookings, optional tools, and verification integrity:
       </p>
 
 <?= mbh_render_community_charter_clauses() ?>
@@ -59,7 +59,7 @@ if (!headers_sent()) {
         </div>
         <div style="background:#FAF8F5;border:1px solid #E5E7EB;border-radius:10px;padding:0.95rem 1.1rem;">
           <strong style="color:#111827;display:block;margin-bottom:0.25rem;">Can a corporate sponsor or Pro upgrade override organic search or alumni verification?</strong>
-          <span style="font-size:0.88rem;color:#374151;">No. Every alumni business undergoes the exact same one-time Strathmore alumni verification. Non-alumni companies can never buy an alumni listing; any corporate partner is restricted to at most 1 clearly labeled Sponsor slot per sector, and any optional alumni spotlight is capped at 2 clearly badged spots per category.</span>
+          <span style="font-size:0.88rem;color:#374151;">No. Every venture undergoes the exact same one-time BCom Entrepreneurship / Mzito Case Study verification. Outside companies can never buy a student founder listing; any partner spotlight is clearly badged and capped so organic discovery stays fair.</span>
         </div>
       </div>
 

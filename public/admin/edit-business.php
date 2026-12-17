@@ -97,7 +97,7 @@ $vettingRow = $vetStmt->fetch() ?: null;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edit Business #<?= (int)($biz['business_number'] ?? $biz['id']) ?> (<?= htmlspecialchars((string)($biz['business_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?>) — Admin Console</title>
-<?= mbh_head_meta_tags('Edit Business — Mzito Business Hub Admin', 'Mzito Business Hub — Verified Alumni Business Directory of Strathmore University.', '/admin/edit-business.php') ?>
+<?= mbh_head_meta_tags('Edit Business — Mzito Business Hub Admin', 'Mzito Business Hub — Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/admin/edit-business.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>

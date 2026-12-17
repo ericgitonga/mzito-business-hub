@@ -219,8 +219,8 @@ def test_playwright_directory_filters_pagination_and_modal():
     assert len(set(nums)) == total_count and all(n >= 1 for n in nums), f"Expected unique positive business_number values, got {nums}"
     assert len(uids) == total_count and all(u.startswith("MBH-") for u in uids)
 
-    ahs_biz = _fetch_api_businesses("school=SBS")
-    aghs_biz = _fetch_api_businesses("school=SLS")
+    ahs_biz = _fetch_api_businesses("school=BCOM-Y4")
+    aghs_biz = _fetch_api_businesses("school=BCOM-ALUM")
     assert len(ahs_biz) >= 1 and len(aghs_biz) >= 1 and (len(ahs_biz) + len(aghs_biz) <= total_count)
 
     tax_biz = _fetch_api_businesses("q=tax")
@@ -262,7 +262,7 @@ def test_playwright_directory_filters_pagination_and_modal():
         )
 
         # Filter by AGHS pill dynamically
-        page.get_by_test_id("quick-filter-SLS").click()
+        page.get_by_test_id("quick-filter-BCOM-ALUM").click()
         expected_aghs_cards = min(30, len(aghs_biz))
         page.wait_for_function(
             f"() => document.querySelectorAll('[data-testid=\"biz-card\"]').length === {expected_aghs_cards}",
@@ -273,7 +273,7 @@ def test_playwright_directory_filters_pagination_and_modal():
         assert rendered_aghs_titles == expected_aghs_titles
 
         # Filter by AHS pill dynamically
-        page.get_by_test_id("quick-filter-SBS").click()
+        page.get_by_test_id("quick-filter-BCOM-Y4").click()
         expected_ahs_cards = min(30, len(ahs_biz))
         page.wait_for_function(
             f"() => document.querySelectorAll('[data-testid=\"biz-card\"]').length === {expected_ahs_cards}",
@@ -376,7 +376,7 @@ def test_website_autofill_api_and_ssrf_protection():
     assert status == 200
     assert "Extract &amp; Auto-Fill" in submit_html
     assert "Student / Admission Number" in submit_html
-    assert "Graduation Year / Cohort" in submit_html
+    assert "Cohort / Expected Graduation Year" in submit_html
     assert 'id="regulated-fields-wrap" hidden' in submit_html
     assert 'name="regulator_license"' not in submit_html
     assert "<code>" not in submit_html and "DELETE FROM" not in submit_html
@@ -490,9 +490,9 @@ def test_playwright_submission_photo_upload_admin_approval_and_outbox_privacy():
             page.locator("#toggle-advanced-details").check()
 
         # Step 1: One-time alumni vetting
-        page.locator("#school_code").select_option("SBS")
+        page.locator("#school_code").select_option("BCOM-Y4")
         if page.locator("#house_name").is_visible():
-            page.locator("#house_name").fill("SBS Class of 2016 Alumni Group")
+            page.locator("#house_name").fill("Mzito Case Study Group 2")
         page.locator("#year_left").fill("2009")
         page.locator("#school_number").fill("SNO-9481-K")
         page.locator("#submitter_name").fill("Eng. E2E Alumnus")
@@ -547,7 +547,7 @@ def test_playwright_submission_photo_upload_admin_approval_and_outbox_privacy():
                 assert len(rows) >= 1, "Expected admin notification in email_outbox for new submission"
                 for bid, subj, body_html in rows:
                     assert bid is not None and int(bid) > 0
-                    for forbidden_pii in ("SBS Class of 2016 Alumni Group", "SNO-9481-K", "House:", "Year Left", "School Number"):
+                    for forbidden_pii in ("Mzito Case Study Group 2", "SNO-9481-K", "House:", "Year Left", "School Number"):
                         assert forbidden_pii not in subj and forbidden_pii not in body_html, (
                             f"HIGH-04 regression: leaked '{forbidden_pii}' into email_outbox!"
                         )
@@ -689,7 +689,7 @@ def test_adversarial_crit_01_and_crit_02_regressions():
             "csrf_token": adm_eb_csrf,
             "post_action": "update",
             "name": victim_biz["name"],
-            "school_badge": victim_biz.get("school_badge") or "SBS",
+            "school_badge": victim_biz.get("school_badge") or "BCOM-Y4",
             "status": "approved",
             "service_mode": victim_biz.get("service_mode") or "physical",
             "tagline": victim_biz.get("tagline") or "Verified Alumni Business",
@@ -804,8 +804,8 @@ def test_adversarial_crit_01_and_crit_02_regressions():
             "form_sig": sub_sig,
             "js_interaction_token": "human_verified_1700000000000",
             "website": "",
-            "school_code": "SBS",
-            "house_name": "SBS Class of 2016 Alumni Group",
+            "school_code": "BCOM-Y4",
+            "house_name": "Mzito Case Study Group 2",
             "year_left": "2008",
             "school_number": "",
             "submitter_name": "Impersonator Name",
@@ -1455,8 +1455,8 @@ def test_playwright_r2_medium_regressions():
         pd.goto(f"{BASE_URL}/submit.php", wait_until="networkidle")
         if pd.locator("#toggle-advanced-details").is_visible():
             pd.locator("#toggle-advanced-details").check()
-        pd.locator("#school_code").select_option("SBS")
-        pd.locator("#house_name").fill("SBS Class of 2016 Alumni Group")
+        pd.locator("#school_code").select_option("BCOM-Y4")
+        pd.locator("#house_name").fill("Mzito Case Study Group 2")
         pd.locator("#year_left").fill("2011")
         pd.locator("#school_number").fill("SNO-210-SECRET")
         pd.locator("#biz_name").fill("R2 Ephemeral Draft Venture")
@@ -1925,7 +1925,7 @@ def test_playwright_ch1_chunk2_secondary_specialty_and_multi_business_guidance()
             page.goto(f"{BASE_URL}/admin/add-business.php", wait_until="networkidle")
             unique_biz_name = f"Gladys Dual Studio {int(time.time())}"
             page.locator("#name").fill(unique_biz_name)
-            page.locator("select[name='school_badge']").select_option("SLS")
+            page.locator("select[name='school_badge']").select_option("BCOM-ALUM")
             page.locator("#tagline").fill("Publishing memoirs and building cross-platform mobile apps")
             page.locator("#description").fill("Full-service Kenyan book publishing house and bespoke mobile & web app studio.")
 
@@ -2017,7 +2017,7 @@ def test_playwright_ch1_chunk3_appointment_booking():
         # 2a. Curate Business A: External scheduler URL (Calendly)
         page.goto(f"{BASE_URL}/admin/add-business.php", wait_until="networkidle")
         page.locator("#name").fill(ext_biz_name)
-        page.locator("select[name='school_badge']").select_option("SBS")
+        page.locator("select[name='school_badge']").select_option("BCOM-Y4")
         page.locator("#tagline").fill("Corporate law consultations via Calendly")
         page.locator("#description").fill("Book a 30-minute legal consultation directly via our external Calendly scheduler.")
         page.locator("#sector_id").select_option(sec_id)
@@ -2037,7 +2037,7 @@ def test_playwright_ch1_chunk3_appointment_booking():
         # 2b. Curate Business B: Built-in appointment booking (no external URL, private owner_email set in admin edit)
         page.goto(f"{BASE_URL}/admin/add-business.php", wait_until="networkidle")
         page.locator("#name").fill(builtin_biz_name)
-        page.locator("select[name='school_badge']").select_option("SLS")
+        page.locator("select[name='school_badge']").select_option("BCOM-ALUM")
         page.locator("#tagline").fill("Direct appointment requests via WhatsApp & Email")
         page.locator("#description").fill("Request a preferred consultation date and time slot directly from our directory profile.")
         page.locator("#sector_id").select_option(sec_id)

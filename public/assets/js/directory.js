@@ -395,7 +395,7 @@
       if (state.selectedCity && String(b.city_county || '').toLowerCase() !== String(state.selectedCity).toLowerCase()) {
         return false;
       }
-      if (state.selectedSchool && String(b.school_badge || 'SU').toUpperCase() !== state.selectedSchool) {
+      if (state.selectedSchool && String(b.school_badge || 'MZITO').toUpperCase() !== state.selectedSchool) {
         return false;
       }
       if (state.openNow && (!b.hours_status || b.hours_status.state !== 'OPEN')) {
@@ -747,9 +747,9 @@
     const safeCardGmaps = sanitizeHttpUrl(biz.google_maps_url);
     const routeUrl = safeCardGmaps || (hasCoords ? `https://www.google.com/maps/search/?api=1&query=${biz.latitude},${biz.longitude}` : `https://maps.google.com/?q=${encodeURIComponent([biz.name, biz.street_road, biz.area_neighborhood, biz.city_county].filter(Boolean).join(' '))}`);
 
-    const schoolCodeRaw = String(biz.school_badge || 'SU').toUpperCase();
-    const schoolBadgeText = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[schoolCodeRaw]) || (schoolCodeRaw === 'SU' ? 'Strathmore Alumni' : schoolCodeRaw);
-    const isRedAccentSchool = ['SLS', 'SHSS', 'STH', 'SI'].includes(schoolCodeRaw);
+    const schoolCodeRaw = String(biz.school_badge || 'MZITO').toUpperCase();
+    const schoolBadgeText = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[schoolCodeRaw]) || (schoolCodeRaw === 'MZITO' ? 'Mzito Cohort' : schoolCodeRaw);
+    const isRedAccentSchool = ['BCOM-ALUM', 'SBS'].includes(schoolCodeRaw);
     const schoolCls = isRedAccentSchool ? 'aghs' : 'ahs';
 
     // 5. Founded by / Co-Founded by (#383, #384, #457)
@@ -781,8 +781,8 @@
 
     // Photographs on cards or Blank School Initials/Logo Banner in lieu of photos (#423, #427)
     const photos = Array.isArray(biz.photos) ? biz.photos.filter(p => typeof p === 'string' && p.trim() !== '') : [];
-    const schoolRaw = (biz.school_badge || 'SU').toUpperCase();
-    const bannerSchoolCls = ['SLS', 'SHSS', 'STH', 'SI'].includes(schoolRaw) ? 'banner-aghs' : (schoolRaw === 'SCES' || schoolRaw === 'SIMS' ? 'banner-both' : 'banner-ahs');
+    const schoolRaw = (biz.school_badge || 'MZITO').toUpperCase();
+    const bannerSchoolCls = ['BCOM-ALUM', 'SBS'].includes(schoolRaw) ? 'banner-aghs' : (schoolRaw === 'BCOM-Y3' || schoolRaw === 'BCOM-Y4' ? 'banner-both' : 'banner-ahs');
     const initials = getBusinessInitials(biz.name);
     const hasLogo = typeof biz.logo_path === 'string' && biz.logo_path.trim() !== '';
 
@@ -1059,9 +1059,9 @@
 
     if (els.resultsCount) {
       if (totalItems === 0 || pagedBusinesses.length === 0) {
-        els.resultsCount.textContent = '0 Verified Strathmore Alumni Businesses';
+        els.resultsCount.textContent = '0 Verified Mzito Case Study Businesses';
       } else {
-        els.resultsCount.textContent = `Showing ${startIdx + 1}–${endIdx} of ${totalItems} Verified Strathmore Alumni ${totalItems === 1 ? 'Business' : 'Businesses'}`;
+        els.resultsCount.textContent = `Showing ${startIdx + 1}–${endIdx} of ${totalItems} Verified Mzito Case Study ${totalItems === 1 ? 'Business' : 'Businesses'}`;
       }
     }
 
@@ -1277,7 +1277,7 @@
     if (Array.isArray(data.unmet_ecosystem_specialties) && data.unmet_ecosystem_specialties.length > 0) {
       const unmetList = data.unmet_ecosystem_specialties;
       const specText = unmetList.join(', ');
-      const inviteMsg = `Habari! We are looking for a Strathmore alumnus in ${specText} on Mzito Business Hub. If you or someone you know runs this business, please list it here: ${window.location.origin}/submit.php`;
+      const inviteMsg = `Habari! We are looking for a BCom Entrepreneurship (Mzito Case Study) student venture in ${specText} on Mzito Business Hub. If you or someone in the cohort runs this business, please list it here: ${window.location.origin}/submit.php`;
       html += `
         <div class="concierge-unmet-card" data-testid="concierge-unmet-card">
           <div style="display:flex;gap:0.75rem;align-items:flex-start;">
@@ -1912,7 +1912,7 @@
       if (!isValidLatLng(b.latitude, b.longitude)) return;
       const bLat = Number(b.latitude);
       const bLng = Number(b.longitude);
-      const isAccentSchool = ['SLS', 'SHSS', 'STH', 'SI'].includes(String(b.school_badge || 'SU').toUpperCase());
+      const isAccentSchool = ['BCOM-ALUM', 'SBS'].includes(String(b.school_badge || 'MZITO').toUpperCase());
       const bg = isAccentSchool
         ? 'linear-gradient(135deg, #00338D 0%, #960C22 68%, #C8102E 100%)'
         : '#00338D';
@@ -1923,7 +1923,7 @@
 
       const icon = window.L.divIcon({
         className: 'bbiz-leaflet-pin',
-        html: `<div class="bbiz-pin-pill ${pinSchoolClass} ${isFocused ? 'bbiz-pin-focused' : ''}" style="background:${bg};" title="${escapeHtml(b.name)} (${escapeHtml(b.school_badge || 'SU')}) — ${escapeHtml(area)}">📍 ${escapeHtml(label)}</div>`,
+        html: `<div class="bbiz-pin-pill ${pinSchoolClass} ${isFocused ? 'bbiz-pin-focused' : ''}" style="background:${bg};" title="${escapeHtml(b.name)} (${escapeHtml(b.school_badge || 'MZITO')}) — ${escapeHtml(area)}">📍 ${escapeHtml(label)}</div>`,
         iconSize: [0, 0],
         iconAnchor: [0, 0],
       });
@@ -2135,9 +2135,9 @@
 
     const schoolChip = document.getElementById('detail-school-chip');
     if (schoolChip) {
-      const scCode = String(biz.school_badge || 'SU').toUpperCase();
-      const scLabel = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[scCode]) || (scCode === 'SU' ? 'Strathmore Alumni' : scCode);
-      schoolChip.textContent = `🎓 Verified Alum · ${scLabel}`;
+      const scCode = String(biz.school_badge || 'MZITO').toUpperCase();
+      const scLabel = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[scCode]) || (scCode === 'MZITO' ? 'Mzito Cohort' : scCode);
+      schoolChip.textContent = `🎓 Verified Mzito Venture · ${scLabel}`;
     }
 
     const perkChip = document.getElementById('detail-perk-chip');
@@ -2308,7 +2308,7 @@
               `}
             </div>
             <div class="banner-crest-meta">
-              <span class="banner-badge">Verified Strathmore Alumni Business</span>
+              <span class="banner-badge">Verified Mzito Case Study Venture</span>
               <span class="banner-hint">Photographs &amp; premises gallery coming soon</span>
             </div>
           </div>
@@ -2486,7 +2486,7 @@
     const prof = getRecommenderProfile() || {};
     const serverProf = window.MBH_ALUMNI_PROFILE || {};
 
-    const activeSchool = serverProf.school || prof.school || (schoolEl ? schoolEl.value : 'SU');
+    const activeSchool = serverProf.school || prof.school || (schoolEl ? schoolEl.value : 'MZITO');
     if (schoolEl && activeSchool) {
       schoolEl.value = activeSchool;
     }
@@ -2524,14 +2524,14 @@
     const nameEl = document.getElementById('rec-name');
     const name = nameEl ? nameEl.value.trim() : '';
     const schoolEl = document.getElementById('rec-school');
-    const school = schoolEl ? schoolEl.value : 'SU';
+    const school = schoolEl ? schoolEl.value : 'MZITO';
     const yearEl = document.getElementById('rec-year');
     const year = yearEl ? yearEl.value.trim() : '';
     const houseEl = document.getElementById('rec-house');
     const house = houseEl ? houseEl.value.trim() : '';
 
     if (!house) {
-      showToast('Please enter your Alumni Chapter / Cohort or Referee Name to complete verification.');
+      showToast('Please enter your Mzito Case Study Group, Class Stream, or Referee Name to complete verification.');
       if (houseEl) houseEl.focus();
       return;
     }
@@ -3048,13 +3048,13 @@
           state.b2bReady = !state.b2bReady;
         } else if (filterKey === 'bookable') {
           state.bookable = !state.bookable;
-        } else if (['SU', 'SBS', 'SCES', 'SLS', 'SHSS', 'STH', 'SIMS', 'SI', 'SGS', 'SC'].includes(filterKey)) {
+        } else if (['MZITO', 'BCOM-Y1', 'BCOM-Y2', 'BCOM-Y3', 'BCOM-Y4', 'BCOM-ALUM', 'SBS'].includes(filterKey)) {
           state.selectedSchool = state.selectedSchool === filterKey ? '' : filterKey;
         }
 
         // Sync rail pill active states
         const anyActive = state.openNow || state.hasPerk || state.b2bReady || state.bookable || !!state.selectedSchool;
-        const schoolKeys = ['SU', 'SBS', 'SCES', 'SLS', 'SHSS', 'STH', 'SIMS', 'SI', 'SGS', 'SC'];
+        const schoolKeys = ['MZITO', 'BCOM-Y1', 'BCOM-Y2', 'BCOM-Y3', 'BCOM-Y4', 'BCOM-ALUM', 'SBS'];
         rail.querySelectorAll('.rail-pill').forEach(p => {
           const k = p.getAttribute('data-rail-filter');
           if (k === 'all') p.classList.toggle('active', !anyActive);
@@ -3244,9 +3244,9 @@
           const normPhone = formatKenyaPhone(b.phone_primary, b.country);
           const hasWa = Boolean(normWa && normWa.replace(/[^0-9]/g, '').length >= 7);
           const waClean = hasWa ? normWa.replace(/[^0-9]/g, '') : '';
-          const scCode = String(b.school_badge || 'SU').toUpperCase();
-          const schoolBadge = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[scCode]) || (scCode === 'SU' ? 'Strathmore Alumni' : scCode);
-          const schoolCls = ['SLS', 'SHSS', 'STH', 'SI'].includes(scCode) ? 'aghs' : 'ahs';
+          const scCode = String(b.school_badge || 'MZITO').toUpperCase();
+          const schoolBadge = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[scCode]) || (scCode === 'MZITO' ? 'Mzito Cohort' : scCode);
+          const schoolCls = ['BCOM-ALUM', 'SBS'].includes(scCode) ? 'aghs' : 'ahs';
           const locText = [b.area_neighborhood, b.city_county].filter(Boolean).join(', ');
 
           const hours = b.hours_status || { state: 'CLOSED', badge_text: 'Closed' };
@@ -3570,8 +3570,8 @@
       </a>
     `).join('');
 
-    const scCode = String(biz.school_badge || 'SU').toUpperCase();
-    const schoolLabel = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[scCode]) || (scCode === 'SU' ? 'Strathmore Alumni' : scCode);
+    const scCode = String(biz.school_badge || 'MZITO').toUpperCase();
+    const schoolLabel = (window.MBH_SCHOOL_BADGES && window.MBH_SCHOOL_BADGES[scCode]) || (scCode === 'MZITO' ? 'Mzito Cohort' : scCode);
     const hasCoords = biz.latitude !== null && biz.longitude !== null;
     const modalPhotos = Array.isArray(biz.photos) ? biz.photos : [];
     const galleryHtml = modalPhotos.length > 0 ? `
@@ -4019,9 +4019,9 @@
       } else if (f === 'bookable') {
         state.bookable = !state.bookable;
         document.querySelectorAll('[data-quick-filter="bookable"]').forEach(b => b.classList.toggle('active', state.bookable));
-      } else if (['SU', 'SBS', 'SCES', 'SLS', 'SHSS', 'STH', 'SIMS', 'SI', 'SGS', 'SC'].includes(f)) {
+      } else if (['MZITO', 'BCOM-Y1', 'BCOM-Y2', 'BCOM-Y3', 'BCOM-Y4', 'BCOM-ALUM', 'SBS'].includes(f)) {
         state.selectedSchool = (state.selectedSchool === f) ? '' : f;
-        document.querySelectorAll('[data-quick-filter="SBS"],[data-quick-filter="SCES"],[data-quick-filter="SLS"],[data-quick-filter="SU"]').forEach(b => {
+        document.querySelectorAll('[data-quick-filter="BCOM-Y4"],[data-quick-filter="BCOM-Y3"],[data-quick-filter="BCOM-ALUM"],[data-quick-filter="MZITO"]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-quick-filter') === state.selectedSchool);
         });
       }
@@ -4953,7 +4953,7 @@
       needsInitialFetch = true;
     }
 
-    const validSchoolFilters = ['SU', 'SBS', 'SCES', 'SLS', 'SHSS', 'STH', 'SIMS', 'SI', 'SGS', 'SC'];
+    const validSchoolFilters = ['MZITO', 'BCOM-Y1', 'BCOM-Y2', 'BCOM-Y3', 'BCOM-Y4', 'BCOM-ALUM', 'SBS'];
     if (initFilter && ['open_now', 'has_perk', 'b2b_ready', 'bookable', ...validSchoolFilters].includes(initFilter)) {
       document.querySelectorAll('[data-quick-filter="all"]').forEach(b => b.classList.remove('active'));
       if (initFilter === 'open_now') state.openNow = true;

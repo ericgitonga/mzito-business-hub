@@ -9,7 +9,7 @@ use RuntimeException;
 
 final class Database
 {
-    public const SCHEMA_INIT_VERSION = '2026-12-mbh-v1-strathmore-init';
+    public const SCHEMA_INIT_VERSION = '2026-12-mbh-v2-bcom-mzito';
     private static ?PDO $pdo = null;
     private static bool $envLoaded = false;
     private static string $activeDriver = 'sqlite';
@@ -433,7 +433,7 @@ final class Database
                     slug TEXT NOT NULL UNIQUE,
                     tagline TEXT NOT NULL,
                     description TEXT NOT NULL,
-                    school_badge TEXT NOT NULL DEFAULT 'SU',
+                    school_badge TEXT NOT NULL DEFAULT 'MZITO',
                     founder_role TEXT NOT NULL DEFAULT 'none',
                     founder_name TEXT NULL,
                     founder_school TEXT NULL,
@@ -486,7 +486,7 @@ final class Database
                 );
                 CREATE TABLE IF NOT EXISTS business_vetting_queue (
                     business_id INTEGER PRIMARY KEY REFERENCES businesses(id) ON DELETE CASCADE,
-                    school_code TEXT NOT NULL DEFAULT 'SU',
+                    school_code TEXT NOT NULL DEFAULT 'MZITO',
                     house_name TEXT NOT NULL DEFAULT '',
                     programme_name TEXT NULL,
                     year_left INTEGER NOT NULL,

@@ -259,10 +259,10 @@ if ($requestedBizSlug !== null) {
 
 $pageTitle = $requestedBiz
     ? htmlspecialchars($requestedBiz['name'] . ' — Mzito Business Hub', ENT_QUOTES, 'UTF-8')
-    : 'Mzito Business Hub — Verified Alumni Business Directory of Strathmore University';
+    : 'Mzito Business Hub — BCom Entrepreneurship (Mzito Case Study)';
 $pageDescription = $requestedBiz
     ? htmlspecialchars($requestedBiz['tagline'] ?: $requestedBiz['description'], ENT_QUOTES, 'UTF-8')
-    : 'Discover and support verified businesses owned by alumni of Strathmore University — Ut Omnes Unum Sint.';
+    : \MzitoBusinessHub\Config\StrathmoreSchools::SITE_DESCRIPTION;
 $pageCanonicalPath = $requestedBiz
     ? ('/biz/' . urlencode($requestedBiz['slug']))
     : '/';
@@ -293,7 +293,7 @@ $pageCanonicalPath = $requestedBiz
         <div class="brand-crest" aria-hidden="true">MBH</div>
         <div>
           <h1 class="brand-title">Mzito Business Hub</h1>
-          <p class="brand-subtitle">Verified Alumni Business Directory of Strathmore University</p>
+          <p class="brand-subtitle">Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.</p>
         </div>
       </a>
       <nav class="header-actions" aria-label="Primary Navigation">
@@ -359,9 +359,9 @@ $pageCanonicalPath = $requestedBiz
           <button type="button" class="pill" data-quick-filter="has_perk">🎁 Perks</button>
           <button type="button" class="pill" data-quick-filter="b2b_ready">🏢 B2B Ready</button>
           <button type="button" class="pill" data-quick-filter="bookable">📅 Bookable</button>
-          <button type="button" class="pill" data-quick-filter="SBS">🎓 SBS</button>
-          <button type="button" class="pill" data-quick-filter="SCES">💻 SCES</button>
-          <button type="button" class="pill" data-quick-filter="SLS">⚖️ SLS</button>
+          <button type="button" class="pill" data-quick-filter="BCOM-Y4">🎓 BCom Yr 4</button>
+          <button type="button" class="pill" data-quick-filter="BCOM-Y3">📚 BCom Yr 3</button>
+          <button type="button" class="pill" data-quick-filter="BCOM-ALUM">🏅 BCom Alumni</button>
         </div>
       </div>
 
@@ -427,36 +427,36 @@ $pageCanonicalPath = $requestedBiz
         </div>
       </div>
 
-      <!-- Strathmore School / Institute Filter -->
+      <!-- BCom Entrepreneurship / Mzito Case Study Cohort Filter -->
       <div class="filter-group">
-        <div class="filter-group-title">STRATHMORE SCHOOL</div>
+        <div class="filter-group-title">COHORT / LEVEL</div>
         <div class="school-vertical-nav" id="sidebar-school-nav">
           <button type="button" class="school-nav-item active" data-school="" onclick="filterBySchool('')">
-            <span>All Schools</span>
+            <span>All Mzito Cohorts</span>
           </button>
-          <button type="button" class="school-nav-item ahs" data-school="SBS" onclick="filterBySchool('SBS')">
+          <button type="button" class="school-nav-item ahs" data-school="MZITO" onclick="filterBySchool('MZITO')">
             <span class="school-color-indicator ahs"></span>
-            <span>Business School (SBS)</span>
+            <span>Mzito Case Study</span>
           </button>
-          <button type="button" class="school-nav-item ahs" data-school="SCES" onclick="filterBySchool('SCES')">
+          <button type="button" class="school-nav-item ahs" data-school="BCOM-Y1" onclick="filterBySchool('BCOM-Y1')">
             <span class="school-color-indicator ahs"></span>
-            <span>Computing &amp; Eng. (SCES)</span>
+            <span>BCom Ent. — Year 1</span>
           </button>
-          <button type="button" class="school-nav-item aghs" data-school="SLS" onclick="filterBySchool('SLS')">
-            <span class="school-color-indicator aghs"></span>
-            <span>Law School (SLS)</span>
-          </button>
-          <button type="button" class="school-nav-item aghs" data-school="STH" onclick="filterBySchool('STH')">
-            <span class="school-color-indicator aghs"></span>
-            <span>Tourism &amp; Hosp. (STH)</span>
-          </button>
-          <button type="button" class="school-nav-item ahs" data-school="SIMS" onclick="filterBySchool('SIMS')">
+          <button type="button" class="school-nav-item ahs" data-school="BCOM-Y2" onclick="filterBySchool('BCOM-Y2')">
             <span class="school-color-indicator ahs"></span>
-            <span>Math Sciences (SIMS)</span>
+            <span>BCom Ent. — Year 2</span>
           </button>
-          <button type="button" class="school-nav-item aghs" data-school="SHSS" onclick="filterBySchool('SHSS')">
+          <button type="button" class="school-nav-item ahs" data-school="BCOM-Y3" onclick="filterBySchool('BCOM-Y3')">
+            <span class="school-color-indicator ahs"></span>
+            <span>BCom Ent. — Year 3</span>
+          </button>
+          <button type="button" class="school-nav-item ahs" data-school="BCOM-Y4" onclick="filterBySchool('BCOM-Y4')">
+            <span class="school-color-indicator ahs"></span>
+            <span>BCom Ent. — Year 4</span>
+          </button>
+          <button type="button" class="school-nav-item aghs" data-school="BCOM-ALUM" onclick="filterBySchool('BCOM-ALUM')">
             <span class="school-color-indicator aghs"></span>
-            <span>Humanities (SHSS)</span>
+            <span>Graduate / Alumni</span>
           </button>
         </div>
       </div>
@@ -540,9 +540,9 @@ $pageCanonicalPath = $requestedBiz
           <button type="button" class="rail-pill" data-rail-filter="has_perk">🎁 Perks</button>
           <button type="button" class="rail-pill" data-rail-filter="b2b_ready">🏢 B2B Ready</button>
           <button type="button" class="rail-pill" data-rail-filter="bookable">📅 Bookable</button>
-          <button type="button" class="rail-pill" data-rail-filter="SBS">🎓 SBS</button>
-          <button type="button" class="rail-pill" data-rail-filter="SCES">💻 SCES</button>
-          <button type="button" class="rail-pill" data-rail-filter="SLS">⚖️ SLS</button>
+          <button type="button" class="rail-pill" data-rail-filter="BCOM-Y4">🎓 BCom Yr 4</button>
+          <button type="button" class="rail-pill" data-rail-filter="BCOM-Y3">📚 BCom Yr 3</button>
+          <button type="button" class="rail-pill" data-rail-filter="BCOM-ALUM">🏅 BCom Alumni</button>
         </div>
       </div>
 
@@ -564,12 +564,12 @@ $pageCanonicalPath = $requestedBiz
         <div class="quick-pills" data-testid="quick-pills" style="margin-top:0.75rem;display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
           <button type="button" class="pill active" data-quick-filter="all" data-testid="quick-filter-all">All Verified</button>
           <button type="button" class="pill" data-quick-filter="open_now" data-testid="quick-filter-open-now">🟢 Open Now (EAT)</button>
-          <button type="button" class="pill" data-quick-filter="has_perk" data-testid="quick-filter-has-perk">🎁 Alumni Perks</button>
+          <button type="button" class="pill" data-quick-filter="has_perk" data-testid="quick-filter-has-perk">🎁 Student &amp; Cohort Perks</button>
           <button type="button" class="pill" data-quick-filter="b2b_ready" data-testid="quick-filter-b2b">🏢 B2B &amp; LPO Ready</button>
           <button type="button" class="pill" data-quick-filter="bookable" data-testid="quick-filter-bookable">📅 Book Appointment</button>
-          <button type="button" class="pill" data-quick-filter="SBS" data-testid="quick-filter-SBS">🎓 SBS</button>
-          <button type="button" class="pill" data-quick-filter="SCES" data-testid="quick-filter-SCES">💻 SCES</button>
-          <button type="button" class="pill" data-quick-filter="SLS" data-testid="quick-filter-SLS">⚖️ SLS</button>
+          <button type="button" class="pill" data-quick-filter="BCOM-Y4" data-testid="quick-filter-BCOM-Y4">🎓 BCom Yr 4</button>
+          <button type="button" class="pill" data-quick-filter="BCOM-Y3" data-testid="quick-filter-BCOM-Y3">📚 BCom Yr 3</button>
+          <button type="button" class="pill" data-quick-filter="BCOM-ALUM" data-testid="quick-filter-BCOM-ALUM">🏅 BCom Alumni</button>
         </div>
 
         <?php if ($isAdvisorEnabled): ?>
@@ -675,9 +675,9 @@ $pageCanonicalPath = $requestedBiz
           <div>
             <strong style="font-size:0.85rem;color:#00338D;">🗺️ Live Strathmore Proximity &amp; Pin Map</strong>
             <div style="font-size:0.72rem;color:#4B5563;display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-top:0.15rem;">
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00338D;border:1px solid #CBA052;"></span>Strathmore Blue = Verified Alumni</span>
+              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00338D;border:1px solid #CBA052;"></span>Strathmore Blue = Current Student Ventures</span>
               <span>•</span>
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, #00338D 0%, #960C22 68%, #C8102E 100%);border:1px solid #CBA052;"></span>Blue &amp; Red = Law / Tech / Humanities</span>
+              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, #00338D 0%, #960C22 68%, #C8102E 100%);border:1px solid #CBA052;"></span>Blue &amp; Red = Graduate / SBS Ventures</span>
             </div>
           </div>
           <div id="map-focus-actions" style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;"></div>
@@ -743,7 +743,7 @@ $pageCanonicalPath = $requestedBiz
 
         <div class="detail-chips-row">
           <span class="detail-chip status-on" id="detail-hours-chip" style="display:none;"></span>
-          <span class="detail-chip school" id="detail-school-chip">🎓 Verified Alum · <?= $requestedBiz ? htmlspecialchars(\MzitoBusinessHub\Config\StrathmoreSchools::badgeLabel((string)$requestedBiz['school_badge']), ENT_QUOTES, 'UTF-8') : 'Strathmore Alumni' ?></span>
+          <span class="detail-chip school" id="detail-school-chip">🎓 Verified Mzito Venture · <?= $requestedBiz ? htmlspecialchars(\MzitoBusinessHub\Config\StrathmoreSchools::badgeLabel((string)$requestedBiz['school_badge']), ENT_QUOTES, 'UTF-8') : 'Mzito Cohort' ?></span>
           <span class="detail-chip perk" id="detail-perk-chip" style="<?= ($requestedBiz && !empty($requestedBiz['alumni_perk'])) ? '' : 'display:none;' ?>">
             🎁 <?= $requestedBiz ? htmlspecialchars((string)$requestedBiz['alumni_perk'], ENT_QUOTES, 'UTF-8') : '' ?>
           </span>
@@ -821,7 +821,7 @@ $pageCanonicalPath = $requestedBiz
               <?php endif; ?>
             </div>
             <div class="banner-crest-meta">
-              <span class="banner-badge">Verified Strathmore Alumni Business</span>
+              <span class="banner-badge">Verified Mzito Case Study Venture</span>
               <span class="banner-hint">Photographs &amp; premises gallery coming soon</span>
             </div>
           </div>
@@ -968,7 +968,7 @@ $pageCanonicalPath = $requestedBiz
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
             <div>
-              <label for="rec-school" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Strathmore School / Institute</label>
+              <label for="rec-school" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">BCom Cohort / Level</label>
               <select id="rec-school" style="width:100%;padding:9px 10px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:13.5px;box-sizing:border-box;">
                 <?php
                   $initialSchool = ($alumniProfile && !empty($alumniProfile['school'])) ? $alumniProfile['school'] : \MzitoBusinessHub\Config\StrathmoreSchools::DEFAULT_SCHOOL;
@@ -981,20 +981,20 @@ $pageCanonicalPath = $requestedBiz
               </select>
             </div>
             <div>
-              <label for="rec-year" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Graduation Year</label>
-              <input type="number" id="rec-year" min="<?= \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= (int)date('Y') + 1 ?>" placeholder="e.g. 2016" value="<?= $alumniProfile && !empty($alumniProfile['year']) ? (int)$alumniProfile['year'] : '' ?>" style="width:100%;padding:9px 12px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:14px;box-sizing:border-box;">
+              <label for="rec-year" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Cohort / Graduation Year</label>
+              <input type="number" id="rec-year" min="<?= \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= \MzitoBusinessHub\Config\StrathmoreSchools::maxGraduationYear() ?>" placeholder="e.g. 2027" value="<?= $alumniProfile && !empty($alumniProfile['year']) ? (int)$alumniProfile['year'] : '' ?>" style="width:100%;padding:9px 12px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:14px;box-sizing:border-box;">
             </div>
           </div>
           <div style="margin-bottom:14px;">
-            <label for="rec-house" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Alumni Chapter / Cohort or Referee</label>
-            <input type="text" id="rec-house" list="rec-su-chapters" required maxlength="120" value="<?= htmlspecialchars((string)($alumniProfile['house'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. Class of 2016 Group or Ref: Jane Wanjiku" style="width:100%;padding:9px 10px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:13.5px;box-sizing:border-box;">
+            <label for="rec-house" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Mzito Case Study Group / Stream or Referee</label>
+            <input type="text" id="rec-house" list="rec-su-chapters" required maxlength="120" value="<?= htmlspecialchars((string)($alumniProfile['house'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. Mzito Case Study Group 2 or Class Rep" style="width:100%;padding:9px 10px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:13.5px;box-sizing:border-box;">
             <datalist id="rec-su-chapters">
               <?php foreach (\MzitoBusinessHub\Config\StrathmoreSchools::SUGGESTED_CHAPTERS as $chap): ?>
                 <option value="<?= htmlspecialchars($chap, ENT_QUOTES, 'UTF-8') ?>"></option>
               <?php endforeach; ?>
             </datalist>
             <p style="font-size:0.75rem;color:#94A3B8;margin:4px 0 0 0;line-height:1.3;">
-              🔒 Used strictly to verify Strathmore alumni affiliation and never shown publicly on recommendations.
+              🔒 Used strictly to verify BCom Entrepreneurship / Mzito Case Study affiliation and never shown publicly on recommendations.
             </p>
           </div>
           <div style="margin-bottom:16px;">
@@ -1056,7 +1056,7 @@ $pageCanonicalPath = $requestedBiz
       </div>
       <div class="modal-body">
         <p style="margin:0 0 0.9rem 0;font-size:0.88rem;color:#374151;line-height:1.5;">
-          Add <strong>Mzito Business Hub</strong> directly to your home screen for one-tap full-screen launch and offline access to verified Strathmore alumni contacts, WhatsApp links, and building directions — with zero app-store bloat.
+          Add <strong>Mzito Business Hub</strong> directly to your home screen for one-tap full-screen launch and offline access to businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study — with zero app-store bloat.
         </p>
         <div class="pwa-install-steps-grid">
           <div id="pwa-guide-ios" data-testid="pwa-guide-ios" class="pwa-platform-card">
@@ -1090,7 +1090,7 @@ $pageCanonicalPath = $requestedBiz
       </div>
       <div class="modal-body">
         <p style="margin:0 0 0.95rem 0;font-size:0.88rem;color:#374151;line-height:1.5;">
-          <strong>Mzito Business Hub</strong> keeps the front door 100% free for verified <strong>Strathmore University</strong> alumni founders while maintaining strict verification and privacy boundaries:
+          <strong>Mzito Business Hub</strong> keeps the front door 100% free for <strong>BCom Entrepreneurship (Mzito Case Study)</strong> student founders while maintaining strict verification and privacy boundaries:
         </p>
 <?= mbh_render_community_charter_clauses() ?>
         <div style="margin-top:1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;">
@@ -1149,7 +1149,7 @@ $pageCanonicalPath = $requestedBiz
     <div class="foot-inner">
       <div class="footer-charter-strip" data-testid="footer-charter-strip">
         <span>
-          📜 <strong>100% Free-Forever Core Directory:</strong> Verified Strathmore University alumni standard listings, map pins, direct contacts &amp; self-served bookings carry <strong>zero listing or commission fees</strong>.
+          📜 <strong>100% Free-Forever Core Directory:</strong> Verified BCom Entrepreneurship (Mzito Case Study) student listings, map pins, direct contacts &amp; self-served bookings carry <strong>zero listing or commission fees</strong>.
         </span>
         <a href="/charter.php" id="btn-open-charter-modal" data-testid="btn-open-charter-modal" class="footer-charter-btn">Read Community Charter</a>
       </div>
@@ -1178,8 +1178,8 @@ $pageCanonicalPath = $requestedBiz
         <nav class="foot-col" aria-label="Community">
           <h2>COMMUNITY</h2>
           <a href="https://strathmore.edu/" target="_blank" rel="noopener">Strathmore University &nearr;</a>
-          <a href="https://strathmore.edu/alumni/" target="_blank" rel="noopener">Strathmore Alumni &nearr;</a>
-          <a href="#invite" onclick="event.preventDefault(); if(window.copyInviteText){window.copyInviteText();}">Invite a Fellow Alumnus</a>
+          <a href="https://sbs.strathmore.edu/" target="_blank" rel="noopener">Strathmore Business School &nearr;</a>
+          <a href="#invite" onclick="event.preventDefault(); if(window.copyInviteText){window.copyInviteText();}">Invite a Fellow Student Founder</a>
           <a href="#install" onclick="event.preventDefault(); const m = document.getElementById('pwa-install-modal'); if (m) m.hidden=false;">Install app</a>
         </nav>
       </div>
@@ -1190,13 +1190,13 @@ $pageCanonicalPath = $requestedBiz
           <a href="https://strathmore.edu/" target="_blank" rel="noopener" class="school-badge ahs" style="text-decoration:none;padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" title="Visit Strathmore University (strathmore.edu)">
             <span>Strathmore</span> <span>&nearr;</span>
           </a>
-          <a href="https://strathmore.edu/alumni/" target="_blank" rel="noopener" class="school-badge aghs" style="text-decoration:none;padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" title="Strathmore University Alumni">
-            <span>Alumni</span> <span>&nearr;</span>
+          <a href="https://sbs.strathmore.edu/" target="_blank" rel="noopener" class="school-badge aghs" style="text-decoration:none;padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" title="Strathmore Business School — BCom Entrepreneurship">
+            <span>SBS · Mzito</span> <span>&nearr;</span>
           </a>
         </div>
         <div class="foot-base-text">
           <strong>Ut Omnes Unum Sint.</strong>
-          <div class="note">2026 Mzito Business Hub. An independent alumni community initiative connecting Strathmore University alumni enterprises worldwide. Not officially affiliated with Strathmore University.</div>
+          <div class="note">2026 Mzito Business Hub. Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study at Strathmore Business School.</div>
         </div>
       </div>
     </div>
@@ -1260,14 +1260,14 @@ $pageCanonicalPath = $requestedBiz
         </div>
       </div>
 
-      <!-- Section 4: Strathmore School -->
+      <!-- Section 4: BCom Entrepreneurship Cohort -->
       <div class="sheet-section">
-        <div class="sheet-section-title">STRATHMORE SCHOOL</div>
+        <div class="sheet-section-title">MZITO COHORT / LEVEL</div>
         <div class="sheet-segmented-group" id="sheet-school-group">
-          <button type="button" class="sheet-segment-btn active" data-sheet-school="">All Schools</button>
-          <button type="button" class="sheet-segment-btn" data-sheet-school="SBS">🎓 SBS</button>
-          <button type="button" class="sheet-segment-btn" data-sheet-school="SCES">💻 SCES</button>
-          <button type="button" class="sheet-segment-btn" data-sheet-school="SLS">⚖️ SLS</button>
+          <button type="button" class="sheet-segment-btn active" data-sheet-school="">All Cohorts</button>
+          <button type="button" class="sheet-segment-btn" data-sheet-school="BCOM-Y4">🎓 Yr 4</button>
+          <button type="button" class="sheet-segment-btn" data-sheet-school="BCOM-Y3">📚 Yr 3</button>
+          <button type="button" class="sheet-segment-btn" data-sheet-school="BCOM-ALUM">🏅 Alumni</button>
         </div>
       </div>
     </div>

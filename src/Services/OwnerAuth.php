@@ -615,17 +615,17 @@ final class OwnerAuth
 
         $schoolClean = \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode($school, !\MzitoBusinessHub\Config\StrathmoreSchools::isStrictVetting());
         if ($schoolClean === '' || !\MzitoBusinessHub\Config\StrathmoreSchools::isValidSchoolCode($schoolClean)) {
-            return ['success' => false, 'error' => 'Invalid Strathmore University School/Institute selection.'];
+            return ['success' => false, 'error' => 'Invalid BCom Entrepreneurship / Mzito Case Study cohort selection.'];
         }
 
         $houseClean = trim($house);
         if (!\MzitoBusinessHub\Config\StrathmoreSchools::isValidCohortOrReferee($houseClean)) {
-            return ['success' => false, 'error' => 'Please enter your Alumni Chapter / Cohort or Referee Name (2 to 120 characters).'];
+            return ['success' => false, 'error' => 'Please enter your Mzito Case Study Group, Class Stream, or Referee Name (2 to 120 characters).'];
         }
 
-        $maxYear = (int)date('Y') + 1;
+        $maxYear = \MzitoBusinessHub\Config\StrathmoreSchools::maxGraduationYear();
         if ($year !== null && !\MzitoBusinessHub\Config\StrathmoreSchools::isValidGraduationYear($year)) {
-            return ['success' => false, 'error' => "Graduation year must be between " . \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR . " and {$maxYear}."];
+            return ['success' => false, 'error' => "Graduation / cohort year must be between " . \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR . " and {$maxYear}."];
         }
 
         try {

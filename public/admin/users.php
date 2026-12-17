@@ -148,7 +148,7 @@ $currentUsersActionUrl = $buildUserPageUrl($userCurrentPage);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registered Users &amp; Owner Accounts — Mzito Business Hub Admin</title>
-<?= mbh_head_meta_tags('Registered Users — Mzito Business Hub Admin', 'Mzito Business Hub — Verified Alumni Business Directory of Strathmore University.', '/admin/users.php') ?>
+<?= mbh_head_meta_tags('Registered Users — Mzito Business Hub Admin', 'Mzito Business Hub — Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/admin/users.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>

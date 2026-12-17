@@ -277,8 +277,8 @@ if (!function_exists('mbh_app_version')) {
 
 if (!function_exists('mbh_head_meta_tags')) {
     function mbh_head_meta_tags(
-        string $title = 'Mzito Business Hub — Verified Strathmore University Alumni Business Directory',
-        string $description = 'Discover and support verified businesses owned by alumni of Strathmore University — Ut Omnes Unum Sint.',
+        string $title = 'Mzito Business Hub — BCom Entrepreneurship (Mzito Case Study)',
+        string $description = 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.',
         string $canonicalPath = '/'
     ): string {
         $baseUrl = rtrim((string)(getenv('APP_URL') ?: 'https://mbh.ericgitonga.com'), '/');
@@ -297,7 +297,7 @@ if (!function_exists('mbh_head_meta_tags')) {
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
             'name' => 'Mzito Business Hub',
-            'alternateName' => 'Strathmore University Verified Alumni Business Directory',
+            'alternateName' => 'BCom Entrepreneurship Mzito Case Study Business Directory',
             'url' => $baseUrl . '/',
             'publisher' => [
                 '@type' => 'Organization',
@@ -957,7 +957,7 @@ if (!function_exists('mbh_render_community_charter_clauses')) {
           <section class="charter-clause-card" data-testid="charter-clause-1">
             <div class="charter-clause-badge">1. Free-Forever Core Listing Guarantee</div>
             <p class="charter-clause-body">
-              Standard listings for verified <strong>Strathmore University</strong> alumni businesses are <strong>100% free forever</strong> &mdash; including up to 10 photos, Primary + Secondary specialties, live map pin &amp; turn-by-turn directions, and direct Call, WhatsApp, Email, and Website buttons.
+              Standard listings for verified <strong>BCom Entrepreneurship (Mzito Case Study)</strong> student businesses are <strong>100% free forever</strong> &mdash; including up to 10 photos, Primary + Secondary specialties, live map pin &amp; turn-by-turn directions, and direct Call, WhatsApp, Email, and Website buttons.
             </p>
           </section>
 

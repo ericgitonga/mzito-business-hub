@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$spamCheck['passed']) {
             if ($spamCheck['silent_drop']) {
                 // Silent 200 drop for automated bots/rate-limit trips to protect SMTP reputation
-                $successMessage = 'Thank you! Your Strathmore alumni business submission has been received for vetting.';
+                $successMessage = 'Thank you! Your Mzito Case Study student business submission has been received for verification.';
             } else {
                 $reasonMap = [
                     'layer2_invalid_signature' => 'Form security signature could not be verified. Please reload and try again.',
@@ -616,9 +616,9 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>List Your Business — Mzito Business Hub (Strathmore Alumni Directory)</title>
-  <meta name="description" content="Register your verified Strathmore University alumni business on the Mzito Business Hub directory.">
-<?= mbh_head_meta_tags('List Your Business — Mzito Business Hub (Strathmore Alumni Directory)', 'Register your verified Strathmore University alumni business on the Mzito Business Hub directory.', '/submit.php') ?>
+  <title>List Your Business — Mzito Business Hub (BCom Entrepreneurship · Mzito Case Study)</title>
+  <meta name="description" content="Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.">
+<?= mbh_head_meta_tags('List Your Business — Mzito Business Hub (BCom Entrepreneurship · Mzito Case Study)', 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.', '/submit.php') ?>
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body>
@@ -629,7 +629,7 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
         <div class="brand-crest">MBH</div>
         <div>
           <h1 class="brand-title">Mzito Business Hub</h1>
-          <p class="brand-subtitle">Register a Verified Strathmore Alumni Business</p>
+          <p class="brand-subtitle">Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.</p>
         </div>
       </a>
       <nav class="header-actions portal-header-actions">
@@ -686,7 +686,7 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
         <a href="/charter.php" class="charter-callout-link" data-testid="submit-charter-link">Read Full Community Charter &rarr;</a>
       </div>
       <p class="charter-callout-text">
-        Standard listings for verified <strong>Strathmore University</strong> alumni businesses are <strong>100% free forever</strong> &mdash; with <strong>zero listing fees</strong> and <strong>zero platform commission</strong> on your direct Call/WhatsApp/Website clicks, external booking links, built-in appointment requests, or B2B shortlist inquiries. Your school vetting details (<em>House, Year Left, School Number</em>) are permanently deleted the moment verification completes.
+        Standard listings for verified <strong>BCom Entrepreneurship (Mzito Case Study)</strong> student businesses are <strong>100% free forever</strong> &mdash; with <strong>zero listing fees</strong> and <strong>zero platform commission</strong> on your direct Call/WhatsApp/Website clicks, external booking links, built-in appointment requests, or B2B shortlist inquiries. Your school vetting details (<em>House, Year Left, School Number</em>) are permanently deleted the moment verification completes.
       </p>
     </section>
 
@@ -825,7 +825,7 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
           About you, for vetting
         </h2>
         <p style="font-size:0.82rem;color:#4B5563;margin:0 0 0.9rem 0;">
-          Used only to confirm you are an alum. Not shown publicly unless you tick the box below.
+          Used only to confirm your BCom Entrepreneurship / Mzito Case Study affiliation. Not shown publicly unless you tick the box below.
         </p>
 
         <div style="display:flex;flex-direction:column;gap:0.9rem;">
@@ -836,13 +836,13 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.9rem;">
             <div>
-              <label for="year_left" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Graduation Year / Cohort *</label>
-              <input type="number" id="year_left" name="year_left" class="input-control" min="<?= StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= (int)date('Y') + 1 ?>" placeholder="e.g. 2016" required>
+              <label for="year_left" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Cohort / Expected Graduation Year *</label>
+              <input type="number" id="year_left" name="year_left" class="input-control" min="<?= StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= StrathmoreSchools::maxGraduationYear() ?>" placeholder="e.g. 2027" required>
             </div>
 
             <div>
-              <label for="house_name" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Alumni Chapter / Cohort or Referee <?= $isStrictVetting ? '(optional)' : '*' ?></label>
-              <input type="text" id="house_name" name="house_name" list="su-chapters-datalist" maxlength="120" class="input-control" placeholder="e.g. Class of 2016 Group or Ref: Jane Wanjiku" <?= $isStrictVetting ? '' : 'required' ?>>
+              <label for="house_name" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Mzito Case Study Group / Stream or Referee <?= $isStrictVetting ? '(optional)' : '*' ?></label>
+              <input type="text" id="house_name" name="house_name" list="su-chapters-datalist" maxlength="120" class="input-control" placeholder="e.g. Mzito Case Study Group 2 or Ref: Class Rep" <?= $isStrictVetting ? '' : 'required' ?>>
               <datalist id="su-chapters-datalist">
                 <?php foreach ($suggestedChapters as $chap): ?>
                   <option value="<?= htmlspecialchars($chap, ENT_QUOTES, 'UTF-8') ?>"></option>
@@ -851,7 +851,7 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
             </div>
 
             <div>
-              <label for="school_code" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Strathmore School / Institute <?= $isStrictVetting ? '*' : '(optional)' ?></label>
+              <label for="school_code" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">BCom Entrepreneurship Cohort / Level <?= $isStrictVetting ? '*' : '(optional)' ?></label>
               <select id="school_code" name="school_code" class="select-control" <?= $isStrictVetting ? 'required' : '' ?>>
                 <?php foreach ($strathmoreSchools as $code => $label): ?>
                   <option value="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8') ?>" <?= $code === StrathmoreSchools::DEFAULT_SCHOOL ? 'selected' : '' ?>>
@@ -864,12 +864,12 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.9rem;">
             <div>
-              <label for="programme_name" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Programme / Degree (optional)</label>
-              <input type="text" id="programme_name" name="programme_name" maxlength="120" class="input-control" placeholder="e.g. BCOM, BBIT, LLB, MBA, CPA">
+              <label for="programme_name" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">BCom Specialization / Venture Track (optional)</label>
+              <input type="text" id="programme_name" name="programme_name" maxlength="120" class="input-control" placeholder="e.g. BCom Entrepreneurship — Mzito Case Study">
             </div>
             <div>
               <label for="school_number" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Student / Admission Number <?= $isStrictVetting ? '*' : '(optional)' ?></label>
-              <input type="text" id="school_number" name="school_number" maxlength="60" class="input-control" placeholder="e.g. 084521 (speeds up vetting)" <?= $isStrictVetting ? 'required' : '' ?>>
+              <input type="text" id="school_number" name="school_number" maxlength="60" class="input-control" placeholder="e.g. 164521 (speeds up vetting)" <?= $isStrictVetting ? 'required' : '' ?>>
             </div>
           </div>
           <p style="font-size:0.78rem;color:#6B7280;margin:-0.45rem 0 0 0;">
@@ -914,7 +914,7 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
                     </label>
                     <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
                       <input type="checkbox" id="simple-display-school" name="display_founder_school" value="1" <?= (!isset($_POST['display_founder_school']) || !empty($_POST['display_founder_school'])) ? 'checked' : '' ?> style="accent-color:#00338D;">
-                      <span>Include Strathmore School Affiliation (e.g. SBS, SCES, SLS)</span>
+                      <span>Include BCom Entrepreneurship Cohort Badge (e.g. Mzito Cohort, BCom Yr 4)</span>
                     </label>
                     <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
                       <input type="checkbox" id="simple-display-year" name="display_founder_year" value="1" <?= (!isset($_POST['display_founder_year']) || !empty($_POST['display_founder_year'])) ? 'checked' : '' ?> style="accent-color:#00338D;">
@@ -1029,8 +1029,8 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
         <!-- Primary & secondary industry sectors and statutory regulators are configured in Section 1 above -->
 
         <div style="margin-top:0.9rem;margin-bottom:1rem;">
-          <label for="alumni_perk" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Strathmore Alumni Perk / Discount (Optional)</label>
-          <input type="text" id="alumni_perk" name="alumni_perk" class="input-control" placeholder="e.g. 10% off for fellow Strathmore Alumni">
+          <label for="alumni_perk" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:0.3rem;">Mzito Cohort / Student Perk or Discount (Optional)</label>
+          <input type="text" id="alumni_perk" name="alumni_perk" class="input-control" placeholder="e.g. 10% off for fellow BCom Entrepreneurship students &amp; alumni">
         </div>
 
         <div style="display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.25rem;font-size:0.85rem;">
@@ -1528,7 +1528,7 @@ $isStrictVetting = StrathmoreSchools::isStrictVetting();
         const showYear = yearCb ? yearCb.checked : true;
 
         const schoolSelVal = document.getElementById('school_code');
-        const schoolVal = (schoolSelVal && schoolSelVal.value) ? schoolSelVal.value : 'SU';
+        const schoolVal = (schoolSelVal && schoolSelVal.value) ? schoolSelVal.value : 'MZITO';
         const yearInput = document.getElementById('year_left');
         let yearVal = yearInput && yearInput.value.trim() ? yearInput.value.trim() : '98';
         if (yearVal.length > 2) yearVal = yearVal.slice(-2);
