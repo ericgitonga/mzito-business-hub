@@ -69,9 +69,9 @@ if (!function_exists('mbh_render_maintenance_503')) {
   <title>Service Temporarily Unavailable — Mzito Business Hub</title>
   <style>
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#F9FAFB; color:#111827; display:flex; min-height:100vh; align-items:center; justify-content:center; padding:1.5rem; box-sizing:border-box; }
-    .card { max-width:520px; width:100%; background:#fff; border:2px solid #00338D; border-radius:14px; padding:2rem; box-shadow:0 8px 24px rgba(0,0,0,0.08); text-align:center; }
-    .crest { display:inline-flex; width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,#00338D,#C8102E); color:#fff; font-weight:800; align-items:center; justify-content:center; margin-bottom:0.85rem; }
-    h1 { margin:0 0 0.5rem 0; font-size:1.3rem; color:#00338D; }
+    .card { max-width:520px; width:100%; background:#fff; border:2px solid #1D4ED8; border-radius:14px; padding:2rem; box-shadow:0 8px 24px rgba(0,0,0,0.08); text-align:center; }
+    .crest { display:inline-flex; width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,#1D4ED8,#1D4ED8); color:#fff; font-weight:800; align-items:center; justify-content:center; margin-bottom:0.85rem; }
+    h1 { margin:0 0 0.5rem 0; font-size:1.3rem; color:#1D4ED8; }
     p { margin:0; font-size:0.92rem; color:#4B5563; line-height:1.55; }
   </style>
 </head>
@@ -319,7 +319,7 @@ if (!function_exists('mbh_head_meta_tags')) {
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#00338D">
+  <meta name="theme-color" content="#1D4ED8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -336,7 +336,7 @@ if (!function_exists('mbh_head_meta_tags')) {
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mzito Business Hub — Verified Alumni Business Directory of Strathmore University">
+  <meta property="og:image:alt" content="Mzito Business Hub — Verified Alumni Business Directory of BCom Entrepreneurship">
   <meta property="og:image" content="{$sqImg}">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
@@ -432,7 +432,7 @@ WRAP;
         return <<<HTML
         <!-- OPERATING HOURS: MON-FRI, SATURDAY & SUNDAY (EAT) -->
         <div style="margin-top:1rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:1rem;">
-          <div style="font-weight:800;font-size:0.88rem;color:#00338D;margin-bottom:0.65rem;">
+          <div style="font-weight:800;font-size:0.88rem;color:#1D4ED8;margin-bottom:0.65rem;">
             🕒 Operating Hours (EAT — Monday to Sunday)
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0.9rem;">
@@ -925,7 +925,7 @@ if (!function_exists('mbh_render_booking_fields')) {
             Turn your listing into a direct client booking channel — ideal for clinics, advocates, consultants, salons, photographers, tutors, and service studios.
           </p>
           <div class="booking-config-url-row">
-            <label for="booking_url" style="font-weight:700;font-size:0.82rem;display:block;margin-bottom:0.25rem;color:#00338D;">
+            <label for="booking_url" style="font-weight:700;font-size:0.82rem;display:block;margin-bottom:0.25rem;color:#1D4ED8;">
               External Booking Page URL <span style="font-weight:500;color:#6B7280;">(Optional — Calendly, Cal.com, Google Appointments, Booksy, Fresha, or your own booking page)</span>
             </label>
             <input

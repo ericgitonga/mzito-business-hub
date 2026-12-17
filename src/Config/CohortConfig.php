@@ -6,25 +6,25 @@ namespace MzitoBusinessHub\Config;
 /**
  * Mzito Business Hub — BCom Entrepreneurship (Mzito Case Study) Cohort & Vetting Configuration.
  *
- * Scoped specifically to businesses owned by BCom Entrepreneurship students (and graduates)
- * at Strathmore Business School (SBS) affiliated with the Mzito Case Study.
+ * Scoped specifically to businesses owned by BCom Entrepreneurship students affiliated with the
+ * Mzito Case Study.
  *
  * Prototype mode (default, MBH_VETTING_MODE=prototype):
- *   - Requires Cohort / Expected Graduation Year (1961 to current year + 6) and
+ *   - Requires Cohort / Expected Graduation Year (1990 to current year + 6) and
  *     Mzito Case Study Group / Class Stream or Referee Name.
  *   - Cohort / Academic Level defaults to 'MZITO' if omitted; Student / Admission Number is optional.
  *
  * Strict mode (future client upgrade, MBH_VETTING_MODE=strict):
- *   - Requires a specific BCom Entrepreneurship cohort level (Year 1–4, Graduate/Alumni, or SBS),
+ *   - Requires a specific BCom Entrepreneurship cohort level (Year 1–4 or Graduate/Alumni),
  *     Cohort / Expected Graduation Year, and Student / Admission Number.
  *
  * Kenya DPA 2019 Zero-Retention Invariant:
  *   Vetting fields live strictly in `business_vetting_queue` while pending and are hard-deleted
  *   on approval or rejection. Only the chosen public cohort badge (`school_badge`) is published.
  */
-final class StrathmoreSchools
+final class CohortConfig
 {
-    public const FOUNDING_YEAR = 1961;
+    public const FOUNDING_YEAR = 1990;
     public const FUTURE_YEAR_HORIZON = 6;
     public const DEFAULT_SCHOOL = 'MZITO';
     public const SITE_DESCRIPTION = 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.';
@@ -37,7 +37,6 @@ final class StrathmoreSchools
         'BCOM-Y3'   => 'BCom Entrepreneurship — Year 3',
         'BCOM-Y4'   => 'BCom Entrepreneurship — Year 4',
         'BCOM-ALUM' => 'BCom Entrepreneurship — Graduate / Alumni',
-        'SBS'       => 'Strathmore Business School (SBS)',
     ];
 
     /** @var array<string, string> */
@@ -48,7 +47,6 @@ final class StrathmoreSchools
         'BCOM-Y3'   => 'BCom Yr 3',
         'BCOM-Y4'   => 'BCom Yr 4',
         'BCOM-ALUM' => 'BCom Alumni',
-        'SBS'       => 'SBS',
     ];
 
     /** @var list<string> */
@@ -57,7 +55,7 @@ final class StrathmoreSchools
         'Mzito Case Study — Group 2',
         'Mzito Case Study — Group 3',
         'BCom Entrepreneurship Class Cohort',
-        'SBS Entrepreneurship Venture Lab',
+        'BCom Entrepreneurship Venture Lab',
         'Referred by Course Lecturer / Faculty Mentor',
         'Referred by Fellow Mzito Student Founder',
     ];
@@ -149,7 +147,7 @@ final class StrathmoreSchools
 
         if ($strict) {
             if (!in_array($codeNorm, self::specificSchoolCodes(), true)) {
-                $errors[] = 'Please select your BCom Entrepreneurship cohort level (Year 1–4, Graduate/Alumni, or SBS).';
+                $errors[] = 'Please select your BCom Entrepreneurship cohort level (Year 1–4 or Graduate/Alumni).';
             }
         } elseif ($codeNorm !== '' && !self::isValidSchoolCode($codeNorm)) {
             $errors[] = 'Please select a valid BCom Entrepreneurship / Mzito Case Study cohort option.';
@@ -168,7 +166,7 @@ final class StrathmoreSchools
 
         $numClean = trim($studentNumber);
         if ($strict && $numClean === '') {
-            $errors[] = 'Please enter your Strathmore Student / Admission Number for strict verification.';
+            $errors[] = 'Please enter your Student / Admission Number for strict verification.';
         } elseif ($numClean !== '' && mb_strlen($numClean) > 60) {
             $errors[] = 'Student / Admission Number must be 60 characters or fewer.';
         }

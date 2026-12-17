@@ -71,7 +71,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
   <main style="max-width:460px;margin:3rem auto;padding:0 1.25rem;">
     <section style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
-      <h2 style="margin-top:0;color:#C8102E;font-size:1.15rem;">Sign Out of Owner Portal?</h2>
+      <h2 style="margin-top:0;color:#1D4ED8;font-size:1.15rem;">Sign Out of Owner Portal?</h2>
       <p style="font-size:0.86rem;color:#4B5563;">
         Confirm below to sign out <strong><?= htmlspecialchars((string)$currentOwner['email'], ENT_QUOTES, 'UTF-8') ?></strong> on this browser.
       </p>

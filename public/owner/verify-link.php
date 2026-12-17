@@ -75,8 +75,8 @@ $csrfToken = AntiSpamGate::generateCsrfToken();
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body style="background:#FAF8F4;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;">
-  <main style="max-width:460px;width:100%;background:#FFFFFF;border:2px solid #00338D;border-radius:14px;padding:1.75rem;box-shadow:0 10px 28px rgba(0,0,0,0.08);text-align:center;">
-    <h1 style="margin:0 0 0.5rem 0;font-size:1.3rem;color:#00338D;">Confirm Owner Sign-In</h1>
+  <main style="max-width:460px;width:100%;background:#FFFFFF;border:2px solid #1D4ED8;border-radius:14px;padding:1.75rem;box-shadow:0 10px 28px rgba(0,0,0,0.08);text-align:center;">
+    <h1 style="margin:0 0 0.5rem 0;font-size:1.3rem;color:#1D4ED8;">Confirm Owner Sign-In</h1>
     <p style="margin:0 0 1.25rem 0;font-size:0.9rem;color:#4B5563;line-height:1.5;">
       Click below to complete your single-use sign-in to the <strong>Mzito Business Hub</strong> Owner Portal.
     </p>

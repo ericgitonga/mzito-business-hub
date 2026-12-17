@@ -113,9 +113,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
       <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
     </head>
     <body style="padding:2rem;">
-      <div style="max-width:600px;margin:2rem auto;background:#fff;border:2px solid #00338D;border-radius:14px;padding:1.75rem;">
-        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#00338D;letter-spacing:0.04em;">🔒 Single-Use Signed Moderation Confirmation</div>
-        <h2 style="margin:0.35rem 0 0.65rem 0;color:#C8102E;">
+      <div style="max-width:600px;margin:2rem auto;background:#fff;border:2px solid #1D4ED8;border-radius:14px;padding:1.75rem;">
+        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#1D4ED8;letter-spacing:0.04em;">🔒 Single-Use Signed Moderation Confirmation</div>
+        <h2 style="margin:0.35rem 0 0.65rem 0;color:#1D4ED8;">
           Confirm <?= htmlspecialchars(ucfirst($action), ENT_QUOTES, 'UTF-8') ?> for <?= htmlspecialchars((string)$biz['name'], ENT_QUOTES, 'UTF-8') ?> (#<?= (int)($biz['business_number'] ?: $biz['id']) ?>)
         </h2>
         <p style="color:#374151;font-size:0.92rem;line-height:1.55;">
@@ -192,8 +192,8 @@ if ($wantsJson) {
   <link rel="stylesheet" href="/assets/css/app.css?v=<?= urlencode(mbh_app_version()) ?>">
 </head>
 <body style="padding:2rem;">
-  <div data-testid="review-action-completed" style="max-width:600px;margin:2rem auto;background:#fff;border:2px solid #00338D;border-radius:14px;padding:1.75rem;">
-    <h2 style="margin-top:0;color:#00338D;">✓ Business #<?= (int)$result['business_id'] ?> <?= htmlspecialchars(ucfirst($result['new_status']), ENT_QUOTES, 'UTF-8') ?></h2>
+  <div data-testid="review-action-completed" style="max-width:600px;margin:2rem auto;background:#fff;border:2px solid #1D4ED8;border-radius:14px;padding:1.75rem;">
+    <h2 style="margin-top:0;color:#1D4ED8;">✓ Business #<?= (int)$result['business_id'] ?> <?= htmlspecialchars(ucfirst($result['new_status']), ENT_QUOTES, 'UTF-8') ?></h2>
     <p>
       <strong>Cryptographic Vetting Disposal Completed:</strong>
       <code><?= (int)$result['vetting_rows_purged'] ?></code> vetting record(s) containing House, Year Left, and School Number were permanently deleted from <code>business_vetting_queue</code>.

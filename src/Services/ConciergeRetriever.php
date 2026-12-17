@@ -282,7 +282,7 @@ final class ConciergeRetriever
                         'specialty_name' => $targetSpecialty,
                         'underlying_need_label' => $adjMeta['underlying_need_label'],
                         'rationale' => $adjMeta['rationale'],
-                        'invite_prompt' => "Know a fellow Strathmore in {$targetSpecialty}? Invite them to list their biashara!",
+                        'invite_prompt' => "Know a fellow Mzito in {$targetSpecialty}? Invite them to list their biashara!",
                     ];
                 }
             }

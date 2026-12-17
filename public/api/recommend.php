@@ -294,13 +294,13 @@ try {
         exit;
     }
 
-    $rawSchool = strtoupper(trim((string)($data['school'] ?? \MzitoBusinessHub\Config\StrathmoreSchools::DEFAULT_SCHOOL)));
-    $school = \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode($rawSchool, true);
+    $rawSchool = strtoupper(trim((string)($data['school'] ?? \MzitoBusinessHub\Config\CohortConfig::DEFAULT_SCHOOL)));
+    $school = \MzitoBusinessHub\Config\CohortConfig::normalizeSchoolCode($rawSchool, true);
 
     $year = null;
     if (!empty($data['year'])) {
         $yearInt = (int)$data['year'];
-        if (\MzitoBusinessHub\Config\StrathmoreSchools::isValidGraduationYear($yearInt)) {
+        if (\MzitoBusinessHub\Config\CohortConfig::isValidGraduationYear($yearInt)) {
             $year = $yearInt;
         }
     }

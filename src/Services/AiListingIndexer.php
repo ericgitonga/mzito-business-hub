@@ -92,7 +92,7 @@ final class AiListingIndexer
         $alumniPerk = self::sanitizePromptInjection(trim((string)($biz['alumni_perk'] ?? '')));
         $perkStr = $alumniPerk !== '' ? $alumniPerk : 'None listed';
 
-        $schoolBadge = \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode((string)($biz['school_badge'] ?? ''));
+        $schoolBadge = \MzitoBusinessHub\Config\CohortConfig::normalizeSchoolCode((string)($biz['school_badge'] ?? ''));
 
         $lines = [
             "Business: {$name}",
@@ -174,7 +174,7 @@ final class AiListingIndexer
             trim((string)($biz['name'] ?? '')),
             trim((string)($biz['tagline'] ?? '')),
             trim((string)($biz['description'] ?? '')),
-            (string)($biz['school_badge'] ?? \MzitoBusinessHub\Config\StrathmoreSchools::DEFAULT_SCHOOL),
+            (string)($biz['school_badge'] ?? \MzitoBusinessHub\Config\CohortConfig::DEFAULT_SCHOOL),
             (int)($biz['sector_id'] ?? 0),
             (int)($biz['specialty_id'] ?? 0),
             (int)($biz['secondary_sector_id'] ?? 0),

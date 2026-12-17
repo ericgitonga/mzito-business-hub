@@ -21,7 +21,7 @@ $defaultSpecId   = !empty($taxonomyTree[0]['specialties'][0]['id']) ? (int)$taxo
 
 $form = [
     'name' => '',
-    'school_badge' => \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode((string)($_GET['school'] ?? '')),
+    'school_badge' => \MzitoBusinessHub\Config\CohortConfig::normalizeSchoolCode((string)($_GET['school'] ?? '')),
     'status' => 'approved',
     'tagline' => '',
     'description' => '',
@@ -146,7 +146,7 @@ $tokens = AntiSpamGate::generateFormTokens();
       <a href="/admin/index.php" class="brand-group">
         <div class="brand-crest">MBH</div>
         <div>
-          <h1 class="brand-title">Direct Add Known Strathmore Business</h1>
+          <h1 class="brand-title">Direct Add Known Mzito Case Study Business</h1>
           <p class="brand-subtitle">Auto-Extract from Website URL &amp; Publish Directly (Bypasses Public Verification Queue)</p>
         </div>
       </a>
@@ -172,7 +172,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <!-- Step 1: Optional 1-Click Website URL Auto-Fill -->
     <section class="autofill-box">
-      <h2 style="margin:0 0 0.35rem 0;font-size:1.02rem;color:#C8102E;">⚡ 1-Click Website URL Auto-Fill (Optional — Skip if Business Has No Website)</h2>
+      <h2 style="margin:0 0 0.35rem 0;font-size:1.02rem;color:#1D4ED8;">⚡ 1-Click Website URL Auto-Fill (Optional — Skip if Business Has No Website)</h2>
       <p style="margin:0 0 0.65rem 0;font-size:0.82rem;color:#4B5563;">
         Paste the business website URL to automatically pull its name, tagline, description, category, phone, email, address, coordinates, and social links.
       </p>
@@ -196,7 +196,7 @@ $tokens = AntiSpamGate::generateFormTokens();
         <div>
           <label style="font-weight:700;font-size:0.84rem;display:block;margin-bottom:0.25rem;">School Affiliation *</label>
           <select name="school_badge" class="select-control">
-            <?php foreach (\MzitoBusinessHub\Config\StrathmoreSchools::SCHOOLS as $k => $lbl): ?>
+            <?php foreach (\MzitoBusinessHub\Config\CohortConfig::SCHOOLS as $k => $lbl): ?>
               <option value="<?= $k ?>" <?= $form['school_badge'] === $k ? 'selected' : '' ?>><?= $lbl ?></option>
             <?php endforeach; ?>
           </select>
@@ -477,7 +477,7 @@ $tokens = AntiSpamGate::generateFormTokens();
           if (!url) return;
           btnAuto.disabled = true;
           statusBox.style.display = 'block';
-          statusBox.style.color = '#00338D';
+          statusBox.style.color = '#1D4ED8';
           statusBox.textContent = 'Extracting details from website...';
           try {
             const csrf = document.getElementById('csrf_token').value;

@@ -302,9 +302,9 @@ $googleReady = OwnerAuth::isGoogleSsoConfigured($pdo);
       </div>
     <?php endif; ?>
 
-    <section style="background:#fff;border:2px solid #00338D;border-radius:14px;padding:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
-      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:#00338D;letter-spacing:0.04em;">✓ Single-Use Signed Invitation Link</div>
-      <h2 style="margin:0.2rem 0 0.4rem 0;color:#C8102E;font-size:1.25rem;">
+    <section style="background:#fff;border:2px solid #1D4ED8;border-radius:14px;padding:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:#1D4ED8;letter-spacing:0.04em;">✓ Single-Use Signed Invitation Link</div>
+      <h2 style="margin:0.2rem 0 0.4rem 0;color:#1D4ED8;font-size:1.25rem;">
         Manage <?= htmlspecialchars((string)$biz['name'], ENT_QUOTES, 'UTF-8') ?>
       </h2>
       <p style="margin:0 0 1.15rem 0;font-size:0.86rem;color:#4B5563;">
@@ -335,7 +335,7 @@ $googleReady = OwnerAuth::isGoogleSsoConfigured($pdo);
             </label>
             <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;">
               <input type="checkbox" name="claim_publication_consent" data-testid="claim-consent-checkbox" value="1" required style="margin-top:0.2rem;">
-              <span><strong>Directory Publication Consent:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#C8102E;text-decoration:underline;">Privacy Notice</a> and explicitly consent to publishing this business's profile, location, and public contact details in the Mzito Business Hub directory. *</span>
+              <span><strong>Directory Publication Consent:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Privacy Notice</a> and explicitly consent to publishing this business's profile, location, and public contact details in the Mzito Business Hub directory. *</span>
             </label>
           </div>
           <button type="submit" data-testid="authenticated-claim-submit" class="btn btn-green" style="width:100%;justify-content:center;padding:0.75rem 1rem;font-size:0.94rem;">
@@ -391,7 +391,7 @@ $googleReady = OwnerAuth::isGoogleSsoConfigured($pdo);
             </label>
             <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;">
               <input type="checkbox" name="claim_publication_consent" data-testid="claim-consent-checkbox" value="1" required style="margin-top:0.2rem;">
-              <span><strong>Directory Publication Consent:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#C8102E;text-decoration:underline;">Privacy Notice</a> and explicitly consent to publishing this business's profile, location, and public contact details in the Mzito Business Hub directory. *</span>
+              <span><strong>Directory Publication Consent:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Privacy Notice</a> and explicitly consent to publishing this business's profile, location, and public contact details in the Mzito Business Hub directory. *</span>
             </label>
           </div>
 
@@ -400,7 +400,7 @@ $googleReady = OwnerAuth::isGoogleSsoConfigured($pdo);
           </button>
         </form>
         <div style="margin-top:0.95rem;text-align:center;font-size:0.83rem;">
-          <a href="/owner/claim.php?<?= htmlspecialchars(http_build_query(array_filter(['biz_id' => $bizId, 'exp' => $exp, 'sig' => $sig, 'em' => $invitedEmail])), ENT_QUOTES, 'UTF-8') ?>" id="claim-otp-resend-link" data-testid="otp-resend-link" style="color:#C8102E;font-weight:700;">Request a fresh code</a>
+          <a href="/owner/claim.php?<?= htmlspecialchars(http_build_query(array_filter(['biz_id' => $bizId, 'exp' => $exp, 'sig' => $sig, 'em' => $invitedEmail])), ENT_QUOTES, 'UTF-8') ?>" id="claim-otp-resend-link" data-testid="otp-resend-link" style="color:#1D4ED8;font-weight:700;">Request a fresh code</a>
         </div>
       <?php else: ?>
         <?php if ($googleReady): ?>
@@ -454,7 +454,7 @@ $googleReady = OwnerAuth::isGoogleSsoConfigured($pdo);
               <input type="hidden" name="sig" value="<?= htmlspecialchars($sig, ENT_QUOTES, 'UTF-8') ?>">
               <input type="hidden" name="em" value="<?= htmlspecialchars($invitedEmail, ENT_QUOTES, 'UTF-8') ?>">
 
-              <div style="font-size:0.83rem;font-weight:800;color:#00338D;margin-bottom:0.45rem;">Already have an Owner Password? Sign in directly to claim:</div>
+              <div style="font-size:0.83rem;font-weight:800;color:#1D4ED8;margin-bottom:0.45rem;">Already have an Owner Password? Sign in directly to claim:</div>
               <input type="hidden" name="owner_email" value="<?= htmlspecialchars($suggestedEmail, ENT_QUOTES, 'UTF-8') ?>">
           <div style="background:#F9FAFB;border:1px solid #D1D5DB;border-radius:10px;padding:0.85rem;margin-bottom:1rem;font-size:0.81rem;color:#1F2937;">
             <label style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.55rem;cursor:pointer;">
@@ -463,7 +463,7 @@ $googleReady = OwnerAuth::isGoogleSsoConfigured($pdo);
             </label>
             <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;">
               <input type="checkbox" name="claim_publication_consent" data-testid="claim-consent-checkbox" value="1" required style="margin-top:0.2rem;">
-              <span><strong>Directory Publication Consent:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#C8102E;text-decoration:underline;">Privacy Notice</a> and explicitly consent to publishing this business's profile, location, and public contact details in the Mzito Business Hub directory. *</span>
+              <span><strong>Directory Publication Consent:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Privacy Notice</a> and explicitly consent to publishing this business's profile, location, and public contact details in the Mzito Business Hub directory. *</span>
             </label>
           </div>
               <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">

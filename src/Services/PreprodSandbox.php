@@ -463,11 +463,11 @@ final class PreprodSandbox
   <title>Pre-Prod Preview Sandbox Gate — Mzito Business Hub</title>
   <style>
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#F9FAFB; color:#111827; }
-    .hdr { background:linear-gradient(135deg,#00338D,#C8102E); color:#fff; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+    .hdr { background:linear-gradient(135deg,#1D4ED8,#1D4ED8); color:#fff; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
     .card { max-width:460px; margin:3.5rem auto; background:#fff; border:2px solid #F59E0B; border-radius:14px; padding:1.75rem; box-shadow:0 8px 24px rgba(0,0,0,0.08); }
     .badge { display:inline-block; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:999px; padding:0.2rem 0.65rem; font-size:0.75rem; font-weight:800; margin-bottom:0.65rem; }
     input[type="password"] { width:100%; box-sizing:border-box; padding:0.65rem 0.85rem; border:1px solid #D1D5DB; border-radius:8px; font-size:0.95rem; margin-top:0.35rem; }
-    button { width:100%; margin-top:1rem; background:#00338D; color:#fff; border:none; border-radius:8px; padding:0.72rem 1rem; font-size:0.95rem; font-weight:700; cursor:pointer; }
+    button { width:100%; margin-top:1rem; background:#1D4ED8; color:#fff; border:none; border-radius:8px; padding:0.72rem 1rem; font-size:0.95rem; font-weight:700; cursor:pointer; }
     button:hover { background:#0D3B31; }
   </style>
 </head>
@@ -481,7 +481,7 @@ final class PreprodSandbox
   </header>
   <main class="card">
     <span class="badge">🧪 ADMIN PREVIEW GATE</span>
-    <h1 style="margin:0 0 0.4rem 0;font-size:1.3rem;color:#00338D;">Unlock Pre-Prod Preview Site</h1>
+    <h1 style="margin:0 0 0.4rem 0;font-size:1.3rem;color:#1D4ED8;">Unlock Pre-Prod Preview Site</h1>
     <p style="margin:0 0 1.15rem 0;font-size:0.88rem;color:#4B5563;line-height:1.5;">
       Enter your Mzito Business Hub Admin password (or open 1-click from the Live Admin Console) to test pre-production code, dummy listings, owner workflows, and automated checks safely.
     </p>
@@ -662,7 +662,7 @@ SCRIPT;
     <a href="{$bEsc}/owner/login.php" style="color:#78350F;font-weight:700;text-decoration:underline;">Owner Portal</a>
     <span>·</span>
     <a href="{$bEsc}/admin/sandbox.php" style="background:#D97706;color:#fff;text-decoration:none;padding:0.2rem 0.6rem;border-radius:6px;font-weight:800;">🛠️ Sandbox &amp; Outbox</a>
-    <a href="https://mbh.ericgitonga.com/admin/index.php" style="background:#00338D;color:#fff;text-decoration:none;padding:0.2rem 0.6rem;border-radius:6px;font-weight:700;">↗ Live Prod</a>
+    <a href="https://mbh.ericgitonga.com/admin/index.php" style="background:#1D4ED8;color:#fff;text-decoration:none;padding:0.2rem 0.6rem;border-radius:6px;font-weight:700;">↗ Live Prod</a>
   </div>
 </div>
 BANNER;
@@ -729,8 +729,8 @@ BANNER;
 
         $approvedSamples = [
             [
-                'name' => '[DEMO] Ole Sangale Specialty Coffee & Roastery',
-                'tagline' => 'Single-origin Kenyan AA coffee bar & student coworking patio in Madaraka (Sandbox Demo)',
+                'name' => '[DEMO] Kilimani Specialty Coffee & Roastery',
+                'tagline' => 'Single-origin Kenyan AA coffee bar & student coworking patio in Upper Hill (Sandbox Demo)',
                 'description' => 'Fictional sandbox demo listing verifying Google Maps !3d!4d pin coordinate inference, EAT operating hours, and BCom Entrepreneurship (Mzito Case Study) badge styling.',
                 'school_badge' => 'BCOM-Y4',
                 'sector_id' => $foodSec,
@@ -738,9 +738,9 @@ BANNER;
                 'service_mode' => 'physical',
                 'country' => 'Kenya',
                 'city_county' => 'Nairobi',
-                'area_neighborhood' => 'Madaraka',
-                'street_road' => 'Ole Sangale Road, Madaraka',
-                'google_maps_url' => 'https://www.google.com/maps/place/Madaraka/@-1.3095,36.8126,15z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d-1.309500!4d36.812600',
+                'area_neighborhood' => 'Upper Hill',
+                'street_road' => 'Argwings Kodhek Road, Kilimani',
+                'google_maps_url' => 'https://www.google.com/maps/place/Upper+Hill/@-1.3095,36.8126,15z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d-1.309500!4d36.812600',
                 'phone_primary' => '+254700111001',
                 'whatsapp_number' => '+254700111001',
                 'email_public' => 'roasters@demo-sandbox.example',
@@ -748,7 +748,7 @@ BANNER;
                 'operating_hours_json' => $standardHours,
             ],
             [
-                'name' => '[DEMO] Madaraka Chambers Advocates',
+                'name' => '[DEMO] Upper Hill Chambers Advocates',
                 'tagline' => 'Commercial, Corporate & Technology Law Practice (Sandbox Demo)',
                 'description' => 'Fictional sandbox BCom Entrepreneurship graduate regulated legal & compliance practice verifying LSK statutory regulator badge styling.',
                 'school_badge' => 'BCOM-ALUM',
@@ -763,12 +763,12 @@ BANNER;
                 'plus_code' => '6GCRMVR7+8V',
                 'phone_primary' => '+254700111002',
                 'whatsapp_number' => '+254700111002',
-                'email_public' => 'partners@madarakachambers-demo.example',
-                'website_url' => 'https://madarakachambers-demo.example',
+                'email_public' => 'partners@upperhilllegal-demo.example',
+                'website_url' => 'https://upperhilllegal-demo.example',
                 'operating_hours_json' => $standardHours,
             ],
             [
-                'name' => '[DEMO] Siwaka Cloud & AI Engineering LLC',
+                'name' => '[DEMO] Westlands Cloud & AI Engineering LLC',
                 'tagline' => 'Diaspora Cloud & AI Engineering Studio (Sandbox Demo)',
                 'description' => 'Fictional remote BCom Entrepreneurship (Mzito Case Study) listing verifying United States -> State (Texas) administrative unit selection.',
                 'school_badge' => 'BCOM-Y3',
@@ -779,8 +779,8 @@ BANNER;
                 'city_county' => 'Texas',
                 'area_neighborhood' => 'Austin (Remote)',
                 'phone_primary' => '+15125550199',
-                'email_public' => 'hello@siwakacloud-demo.example',
-                'website_url' => 'https://siwakacloud-demo.example',
+                'email_public' => 'hello@westlandscloud-demo.example',
+                'website_url' => 'https://westlandscloud-demo.example',
                 'operating_hours_json' => $standardHours,
             ],
         ];
@@ -788,7 +788,7 @@ BANNER;
         $pendingSamples = [
             [
                 'biz' => [
-                    'name' => '[DEMO PENDING] Keri Road Clean Energy & Solar',
+                    'name' => '[DEMO PENDING] Riverside Clean Energy & Solar',
                     'tagline' => 'Commercial C&I solar microgrids & battery backup (Sandbox Queue Test)',
                     'description' => 'Pending demo submission for testing 1-click Admin Approve/Reject and immediate hard-deletion of alumni vetting data.',
                     'school_badge' => 'BCOM-Y3',
@@ -798,13 +798,13 @@ BANNER;
                     'country' => 'Kenya',
                     'city_county' => 'Nairobi',
                     'area_neighborhood' => 'South C',
-                    'street_road' => 'Keri Road, South C',
+                    'street_road' => 'Riverside Drive, Westlands',
                     'latitude' => -1.3148,
                     'longitude' => 36.8225,
                     'phone_primary' => '+254700222001',
                     'whatsapp_number' => '+254700222001',
-                    'email_public' => 'info@kerisolar-demo.example',
-                    'website_url' => 'https://kerisolar-demo.example',
+                    'email_public' => 'info@riversidesolar-demo.example',
+                    'website_url' => 'https://riversidesolar-demo.example',
                     'operating_hours_json' => $standardHours,
                     'status' => 'pending',
                 ],

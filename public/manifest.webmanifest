@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F7F9FC",
-  "theme_color": "#00338D",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1D4ED8",
   "categories": [
     "business",
     "shopping",
@@ -51,7 +51,7 @@
     {
       "name": "Book Appointment",
       "short_name": "Book",
-      "description": "Browse Strathmore businesses accepting appointment & consultation bookings",
+      "description": "Browse Mzito Case Study businesses accepting appointment & consultation bookings",
       "url": "/?source=pwa&filter=bookable",
       "icons": [
         {

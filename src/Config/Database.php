@@ -9,7 +9,7 @@ use RuntimeException;
 
 final class Database
 {
-    public const SCHEMA_INIT_VERSION = '2026-12-mbh-v2-bcom-mzito';
+    public const SCHEMA_INIT_VERSION = '2026-12-mbh-v3-blue-white';
     private static ?PDO $pdo = null;
     private static bool $envLoaded = false;
     private static string $activeDriver = 'sqlite';

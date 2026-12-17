@@ -25,12 +25,12 @@ if (!PreprodSandbox::isPreprod()) {
 <body style="background:#F9FAFB;padding:2rem;font-family:system-ui,-apple-system,sans-serif;">
   <div style="max-width:600px;margin:3rem auto;background:#fff;border:1px solid #D1D5DB;border-radius:12px;padding:2rem;box-shadow:0 4px 12px rgba(0,0,0,0.06);">
     <span style="display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;border-radius:999px;padding:0.25rem 0.75rem;font-size:0.78rem;font-weight:800;margin-bottom:0.75rem;">🛡️ PRODUCTION PROTECTED</span>
-    <h1 style="margin:0 0 0.5rem 0;color:#00338D;font-size:1.35rem;">Sandbox Controls Restricted to Preview</h1>
+    <h1 style="margin:0 0 0.5rem 0;color:#1D4ED8;font-size:1.35rem;">Sandbox Controls Restricted to Preview</h1>
     <p style="color:#4B5563;font-size:0.92rem;line-height:1.5;margin-bottom:1.5rem;">
       Database resetting, mock listing seeding, and email outbox clearing are strictly disabled on the Live Production MySQL database to protect real business records.
     </p>
     <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-      <a href="https://mbh.ericgitonga.com/admin/sandbox.php" class="btn btn-green" style="font-weight:700;padding:0.65rem 1.25rem;border-radius:8px;text-decoration:none;color:#fff;background:#00338D;">Open Preview Sandbox &rarr;</a>
+      <a href="https://mbh.ericgitonga.com/admin/sandbox.php" class="btn btn-green" style="font-weight:700;padding:0.65rem 1.25rem;border-radius:8px;text-decoration:none;color:#fff;background:#1D4ED8;">Open Preview Sandbox &rarr;</a>
       <a href="/admin/index.php" class="btn btn-outline" style="font-weight:700;padding:0.65rem 1.25rem;border-radius:8px;text-decoration:none;color:#374151;border:1px solid #D1D5DB;">&larr; Back to Admin Console</a>
     </div>
   </div>
@@ -152,21 +152,21 @@ $sqlitePath = Database::env('DB_SQLITE_PATH', 'storage/preprod.sqlite');
         <div style="font-size:1.25rem;font-weight:800;color:#92400E;margin-top:0.2rem;">PRE-PROD · v<?= htmlspecialchars($currentVersion, ENT_QUOTES, 'UTF-8') ?></div>
         <div style="font-size:0.76rem;color:#4B5563;margin-top:0.2rem;">Driver: <strong><?= htmlspecialchars(strtoupper(Database::getActiveDriver()), ENT_QUOTES, 'UTF-8') ?></strong> (Isolated)</div>
       </div>
-      <div style="background:#fff;border:1px solid #E5E7EB;border-left:5px solid #00338D;border-radius:12px;padding:1rem;">
+      <div style="background:#fff;border:1px solid #E5E7EB;border-left:5px solid #1D4ED8;border-radius:12px;padding:1rem;">
         <div style="font-size:0.75rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Pre-Prod Listings</div>
-        <div style="font-size:1.25rem;font-weight:800;color:#00338D;margin-top:0.2rem;"><?= $approvedCount ?> Approved · <?= $pendingCount ?> Pending</div>
+        <div style="font-size:1.25rem;font-weight:800;color:#1D4ED8;margin-top:0.2rem;"><?= $approvedCount ?> Approved · <?= $pendingCount ?> Pending</div>
         <div style="font-size:0.76rem;color:#4B5563;margin-top:0.2rem;"><?= $dummyCount ?> dummy · <?= $ownersCount ?> test owner account(s)</div>
       </div>
-      <div style="background:#fff;border:1px solid #E5E7EB;border-left:5px solid #C8102E;border-radius:12px;padding:1rem;">
+      <div style="background:#fff;border:1px solid #E5E7EB;border-left:5px solid #1D4ED8;border-radius:12px;padding:1rem;">
         <div style="font-size:0.75rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Outbound SMTP Safety</div>
-        <div style="font-size:1.25rem;font-weight:800;color:#C8102E;margin-top:0.2rem;">100% SIMULATED</div>
+        <div style="font-size:1.25rem;font-weight:800;color:#1D4ED8;margin-top:0.2rem;">100% SIMULATED</div>
         <div style="font-size:0.76rem;color:#4B5563;margin-top:0.2rem;"><?= count($outboxRows) ?> intercepted email(s) below</div>
       </div>
     </div>
 
     <!-- 1-Click Sandbox Actions -->
     <section style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.35rem;margin-bottom:1.5rem;">
-      <h2 style="margin:0 0 0.35rem 0;color:#00338D;font-size:1.15rem;">1. Pre-Prod Database &amp; Test Actions</h2>
+      <h2 style="margin:0 0 0.35rem 0;color:#1D4ED8;font-size:1.15rem;">1. Pre-Prod Database &amp; Test Actions</h2>
       <p style="margin:0 0 1rem 0;font-size:0.86rem;color:#4B5563;">
         All actions below operate strictly on Pre-Prod's isolated SQLite file (<code><?= htmlspecialchars(basename($sqlitePath), ENT_QUOTES, 'UTF-8') ?></code>) and never modify Live Production.
       </p>
@@ -207,8 +207,8 @@ $sqlitePath = Database::env('DB_SQLITE_PATH', 'storage/preprod.sqlite');
     </section>
 
     <?php if (is_array($selfTestResults)): ?>
-      <section style="background:#fff;border:2px solid #00338D;border-radius:14px;padding:1.35rem;margin-bottom:1.5rem;">
-        <h2 style="margin:0 0 0.75rem 0;color:#00338D;font-size:1.1rem;">Self-Test Verification Results</h2>
+      <section style="background:#fff;border:2px solid #1D4ED8;border-radius:14px;padding:1.35rem;margin-bottom:1.5rem;">
+        <h2 style="margin:0 0 0.75rem 0;color:#1D4ED8;font-size:1.1rem;">Self-Test Verification Results</h2>
         <div style="display:grid;gap:0.5rem;">
           <?php foreach ($selfTestResults as $row): ?>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.6rem 0.85rem;border-radius:8px;background:<?= $row['passed'] ? '#ECFDF5' : '#FEF2F2' ?>;border:1px solid <?= $row['passed'] ? '#A7F3D0' : '#FECACA' ?>;">
@@ -225,7 +225,7 @@ $sqlitePath = Database::env('DB_SQLITE_PATH', 'storage/preprod.sqlite');
 
     <!-- Workflow & CLI E2E Instructions -->
     <section style="background:#F9FAFB;border:1px solid #D1D5DB;border-radius:14px;padding:1.2rem 1.35rem;margin-bottom:1.5rem;">
-      <h2 style="margin:0 0 0.45rem 0;color:#00338D;font-size:1.05rem;">2. How to Push Pre-Prod Code &amp; Run Remote E2E Tests</h2>
+      <h2 style="margin:0 0 0.45rem 0;color:#1D4ED8;font-size:1.05rem;">2. How to Push Pre-Prod Code &amp; Run Remote E2E Tests</h2>
       <ol style="margin:0;padding-left:1.25rem;font-size:0.85rem;color:#374151;line-height:1.65;">
         <li><strong>Deploy code to Pre-Prod without touching Live Prod:</strong> Push any branch to <code>origin/preprod</code> (<code>git push origin HEAD:preprod --force</code>) — GitHub Actions (<code>deploy-preprod.yml</code>) lints PHP and deploys strictly to <code>/admin/preprod</code>.</li>
         <li><strong>Run full automated E2E suite against Pre-Prod:</strong> Click <em>Reset Pre-Prod DB</em> above, then run locally:<br>
@@ -239,7 +239,7 @@ $sqlitePath = Database::env('DB_SQLITE_PATH', 'storage/preprod.sqlite');
     <section style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.35rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
         <div>
-          <h2 style="margin:0;color:#00338D;font-size:1.15rem;">3. Simulated Outbound Email Outbox (<?= count($outboxRows) ?>)</h2>
+          <h2 style="margin:0;color:#1D4ED8;font-size:1.15rem;">3. Simulated Outbound Email Outbox (<?= count($outboxRows) ?>)</h2>
           <p style="margin:0.2rem 0 0 0;font-size:0.82rem;color:#6B7280;">Every Owner Magic Sign-In Link, Claim Invite, and Admin Review Email generated inside Pre-Prod is captured here instead of sending live email.</p>
         </div>
         <?php if (!empty($outboxRows)): ?>

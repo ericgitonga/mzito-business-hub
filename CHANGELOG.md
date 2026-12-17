@@ -5,6 +5,14 @@ All notable changes to Mzito Business Hub will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-17
+
+### Changed
+- Removed all external institutional references (text, links, school codes, demo addresses, metadata, and asset labels) across the application, documentation, and test suites (#5).
+- Renamed `src/Config/StrathmoreSchools.php` to `src/Config/CohortConfig.php` (`MzitoBusinessHub\Config\CohortConfig`), streamlined cohort options to the 6 BCom Entrepreneurship / Mzito Case Study cohorts (`MZITO`, `BCOM-Y1`–`BCOM-Y4`, `BCOM-ALUM`), and updated the cohort founding year floor to `1990`.
+- Applied a clean temporary **Blue & White** theme (`#1E3A8A` Deep Navy, `#1D4ED8` Royal Blue, `#2563EB` Accent Blue, `#FFFFFF` Pure White, `#EFF6FF` Ice Blue) across all stylesheets, inline templates, map pins, web manifests, PWA icons (`favicon.svg`, `favicon.ico`, `mbh-icon-512.png`, `mbh-icon-maskable-512.png`), and social share card (`og-preview.png`) while awaiting the official **EnAdin** logo and brand colours (#5).
+- Updated `SCHEMA_INIT_VERSION` (`2026-12-mbh-v3-blue-white`) and Service Worker cache key (`mbh-pwa-v0.3.0`).
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed

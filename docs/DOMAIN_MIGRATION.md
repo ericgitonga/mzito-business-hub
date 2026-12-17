@@ -1,13 +1,13 @@
 # Domain Migration Runbook: `mbh.ericgitonga.com` → `mzitobusinesshub.com`
 
-Mzito Business Hub is architected so migrating from the prototype subdomain (`https://mbh.ericgitonga.com`) to the dedicated alumni domain (`https://www.mzitobusinesshub.com`) requires **zero application code changes**.
+Mzito Business Hub is architected so migrating from the prototype subdomain (`https://mbh.ericgitonga.com`) to the dedicated domain (`https://www.mzitobusinesshub.com`) requires **zero application code changes**.
 
 ## Pre-Built Migration Support Already in Code
 
 - **Dynamic Canonical URLs & Emails**: All canonical tags, OpenGraph URLs, magic links, admin triage links, and Google OAuth callback URLs derive from `APP_URL` in `.env`.
 - **Automatic Cookie Domain Handling**: `OwnerAuth::cookieDomain()` keeps cookies strictly host-scoped on `mbh.ericgitonga.com` (preventing bleed onto `ericgitonga.com`) and automatically switches to `.mzitobusinesshub.com` once served on `mzitobusinesshub.com` / `www.mzitobusinesshub.com`.
 - **Dynamic UTM & Share URLs**: Frontend referral UTM tags and WhatsApp share links read `window.location.hostname` / `window.location.origin` dynamically.
-- **Upgradeable Vetting Mode**: Flip `MBH_VETTING_MODE=strict` in `.env` whenever the Strathmore alumni administrators want to require a specific Strathmore School/Institute and Student/Admission Number on submissions (the database columns are already in place).
+- **Upgradeable Vetting Mode**: Flip `MBH_VETTING_MODE=strict` in `.env` whenever the Mzito Case Study administrators want to require a specific BCom Entrepreneurship Cohort Level and Student/Admission Number on submissions (the database columns are already in place).
 
 ## Cutover Checklist
 

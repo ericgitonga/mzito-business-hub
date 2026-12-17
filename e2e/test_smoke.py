@@ -74,7 +74,7 @@ def TEARDOWN():
 
 def _request(path: str, method: str = "GET", data: bytes | None = None, headers: dict | None = None):
     url = f"{BASE_URL}{path}"
-    req_headers = {"User-Agent": "StrathmoreE2E/1.0"}
+    req_headers = {"User-Agent": "MbhE2E/1.0"}
     if PREPROD_ACCESS_TOKEN:
         req_headers["X-Preprod-Access"] = PREPROD_ACCESS_TOKEN
     if headers:
@@ -329,7 +329,7 @@ def test_directory_homepage_and_zero_vetting_exposure():
     assert "application/ld+json" in html
 
     st_svg, svg_body, _ = _request("/favicon.svg")
-    assert st_svg == 200 and "#00338D" in svg_body and "#C8102E" in svg_body
+    assert st_svg == 200 and "#1D4ED8" in svg_body and "#1E3A8A" in svg_body
     st_og, _, _ = _request("/assets/img/og-preview.png")
     assert st_og == 200
     st_css, css_body, _ = _request("/assets/css/app.css")
@@ -606,7 +606,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def _http_raw(path: str, method: str = "GET", form: dict | None = None, cookie_jar: dict | None = None):
     url = f"{BASE_URL}{path}"
-    headers = {"User-Agent": "StrathmoreSecurityE2E/1.0"}
+    headers = {"User-Agent": "MbhSecurityE2E/1.0"}
     if PREPROD_ACCESS_TOKEN:
         headers["X-Preprod-Access"] = PREPROD_ACCESS_TOKEN
     if cookie_jar:
@@ -2156,7 +2156,7 @@ def test_playwright_ch1_chunk5_installable_pwa():
     assert man_site["start_url"] == "/?source=pwa"
     assert any(i.get("purpose") == "maskable" and i.get("src") == "/assets/img/mbh-icon-maskable-512.png" for i in man_site["icons"])
 
-    mask_req_headers = {"User-Agent": "StrathmoreE2E/1.0"}
+    mask_req_headers = {"User-Agent": "MbhE2E/1.0"}
     if PREPROD_ACCESS_TOKEN:
         mask_req_headers["X-Preprod-Access"] = PREPROD_ACCESS_TOKEN
     with urllib.request.urlopen(
@@ -2372,7 +2372,7 @@ def test_playwright_ch3_chunk10_engagement_checkout_recorder():
             "signal_type": "directions",
             "interaction_token": tok_valid,
         }).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) StrathmoreE2E/1.0"},
+        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) MbhE2E/1.0"},
     )
     assert st_ok1 == 200, body_ok1
     ok1_json = json.loads(body_ok1)
@@ -2387,7 +2387,7 @@ def test_playwright_ch3_chunk10_engagement_checkout_recorder():
             "signal_type": "map_pin",  # same signal_group ('directions_ref') -> must deduplicate within 24h!
             "interaction_token": tok_valid,
         }).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) StrathmoreE2E/1.0"},
+        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) MbhE2E/1.0"},
     )
     assert st_ok2 == 200, body_ok2
     ok2_json = json.loads(body_ok2)

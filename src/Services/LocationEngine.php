@@ -23,7 +23,7 @@ final class LocationEngine
 
     /**
      * 2-Level Place Taxonomy (Level 1: Country -> Level 2: City / County / State) (#96, #97, #98).
-     * Includes all 47 Kenyan Counties + key towns, East African neighbors, and major Strathmore diaspora hubs.
+     * Includes all 47 Kenyan Counties + key towns, East African neighbors, and major global alumni & student hubs.
      */
         public const PLACE_HIERARCHY = [
         'Afghanistan' => ['Badakhshān', 'Baghlān', 'Balkh', 'Bādghīs', 'Bāmyān', 'Dāykundī', 'Farāh', 'Fāryāb', 'Ghaznī', 'Ghōr', 'Helmand', 'Herāt', 'Jowzjān', 'Kandahār', 'Khōst', 'Kunaṟ', 'Kunduz', 'Kābul', 'Kāpīsā', 'Laghmān', 'Lōgar', 'Nangarhār', 'Nīmrōz', 'Nūristān', 'Paktiyā', 'Paktīkā', 'Panjshayr', 'Parwān', 'Samangān', 'Sar-e Pul', 'Takhār', 'Uruzgān', 'Wardak', 'Zābul'],

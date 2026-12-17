@@ -106,7 +106,7 @@ try {
         $fromWhereSql .= " AND LOWER(b.city_county) = LOWER(:city_county)";
         $params[':city_county'] = $cityCounty;
     }
-    if (\MzitoBusinessHub\Config\StrathmoreSchools::isValidSchoolCode($school)) {
+    if (\MzitoBusinessHub\Config\CohortConfig::isValidSchoolCode($school)) {
         $fromWhereSql .= " AND b.school_badge = :school";
         $params[':school'] = $school;
     }

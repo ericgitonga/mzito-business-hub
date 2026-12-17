@@ -262,7 +262,7 @@ $pageTitle = $requestedBiz
     : 'Mzito Business Hub — BCom Entrepreneurship (Mzito Case Study)';
 $pageDescription = $requestedBiz
     ? htmlspecialchars($requestedBiz['tagline'] ?: $requestedBiz['description'], ENT_QUOTES, 'UTF-8')
-    : \MzitoBusinessHub\Config\StrathmoreSchools::SITE_DESCRIPTION;
+    : \MzitoBusinessHub\Config\CohortConfig::SITE_DESCRIPTION;
 $pageCanonicalPath = $requestedBiz
     ? ('/biz/' . urlencode($requestedBiz['slug']))
     : '/';
@@ -286,7 +286,7 @@ $pageCanonicalPath = $requestedBiz
   </div>
 <?php endif; ?>
 
-  <!-- Heritage Header (Heritage Ivory #F7F9FC) -->
+  <!-- Heritage Header (Heritage Ivory #F8FAFC) -->
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand-group" onclick="if(window.showDirectoryView){window.showDirectoryView(); return false;}">
@@ -339,7 +339,7 @@ $pageCanonicalPath = $requestedBiz
       <!-- Mobile Drawer Search & Advisor Section (#398) -->
       <div class="filter-group mobile-drawer-only">
         <div class="filter-group-title">SEARCH BUSINESSES</div>
-        <div class="search-box" style="background:#FFFFFF;border:1.5px solid #DCE3F0;border-radius:999px;padding:0 14px;height:40px;display:flex;align-items:center;">
+        <div class="search-box" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:999px;padding:0 14px;height:40px;display:flex;align-items:center;">
           <span style="color:#7E8D84;margin-right:8px;font-size:14px;">🔍</span>
           <input type="text" id="drawer-search-q" data-testid="drawer-search-input" class="search-input" style="flex:1;border:none;background:transparent;outline:none;font-size:13px;color:#0F172A;"
             placeholder="Search businesses, services...">
@@ -383,7 +383,7 @@ $pageCanonicalPath = $requestedBiz
         <button type="button" class="filter-group-title filter-collapse-btn" id="btn-toggle-sector-collapse" data-testid="btn-toggle-sector-collapse" aria-expanded="false" aria-controls="sidebar-sector-nav" onclick="toggleSectorCollapse()">
           <span style="display:inline-flex;align-items:center;gap:6px;">
             <span>SECTOR</span>
-            <span id="sector-selected-hint" class="sector-selected-hint" style="display:none;font-size:10px;text-transform:none;letter-spacing:normal;color:#00338D;background:#EAF0FA;padding:1px 7px;border-radius:999px;font-weight:700;"></span>
+            <span id="sector-selected-hint" class="sector-selected-hint" style="display:none;font-size:10px;text-transform:none;letter-spacing:normal;color:#1D4ED8;background:#EFF6FF;padding:1px 7px;border-radius:999px;font-weight:700;"></span>
           </span>
           <span class="collapse-arrow" id="sector-collapse-arrow" aria-hidden="true">▾</span>
         </button>
@@ -479,7 +479,7 @@ $pageCanonicalPath = $requestedBiz
       </div>
 
       <!-- Mobile Drawer Actions & Account Section (#398) -->
-      <div class="filter-group mobile-drawer-only" style="border-top:1px solid #E9EEF7;padding-top:14px;">
+      <div class="filter-group mobile-drawer-only" style="border-top:1px solid #E2E8F0;padding-top:14px;">
         <div class="filter-group-title">ACTIONS &amp; ACCOUNT</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <a href="<?= $currentOwner ? '/owner/index.php' : '/owner/login.php' ?>" class="btn btn-outline-light" style="border:1.5px solid #D97706;background:#FFFBEB;color:#92400E;font-weight:700;justify-content:flex-start;font-size:13px;padding:8px 12px;" data-testid="drawer-list-edit-biashara">
@@ -493,23 +493,23 @@ $pageCanonicalPath = $requestedBiz
             </button>
           </form>
           <?php endif; ?>
-          <button type="button" id="btn-drawer-shortlist" class="btn btn-outline-light" style="border:1px solid #DCE3F0;background:#F7F9FC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;" onclick="if(document.getElementById('btn-export-shortlist')){document.getElementById('btn-export-shortlist').click();}">
+          <button type="button" id="btn-drawer-shortlist" class="btn btn-outline-light" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;" onclick="if(document.getElementById('btn-export-shortlist')){document.getElementById('btn-export-shortlist').click();}">
             🏢 B2B Shortlist (<span class="drawer-shortlist-count">0</span>/5)
           </button>
-          <button type="button" id="btn-install-app-drawer" data-testid="btn-install-app-drawer" class="btn btn-outline-light" style="border:1px solid #DCE3F0;background:#F7F9FC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;" hidden >
+          <button type="button" id="btn-install-app-drawer" data-testid="btn-install-app-drawer" class="btn btn-outline-light" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;" hidden >
             📲 Install App
           </button>
-          <a href="/privacy.php" class="btn btn-outline-light" style="border:1px solid #DCE3F0;background:#F7F9FC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;">
+          <a href="/privacy.php" class="btn btn-outline-light" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;">
             🔒 Privacy Notice
           </a>
-          <a href="/charter.php" class="btn btn-outline-light" style="border:1px solid #DCE3F0;background:#F7F9FC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;">
+          <a href="/charter.php" class="btn btn-outline-light" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;justify-content:flex-start;font-size:13px;padding:8px 12px;">
             📜 Business Charter
           </a>
         </div>
       </div>
 
       <!-- Mobile Drawer Footer Sticky Action (#398) -->
-      <div class="mobile-drawer-only" style="margin-top:auto;padding-top:12px;border-top:1px solid #E9EEF7;">
+      <div class="mobile-drawer-only" style="margin-top:auto;padding-top:12px;border-top:1px solid #E2E8F0;">
         <button type="button" class="btn btn-green" style="width:100%;font-weight:800;padding:10px;font-size:13.5px;" onclick="toggleMobileDrawer(false)">
           Show Biasharas &rarr;
         </button>
@@ -550,10 +550,10 @@ $pageCanonicalPath = $requestedBiz
       <div class="desktop-search-controls" id="desktop-search-controls">
         <!-- Keyword Search Input & Preprod Advisor Toggle -->
         <div style="display:flex;gap:10px;align-items:center;width:100%;">
-          <div class="search-box" style="flex:1;background:#FFFFFF;border:1.5px solid #DCE3F0;border-radius:999px;padding:0 16px;height:42px;display:flex;align-items:center;">
+          <div class="search-box" style="flex:1;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:999px;padding:0 16px;height:42px;display:flex;align-items:center;">
             <span style="color:#7E8D84;margin-right:10px;font-size:15px;">🔍</span>
             <input type="text" id="search-q" data-testid="search-input" class="search-input" style="flex:1;border:none;background:transparent;outline:none;font-size:13.5px;color:#0F172A;"
-              placeholder="Search businesses, services, locations (e.g. tax, wakili, Madaraka, Westlands)...">
+              placeholder="Search businesses, services, locations (e.g. tax, wakili, Upper Hill, Westlands)...">
             <button type="button" id="btn-clear-search" data-testid="search-clear-btn" class="search-clear-btn" aria-label="Clear search" title="Clear search" style="display:none;background:none;border:none;cursor:pointer;color:#6B7280;font-size:14px;">✕</button>
           </div>
           <?php if ($isAdvisorEnabled): ?>
@@ -661,10 +661,10 @@ $pageCanonicalPath = $requestedBiz
       <nav id="directory-pagination" data-testid="directory-pagination" aria-label="Directory Pagination" style="margin-top:1rem;"></nav>
 
       <!-- Bottom Map Toggle Bar (#397) -->
-      <div id="map-toggle-bar" class="map-toggle-bar" data-testid="map-toggle-bar" style="margin-top:1.5rem;background:#FFFFFF;border:1.5px solid #DCE3F0;border-radius:12px;padding:0.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
-        <label for="chk-show-map-bottom" style="display:inline-flex;align-items:center;gap:0.55rem;font-size:0.9rem;font-weight:700;color:#00338D;cursor:pointer;user-select:none;margin:0;">
-          <input type="checkbox" id="chk-show-map-bottom" data-testid="chk-show-map-bottom" style="width:17px;height:17px;cursor:pointer;accent-color:#00338D;" onchange="toggleMapVisibility(this.checked)">
-          <span>🗺️ Show Strathmore Proximity &amp; Pin Map</span>
+      <div id="map-toggle-bar" class="map-toggle-bar" data-testid="map-toggle-bar" style="margin-top:1.5rem;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:12px;padding:0.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+        <label for="chk-show-map-bottom" style="display:inline-flex;align-items:center;gap:0.55rem;font-size:0.9rem;font-weight:700;color:#1D4ED8;cursor:pointer;user-select:none;margin:0;">
+          <input type="checkbox" id="chk-show-map-bottom" data-testid="chk-show-map-bottom" style="width:17px;height:17px;cursor:pointer;accent-color:#1D4ED8;" onchange="toggleMapVisibility(this.checked)">
+          <span>🗺️ Show Mzito Business Hub Proximity &amp; Pin Map</span>
         </label>
         <span style="font-size:0.76rem;color:#6B7280;">Check to view interactive location pins, clusters &amp; route directions</span>
       </div>
@@ -673,11 +673,11 @@ $pageCanonicalPath = $requestedBiz
       <aside id="pane-map" class="map-dock" style="margin-top:1rem;display:none;" aria-label="Interactive Business Map">
         <div class="map-toolbar">
           <div>
-            <strong style="font-size:0.85rem;color:#00338D;">🗺️ Live Strathmore Proximity &amp; Pin Map</strong>
+            <strong style="font-size:0.85rem;color:#1D4ED8;">🗺️ Live Mzito Business Hub Proximity &amp; Pin Map</strong>
             <div style="font-size:0.72rem;color:#4B5563;display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-top:0.15rem;">
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00338D;border:1px solid #CBA052;"></span>Strathmore Blue = Current Student Ventures</span>
+              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1D4ED8;border:1px solid #93C5FD;"></span>Royal Blue = Current Student Ventures</span>
               <span>•</span>
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, #00338D 0%, #960C22 68%, #C8102E 100%);border:1px solid #CBA052;"></span>Blue &amp; Red = Graduate / SBS Ventures</span>
+              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);border:1px solid #93C5FD;"></span>Deep Navy = Graduate / Alumni Ventures</span>
             </div>
           </div>
           <div id="map-focus-actions" style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;"></div>
@@ -743,7 +743,7 @@ $pageCanonicalPath = $requestedBiz
 
         <div class="detail-chips-row">
           <span class="detail-chip status-on" id="detail-hours-chip" style="display:none;"></span>
-          <span class="detail-chip school" id="detail-school-chip">🎓 Verified Mzito Venture · <?= $requestedBiz ? htmlspecialchars(\MzitoBusinessHub\Config\StrathmoreSchools::badgeLabel((string)$requestedBiz['school_badge']), ENT_QUOTES, 'UTF-8') : 'Mzito Cohort' ?></span>
+          <span class="detail-chip school" id="detail-school-chip">🎓 Verified Mzito Venture · <?= $requestedBiz ? htmlspecialchars(\MzitoBusinessHub\Config\CohortConfig::badgeLabel((string)$requestedBiz['school_badge']), ENT_QUOTES, 'UTF-8') : 'Mzito Cohort' ?></span>
           <span class="detail-chip perk" id="detail-perk-chip" style="<?= ($requestedBiz && !empty($requestedBiz['alumni_perk'])) ? '' : 'display:none;' ?>">
             🎁 <?= $requestedBiz ? htmlspecialchars((string)$requestedBiz['alumni_perk'], ENT_QUOTES, 'UTF-8') : '' ?>
           </span>
@@ -864,7 +864,7 @@ $pageCanonicalPath = $requestedBiz
         </section>
 
         <section class="recs-card" id="detail-recs-panel">
-          <h2 class="recs-card-title">Recommended by Strathmore Alumni</h2>
+          <h2 class="recs-card-title">Recommended by Mzito Cohort</h2>
           <div class="recs-card-summary" id="detail-recs-summary">
             <span class="note">No recommendations yet. Be the first.</span>
           </div>
@@ -884,7 +884,7 @@ $pageCanonicalPath = $requestedBiz
               <div style="font-size:12px;color:#7E8D84;">Primary business contact and verified WhatsApp</div>
             </div>
             <div id="detail-website-row" data-testid="detail-website-row" style="<?= $hasReqWebsite ? '' : 'display:none;' ?>">
-              <a href="<?= $reqWebsiteUrl ?>" id="detail-website-link" target="_blank" rel="noopener noreferrer" data-track="website" style="color:#00338D;font-weight:700;word-break:break-all;text-decoration:underline;">
+              <a href="<?= $reqWebsiteUrl ?>" id="detail-website-link" target="_blank" rel="noopener noreferrer" data-track="website" style="color:#1D4ED8;font-weight:700;word-break:break-all;text-decoration:underline;">
                 <?= $hasReqWebsite ? htmlspecialchars((string)$requestedBiz['website_url'], ENT_QUOTES, 'UTF-8') : '' ?>
               </a>
               <div style="font-size:12px;color:#7E8D84;">Official business website</div>
@@ -898,7 +898,7 @@ $pageCanonicalPath = $requestedBiz
 
         <section class="detail-panel">
           <h2>Opening Hours</h2>
-          <div id="detail-hours-summary" style="font-size:13.5px;font-weight:700;color:#00338D;">
+          <div id="detail-hours-summary" style="font-size:13.5px;font-weight:700;color:#1D4ED8;">
             Weekdays &amp; Saturday Operating Schedule
           </div>
           <div id="detail-hours-table-wrap"></div>
@@ -963,16 +963,16 @@ $pageCanonicalPath = $requestedBiz
         <form id="form-recommend" onsubmit="event.preventDefault(); if(window.submitRecommendationModal){window.submitRecommendationModal();}">
           <input type="hidden" id="rec-biz-id" value="">
           <div style="margin-bottom:14px;">
-            <label for="rec-name" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Your Name</label>
+            <label for="rec-name" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#CBD5E1;">Your Name</label>
             <input type="text" id="rec-name" required value="<?= htmlspecialchars((string)($currentOwner['full_name'] ?: 'Verified Alumnus'), ENT_QUOTES, 'UTF-8') ?>" style="width:100%;padding:9px 12px;background:#243028;border:1px solid #3B4B40;border-radius:7px;color:#FFFFFF;font-size:14px;box-sizing:border-box;">
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
             <div>
-              <label for="rec-school" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">BCom Cohort / Level</label>
+              <label for="rec-school" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#CBD5E1;">BCom Cohort / Level</label>
               <select id="rec-school" style="width:100%;padding:9px 10px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:13.5px;box-sizing:border-box;">
                 <?php
-                  $initialSchool = ($alumniProfile && !empty($alumniProfile['school'])) ? $alumniProfile['school'] : \MzitoBusinessHub\Config\StrathmoreSchools::DEFAULT_SCHOOL;
-                  foreach (\MzitoBusinessHub\Config\StrathmoreSchools::SCHOOLS as $sCode => $sLabel):
+                  $initialSchool = ($alumniProfile && !empty($alumniProfile['school'])) ? $alumniProfile['school'] : \MzitoBusinessHub\Config\CohortConfig::DEFAULT_SCHOOL;
+                  foreach (\MzitoBusinessHub\Config\CohortConfig::SCHOOLS as $sCode => $sLabel):
                 ?>
                   <option value="<?= htmlspecialchars($sCode, ENT_QUOTES, 'UTF-8') ?>" <?= $initialSchool === $sCode ? 'selected' : '' ?>>
                     <?= htmlspecialchars($sLabel, ENT_QUOTES, 'UTF-8') ?>
@@ -981,15 +981,15 @@ $pageCanonicalPath = $requestedBiz
               </select>
             </div>
             <div>
-              <label for="rec-year" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Cohort / Graduation Year</label>
-              <input type="number" id="rec-year" min="<?= \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR ?>" max="<?= \MzitoBusinessHub\Config\StrathmoreSchools::maxGraduationYear() ?>" placeholder="e.g. 2027" value="<?= $alumniProfile && !empty($alumniProfile['year']) ? (int)$alumniProfile['year'] : '' ?>" style="width:100%;padding:9px 12px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:14px;box-sizing:border-box;">
+              <label for="rec-year" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#CBD5E1;">Cohort / Graduation Year</label>
+              <input type="number" id="rec-year" min="<?= \MzitoBusinessHub\Config\CohortConfig::FOUNDING_YEAR ?>" max="<?= \MzitoBusinessHub\Config\CohortConfig::maxGraduationYear() ?>" placeholder="e.g. 2027" value="<?= $alumniProfile && !empty($alumniProfile['year']) ? (int)$alumniProfile['year'] : '' ?>" style="width:100%;padding:9px 12px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:14px;box-sizing:border-box;">
             </div>
           </div>
           <div style="margin-bottom:14px;">
-            <label for="rec-house" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#DCE3F0;">Mzito Case Study Group / Stream or Referee</label>
+            <label for="rec-house" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:#CBD5E1;">Mzito Case Study Group / Stream or Referee</label>
             <input type="text" id="rec-house" list="rec-su-chapters" required maxlength="120" value="<?= htmlspecialchars((string)($alumniProfile['house'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. Mzito Case Study Group 2 or Class Rep" style="width:100%;padding:9px 10px;background:#0F172A;border:1px solid #334155;border-radius:7px;color:#FFFFFF;font-size:13.5px;box-sizing:border-box;">
             <datalist id="rec-su-chapters">
-              <?php foreach (\MzitoBusinessHub\Config\StrathmoreSchools::SUGGESTED_CHAPTERS as $chap): ?>
+              <?php foreach (\MzitoBusinessHub\Config\CohortConfig::SUGGESTED_CHAPTERS as $chap): ?>
                 <option value="<?= htmlspecialchars($chap, ENT_QUOTES, 'UTF-8') ?>"></option>
               <?php endforeach; ?>
             </datalist>
@@ -1003,7 +1003,7 @@ $pageCanonicalPath = $requestedBiz
               <span>I consent to having my name and alumni affiliation published as a verified recommendation for this business.</span>
             </label>
           </div>
-          <button type="submit" class="btn" style="width:100%;background:#22C55E;color:#00205B;font-weight:700;padding:11px;font-size:14.5px;border:none;border-radius:8px;cursor:pointer;">
+          <button type="submit" class="btn" style="width:100%;background:#22C55E;color:#1E3A8A;font-weight:700;padding:11px;font-size:14.5px;border:none;border-radius:8px;cursor:pointer;">
             Vouch &amp; Recommend &rarr;
           </button>
         </form>
@@ -1094,7 +1094,7 @@ $pageCanonicalPath = $requestedBiz
         </p>
 <?= mbh_render_community_charter_clauses() ?>
         <div style="margin-top:1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;">
-          <a href="/charter.php" data-testid="modal-full-charter-link" style="font-size:0.82rem;font-weight:700;color:#00338D;text-decoration:underline;">Open standalone Charter &amp; Founder FAQ page &rarr;</a>
+          <a href="/charter.php" data-testid="modal-full-charter-link" style="font-size:0.82rem;font-weight:700;color:#1D4ED8;text-decoration:underline;">Open standalone Charter &amp; Founder FAQ page &rarr;</a>
           <a href="/submit.php" class="btn btn-crimson" style="font-size:0.82rem;padding:0.45rem 0.9rem;">+ List Your Business (Free)</a>
         </div>
       </div>
@@ -1131,7 +1131,7 @@ $pageCanonicalPath = $requestedBiz
           </label>
           <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;font-size:0.82rem;color:#1E293B;">
             <input type="checkbox" id="concierge-processing-consent" data-testid="concierge-processing-consent" style="margin-top:0.15rem;">
-            <span><strong>AI Query Processing Consent (Kenya DPA s. 32 &amp; General Regulations Reg. 40(d), 46; Notice <span id="concierge-notice-version-label"><?= htmlspecialchars(\MzitoBusinessHub\Services\VettingPurger::PRIVACY_NOTICE_VERSION, ENT_QUOTES, 'UTF-8') ?></span>):</strong> I explicitly consent to temporary cross-border processing of my scrubbed inquiry by Google Gemini outside Kenya as described above and in our <a href="/privacy.php" target="_blank" rel="noopener noreferrer" style="color:#00338D;font-weight:600;">Privacy Notice</a>, understanding the possible risks of overseas transfer (destination countries may not hold an ODPC adequacy decision or offer equivalent Kenyan statutory remedies).</span>
+            <span><strong>AI Query Processing Consent (Kenya DPA s. 32 &amp; General Regulations Reg. 40(d), 46; Notice <span id="concierge-notice-version-label"><?= htmlspecialchars(\MzitoBusinessHub\Services\VettingPurger::PRIVACY_NOTICE_VERSION, ENT_QUOTES, 'UTF-8') ?></span>):</strong> I explicitly consent to temporary cross-border processing of my scrubbed inquiry by Google Gemini outside Kenya as described above and in our <a href="/privacy.php" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:600;">Privacy Notice</a>, understanding the possible risks of overseas transfer (destination countries may not hold an ODPC adequacy decision or offer equivalent Kenyan statutory remedies).</span>
           </label>
         </div>
         <div id="concierge-consent-error" data-testid="concierge-consent-error" role="alert" style="display:none;margin:0 0 0.75rem 0;padding:0.5rem 0.7rem;border-radius:6px;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:0.8rem;"></div>
@@ -1177,8 +1177,8 @@ $pageCanonicalPath = $requestedBiz
         </nav>
         <nav class="foot-col" aria-label="Community">
           <h2>COMMUNITY</h2>
-          <a href="https://strathmore.edu/" target="_blank" rel="noopener">Strathmore University &nearr;</a>
-          <a href="https://sbs.strathmore.edu/" target="_blank" rel="noopener">Strathmore Business School &nearr;</a>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Browse Student Ventures</a>
+          <a href="/submit.php">List Your Venture</a>
           <a href="#invite" onclick="event.preventDefault(); if(window.copyInviteText){window.copyInviteText();}">Invite a Fellow Student Founder</a>
           <a href="#install" onclick="event.preventDefault(); const m = document.getElementById('pwa-install-modal'); if (m) m.hidden=false;">Install app</a>
         </nav>
@@ -1187,16 +1187,16 @@ $pageCanonicalPath = $requestedBiz
       <div class="foot-base">
         <div class="foot-crests">
           <div class="brand-crest" style="width:38px;height:38px;font-size:14px;">MBH</div>
-          <a href="https://strathmore.edu/" target="_blank" rel="noopener" class="school-badge ahs" style="text-decoration:none;padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" title="Visit Strathmore University (strathmore.edu)">
-            <span>Strathmore</span> <span>&nearr;</span>
-          </a>
-          <a href="https://sbs.strathmore.edu/" target="_blank" rel="noopener" class="school-badge aghs" style="text-decoration:none;padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" title="Strathmore Business School — BCom Entrepreneurship">
-            <span>SBS · Mzito</span> <span>&nearr;</span>
-          </a>
+          <span class="school-badge ahs" style="padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;">
+            <span>Mzito Case Study</span>
+          </span>
+          <span class="school-badge aghs" style="padding:5px 12px;font-size:12px;display:inline-flex;align-items:center;gap:4px;">
+            <span>BCom Entrepreneurship</span>
+          </span>
         </div>
         <div class="foot-base-text">
-          <strong>Ut Omnes Unum Sint.</strong>
-          <div class="note">2026 Mzito Business Hub. Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study at Strathmore Business School.</div>
+          <strong>Mzito Business Hub</strong>
+          <div class="note">2026 Mzito Business Hub. Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.</div>
         </div>
       </div>
     </div>
@@ -1209,7 +1209,7 @@ $pageCanonicalPath = $requestedBiz
     <div class="sheet-header">
       <div class="sheet-title-group">
         <h3 class="sheet-title">Filters</h3>
-        <span class="sheet-subtitle">Refine businesses by industry, location or school</span>
+        <span class="sheet-subtitle">Refine businesses by industry, location or cohort</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
         <button type="button" class="sheet-reset-btn" id="btn-sheet-reset" onclick="resetAllMobileFilters()">Reset All</button>
@@ -1289,8 +1289,8 @@ $pageCanonicalPath = $requestedBiz
     window.MBH_IS_AUTHENTICATED_MEMBER = <?= $currentOwner !== null ? 'true' : 'false' ?>;
     window.MBH_CURRENT_MEMBER_NAME = <?= json_encode(!empty($currentOwner['full_name']) ? (string)$currentOwner['full_name'] : ($currentOwner !== null ? 'Verified Alumnus' : '')) ?>;
     window.MBH_ALUMNI_PROFILE = <?= json_encode($alumniProfile) ?>;
-    window.MBH_SCHOOLS = <?= mbh_json_for_html_script(\MzitoBusinessHub\Config\StrathmoreSchools::SCHOOLS) ?>;
-    window.MBH_SCHOOL_BADGES = <?= mbh_json_for_html_script(\MzitoBusinessHub\Config\StrathmoreSchools::BADGE_LABELS) ?>;
+    window.MBH_SCHOOLS = <?= mbh_json_for_html_script(\MzitoBusinessHub\Config\CohortConfig::SCHOOLS) ?>;
+    window.MBH_SCHOOL_BADGES = <?= mbh_json_for_html_script(\MzitoBusinessHub\Config\CohortConfig::BADGE_LABELS) ?>;
   </script>
   <script src="/assets/vendor/leaflet/leaflet.js"></script>
   <script src="/assets/js/consent-metrics.js?v=<?= urlencode($appVersion) ?>"></script>

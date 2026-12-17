@@ -157,8 +157,8 @@ final class ConciergeService
     ): ?array {
         $endpoint = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key=" . urlencode($apiKey);
 
-        $systemInstruction = "You are the Biashara Concierge for Mzito Business Hub, the verified business directory for Strathmore University alumni.\n"
-            . "Your job is to recommend the best verified Strathmore biasharas from the provided opaque CANDIDATE LIST based on the visitor's question.\n\n"
+        $systemInstruction = "You are the Biashara Concierge for Mzito Business Hub, the verified business directory for BCom Entrepreneurship alumni.\n"
+            . "Your job is to recommend the best verified Mzito biasharas from the provided opaque CANDIDATE LIST based on the visitor's question.\n\n"
             . "NON-NEGOTIABLE GROUNDING RULES:\n"
             . "1. You MAY ONLY recommend businesses that are explicitly listed in the direct_candidates or ecosystem_candidates arrays.\n"
             . "2. You are STRICTLY FORBIDDEN from inventing or hallucinating business names, phone numbers, WhatsApp links, emails, or street addresses (candidate names and contacts are attached locally by the directory UI).\n"
@@ -355,7 +355,7 @@ final class ConciergeService
             $fallback = trim((string)($listing['match_rationale'] ?? ''));
             if ($fallback === '') {
                 $spec = trim((string)($listing['category_name'] ?? $listing['specialty_name'] ?? 'verified alumni services'));
-                $fallback = "Verified Strathmore provider in {$spec}.";
+                $fallback = "Verified Mzito Case Study business in {$spec}.";
             }
             return [
                 'faithful' => false,
@@ -600,7 +600,7 @@ final class ConciergeService
 
         $conversational = self::sanitizeGroundedProse(trim((string)($llmJson['conversational_response'] ?? '')));
         if ($conversational === '') {
-            $conversational = "Here are verified Strathmore biasharas tailored to your inquiry.";
+            $conversational = "Here are verified Mzito biasharas tailored to your inquiry.";
         }
 
         return [
@@ -633,19 +633,19 @@ final class ConciergeService
         $ecoCount = count($ecosystemMatches);
 
         if ($directCount > 0 && $ecoCount > 0) {
-            $conversational = "Found {$directCount} verified Strathmore biashara" . ($directCount > 1 ? 's' : '') . " matching your request, alongside {$ecoCount} companion service" . ($ecoCount > 1 ? 's' : '') . " from fellow alumni to support your project.";
+            $conversational = "Found {$directCount} verified Mzito biashara" . ($directCount > 1 ? 's' : '') . " matching your request, alongside {$ecoCount} companion service" . ($ecoCount > 1 ? 's' : '') . " from fellow alumni to support your project.";
         } elseif ($directCount > 0) {
-            $conversational = "Found {$directCount} verified Strathmore biashara" . ($directCount > 1 ? 's' : '') . " matching your request.";
+            $conversational = "Found {$directCount} verified Mzito biashara" . ($directCount > 1 ? 's' : '') . " matching your request.";
         } elseif ($ecoCount > 0) {
             $conversational = "We don't have a direct listing matching that exact specialty yet, but here are {$ecoCount} verified companion partner" . ($ecoCount > 1 ? 's' : '') . " from our alumni network that can help.";
         } else {
-            $conversational = "We currently don't have an approved listing matching that exact inquiry in the directory. If you know a fellow Strathmore who offers this service, invite them to list their biashara!";
+            $conversational = "We currently don't have an approved listing matching that exact inquiry in the directory. If you know a fellow Mzito who offers this service, invite them to list their biashara!";
         }
 
         $directRecs = [];
         foreach (array_slice($directMatches, 0, 4) as $d) {
             $d['match_tier'] = 'direct';
-            $d['tailored_reason'] = $d['match_rationale'] ?? "Verified Strathmore provider in {$d['category_name']}.";
+            $d['tailored_reason'] = $d['match_rationale'] ?? "Verified Mzito Case Study business in {$d['category_name']}.";
             $directRecs[] = $d;
         }
 
