@@ -76,7 +76,7 @@ final class AntiSpamGate
     {
         $ts = $timestampOverride ?? time();
         $nonce = bin2hex(random_bytes(16));
-        $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+        $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
         $sig = hash_hmac('sha256', "{$ts}|{$nonce}", $secret);
 
         $csrfToken = self::generateCsrfToken();
@@ -120,7 +120,7 @@ final class AntiSpamGate
         }
 
         // Backward compatibility fallback for legacy HMAC tokens generated before session-payload migration
-        $csrfSecret = Database::env('CSRF_SECRET', 'dev_csrf_secret_key_32_bytes_min_len');
+        $csrfSecret = Database::requireCryptoSecret('CSRF_SECRET', 'dev_csrf_secret_key_32_bytes_min_len');
         $legacyExpected = hash_hmac('sha256', $sessId, $csrfSecret);
         if (hash_equals($legacyExpected, $submittedToken)) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -180,7 +180,7 @@ final class AntiSpamGate
         $ts = (int)($post['form_ts'] ?? 0);
         $nonce = trim((string)($post['form_nonce'] ?? ''));
         $sig = trim((string)($post['form_sig'] ?? ''));
-        $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+        $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
         $expectedSig = hash_hmac('sha256', "{$ts}|{$nonce}", $secret);
 
         if ($ts <= 0 || $nonce === '' || $sig === '' || !hash_equals($expectedSig, $sig)) {
@@ -324,7 +324,7 @@ final class AntiSpamGate
         $ts = (int)($post['form_ts'] ?? 0);
         $nonce = trim((string)($post['form_nonce'] ?? ''));
         $sig = trim((string)($post['form_sig'] ?? ''));
-        $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+        $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
         $expectedSig = hash_hmac('sha256', "{$ts}|{$nonce}", $secret);
 
         if ($ts <= 0 || $nonce === '' || $sig === '' || !hash_equals($expectedSig, $sig)) {
@@ -416,7 +416,7 @@ final class AntiSpamGate
 
     public static function pseudonymizeIp(string $rawIp): string
     {
-        $salt = Database::env('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
+        $salt = Database::requireCryptoSecret('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
         return hash_hmac('sha256', trim($rawIp), $salt);
     }
 
@@ -527,7 +527,7 @@ final class AntiSpamGate
     ): array {
         $now = time();
         $ipHmac = self::pseudonymizeIp($rawIp);
-        $salt = Database::env('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
+        $salt = Database::requireCryptoSecret('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
         $normEmail = $recipientEmail !== null ? strtolower(trim($recipientEmail)) : '';
         $rcptHmac = $normEmail !== '' ? hash_hmac('sha256', 'mail_rcpt|' . $normEmail, $salt) : '';
 
@@ -629,7 +629,7 @@ final class AntiSpamGate
     ): array {
         $now = time();
         $ipHmac = self::pseudonymizeIp($rawIp);
-        $salt = Database::env('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
+        $salt = Database::requireCryptoSecret('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
         $normAcct = strtolower(trim($accountIdentifier));
         $acctHmac = $normAcct !== '' ? hash_hmac('sha256', 'auth_acct|' . $actionType . '|' . $normAcct, $salt) : '';
         $acctAction = substr('acct_' . $actionType, 0, 40);
@@ -729,7 +729,7 @@ final class AntiSpamGate
             $ceiling = self::CENTRAL_DISPATCH_MAIL_LIMIT_1H;
         }
 
-        $salt = Database::env('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
+        $salt = Database::requireCryptoSecret('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
         $dispHmac = hash_hmac('sha256', 'central_mail_dispatcher', $salt);
 
         $ownTx = !$pdo->inTransaction();

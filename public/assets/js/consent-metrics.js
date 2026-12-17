@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = 'mbh_cookie_consent';
   const CONSENT_META_KEY = 'mbh_cookie_consent_meta';
-  const CONSENT_NOTICE_VERSION = '2026-11-v4';
+  const CONSENT_NOTICE_VERSION = '2026-12-v5';
   const CONSENT_COOKIE = 'mbh_consent';
   const VID_COOKIE = 'mbh_vid';
   const ONE_YEAR_SECONDS = 31536000; // Fixed 365-day ceiling (non-rolling)

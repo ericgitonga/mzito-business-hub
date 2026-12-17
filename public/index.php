@@ -1170,7 +1170,7 @@ $pageCanonicalPath = $requestedBiz
         </nav>
         <nav class="foot-col" aria-label="Help and trust">
           <h2>HELP AND TRUST</h2>
-          <a href="mailto:contact@mbh.ericgitonga.com">Contact the team</a>
+          <a href="mailto:<?= htmlspecialchars(mbh_public_contact_email(), ENT_QUOTES, 'UTF-8') ?>">Contact the team</a>
           <a href="/takedown.php">Report a listing</a>
           <a href="/privacy.php">Privacy Notice</a>
           <a href="/privacy.php#cookies">Cookie choices</a>

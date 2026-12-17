@@ -4610,7 +4610,7 @@
   function getActiveConciergeNoticeVersion() {
     return (els.conciergeModal && els.conciergeModal.dataset && els.conciergeModal.dataset.noticeVersion)
       ? els.conciergeModal.dataset.noticeVersion
-      : '2026-11-v4';
+      : '2026-12-v5';
   }
 
   function openConciergeConsentModal() {

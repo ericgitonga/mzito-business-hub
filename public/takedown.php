@@ -17,6 +17,8 @@ $currentOwner = OwnerAuth::getCurrentOwner($pdo);
 $messageHeading = '';
 $message = '';
 $error = '';
+$dpoEmail = mbh_public_dpo_email();
+$dpoEmailEsc = htmlspecialchars($dpoEmail, ENT_QUOTES, 'UTF-8');
 $prefillId = isset($_GET['business_id']) ? (int)$_GET['business_id'] : 0;
 
 $confirmToken = trim((string)($_GET['confirm_token'] ?? ($_POST['confirm_token'] ?? '')));
@@ -164,7 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confi
                         Mailer::notifyAdminTakedownRequest($pdo, (array)$bizRow, $reqSummary, 'owner_quarantined');
                     }
                     $messageHeading = '✓ Verified Owner Request — Listing Immediately Paused:';
-                    $message = "{$bizRow['name']} has been immediately hidden from the public directory while our team at admin@mbh.ericgitonga.com completes your removal or correction request.";
+                    $message = "{$bizRow['name']} has been immediately hidden from the public directory while our team at {$dpoEmail} completes your removal or correction request.";
                 } elseif ($reqRes['status'] === 'awaiting_owner_email_confirm' && !empty($reqRes['raw_token'])) {
                     $baseUrl = rtrim(Database::env('APP_URL', 'https://mbh.ericgitonga.com'), '/');
                     $confirmUrl = "{$baseUrl}/takedown.php?confirm_token=" . urlencode((string)$reqRes['raw_token']);
@@ -180,8 +182,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confi
                         ? '✓ Check Your Email to Pause Immediately (Also Queued for Admin Review):'
                         : '✓ Request Queued for Priority Admin Review:';
                     $message = $sentOwnerConfirm
-                        ? "We sent a single-use confirmation link to {$requesterEmail}. Click that link to pause {$bizRow['name']} immediately, or allow our team at admin@mbh.ericgitonga.com to complete priority review."
-                        : "Your request for {$bizRow['name']} has been queued for priority review by our team at admin@mbh.ericgitonga.com.";
+                        ? "We sent a single-use confirmation link to {$requesterEmail}. Click that link to pause {$bizRow['name']} immediately, or allow our team at {$dpoEmail} to complete priority review."
+                        : "Your request for {$bizRow['name']} has been queued for priority review by our team at {$dpoEmail}.";
                 } else {
                     if (AntiSpamGate::checkAndRecordOutboundMailQuota($pdo, $clientIp, null, false)['allowed']) {
                         Mailer::notifyAdminTakedownRequest($pdo, (array)$bizRow, $reqSummary, 'queued_review');
@@ -193,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'confi
                         }
                     }
                     $messageHeading = '✓ Request Queued for Priority Admin Review:';
-                    $message = "Thank you. Your report regarding {$bizRow['name']} has been logged for priority review by our team at admin@mbh.ericgitonga.com. To protect alumni listings against unverified disruption, published listings stay live until owner confirmation or administrator review is completed.";
+                    $message = "Thank you. Your report regarding {$bizRow['name']} has been logged for priority review by our team at {$dpoEmail}. To protect student listings against unverified disruption, published listings stay live until owner confirmation or administrator review is completed.";
                 }
             }
         }
@@ -270,7 +272,7 @@ $businesses = $pdo->query("SELECT id, business_number, name, city_county FROM bu
 
       <h2 style="margin-top:0;color:#1D4ED8;">Request a Listing Removal or Correction</h2>
       <p style="font-size:0.88rem;color:#4B5563;line-height:1.55;">
-        Verified business owners who are signed in (or who confirm via the single-use link sent to their registered business email) can pause their own listing immediately. Third-party accuracy or privacy reports are sent straight to our administrators at <strong>admin@mbh.ericgitonga.com</strong> for priority review while keeping verified alumni listings protected against unverified disruption.
+        Verified business owners who are signed in (or who confirm via the single-use link sent to their registered business email) can pause their own listing immediately. Third-party accuracy or privacy reports are sent straight to our administrators at <strong><?= $dpoEmailEsc ?></strong> for priority review while keeping verified student listings protected against unverified disruption.
       </p>
 
       <div style="margin-bottom:0.9rem;">

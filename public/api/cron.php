@@ -30,7 +30,8 @@ if (preg_match('/Bearer\s+(\S+)/i', $authHeader, $matches)) {
 }
 
 $dedicatedCronSecret = trim((string)Database::env('CRON_SECRET', ''));
-$requireDedicated = in_array(strtolower(trim((string)Database::env('REQUIRE_DEDICATED_CRON_SECRET', 'no'))), ['1', 'true', 'yes', 'on'], true);
+$defaultRequireDedicated = Database::isProduction() ? 'yes' : 'no';
+$requireDedicated = in_array(strtolower(trim((string)Database::env('REQUIRE_DEDICATED_CRON_SECRET', $defaultRequireDedicated))), ['1', 'true', 'yes', 'on'], true);
 if ($dedicatedCronSecret !== '') {
     $expectedSecret = $dedicatedCronSecret;
 } elseif ($requireDedicated) {

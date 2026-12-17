@@ -5,6 +5,22 @@ All notable changes to Mzito Business Hub will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-17
+
+### Security & Kenya DPA 2019 Hardening (Wave 1 Scrutiny)
+- Replaced hardcoded unroutable `admin@mbh.ericgitonga.com` and `contact@mbh.ericgitonga.com` addresses across `public/privacy.php`, `public/takedown.php`, and `public/index.php` with env-backed `mbh_public_dpo_email()` / `mbh_public_contact_email()` (`PUBLIC_DPO_EMAIL`, `PUBLIC_CONTACT_EMAIL`, falling back to `ADMIN_EMAIL`) (#7).
+- Refreshed Privacy Notice to `2026-12-v5`, removed duplicated text and style labels, accurately reflected SQLite/MySQL storage, and cleaned up `docs/DPA_TRANSFER_REGISTER.md` (`2026-12-v7`) (#8).
+- Added explicit under-18 Year 1 BCom student-founder coordinator & written parental consent guidance beside the `18+` attestation on `/submit.php` (`Kenya DPA s. 33`, `Children Act, 2022`) (#9).
+- Moved outbound Google Gemini API authentication from URL query parameter (`?key=`) to the `x-goog-api-key` HTTP request header (#10).
+- Added portable `ESCAPE '!'` clauses to SQL `LIKE` search queries in `public/api/businesses.php` for consistent wildcard escaping across SQLite and MySQL 8.0 (#11).
+- Added fail-closed `Database::requireCryptoSecret()` so `APP_HMAC_SECRET`, `CSRF_SECRET`, and `IP_HASH_SECRET` enforce production secret validation immediately even prior to `Database::getConnection()` (#12).
+- Defaulted `REQUIRE_DEDICATED_CRON_SECRET=yes` in production on `/api/cron.php` and exposed `cron_heartbeat_utc` and `retention_cron_stale` in `/api/health.php` (#13).
+
+### Research & Product Enhancements
+- Expanded `ConciergeService::verifyAttributeFaithfulness()` to cover booking, service mode, city/location, and top-level `conversational_response` (`verifyConversationalFaithfulness()`), added Kiswahili sensitive health/legal terms to `QueryScrubber`, and wrapped candidate JSON in `<candidate_listings_json>` XML data delimiters (`arXiv:2609.11878v1`, `2609.11758v1`) (#14).
+- Added centralized `src/Config/BrandTheme.php` token registry (ready for single-file EnAdin logo & colour swap), tuned Concierge & `NeedGraph` with 3 student-venture ecosystem clusters, and surfaced deterministic `ListingReadinessScorer` (`0–100`) cards in `/owner/index.php` (#15).
+- Updated Service Worker cache key to `mbh-pwa-v0.4.0`.
+
 ## [0.3.0] - 2026-12-17
 
 ### Changed

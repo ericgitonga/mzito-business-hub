@@ -263,6 +263,43 @@ if (!function_exists('mbh_client_ip')) {
     }
 }
 
+if (!function_exists('mbh_public_dpo_email')) {
+    /**
+     * Returns the configured, deliverable Data Protection Contact email (#7).
+     * Never falls back to unroutable subdomain mailboxes without MX records.
+     */
+    function mbh_public_dpo_email(): string
+    {
+        $candidates = [
+            \MzitoBusinessHub\Config\Database::env('PUBLIC_DPO_EMAIL', ''),
+            \MzitoBusinessHub\Config\Database::env('ADMIN_EMAIL', ''),
+            \MzitoBusinessHub\Config\Database::env('SMTP_FROM_EMAIL', ''),
+            'gitonga@gmail.com',
+        ];
+        foreach ($candidates as $cand) {
+            $clean = strtolower(trim($cand));
+            if ($clean !== '' && filter_var($clean, FILTER_VALIDATE_EMAIL) !== false) {
+                return $clean;
+            }
+        }
+        return 'gitonga@gmail.com';
+    }
+}
+
+if (!function_exists('mbh_public_contact_email')) {
+    /**
+     * Returns the configured, deliverable public support/contact email (#7).
+     */
+    function mbh_public_contact_email(): string
+    {
+        $raw = strtolower(trim(\MzitoBusinessHub\Config\Database::env('PUBLIC_CONTACT_EMAIL', '')));
+        if ($raw !== '' && filter_var($raw, FILTER_VALIDATE_EMAIL) !== false) {
+            return $raw;
+        }
+        return mbh_public_dpo_email();
+    }
+}
+
 if (!function_exists('mbh_app_version')) {
     function mbh_app_version(): string
     {
@@ -312,6 +349,8 @@ if (!function_exists('mbh_head_meta_tags')) {
             ],
         ], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
 
+        $themeColor = htmlspecialchars(\MzitoBusinessHub\Config\BrandTheme::PRIMARY_HEX, ENT_QUOTES, 'UTF-8');
+
         return <<<HTML
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -319,7 +358,7 @@ if (!function_exists('mbh_head_meta_tags')) {
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#1D4ED8">
+  <meta name="theme-color" content="{$themeColor}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

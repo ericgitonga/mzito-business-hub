@@ -26,7 +26,7 @@ final class Mailer
         $exp = $expiresAt ?? (time() + self::ACTION_LINK_TTL_SECONDS);
         $merge = $mergeCategoryId ?? 0;
         $jti = ($jtiOverride !== null && trim($jtiOverride) !== '') ? trim($jtiOverride) : bin2hex(random_bytes(16));
-        $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+        $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
         $payload = "{$businessId}|{$action}|{$exp}|{$merge}|{$jti}";
         $sig = hash_hmac('sha256', $payload, $secret);
 
@@ -58,7 +58,7 @@ final class Mailer
         if (!in_array($action, ['approve', 'reject'], true)) {
             return false;
         }
-        $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+        $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
         $payload = "{$businessId}|{$action}|{$expiresAt}|{$mergeCategoryId}|{$cleanJti}";
         $expected = hash_hmac('sha256', $payload, $secret);
         return hash_equals($expected, $signature);
@@ -436,7 +436,7 @@ final class Mailer
                 $isExpiredChallenge = true;
             } elseif (preg_match('/(\d{6})/', $rawSubject, $mCode)) {
                 $codeCandidate = $mCode[1];
-                $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+                $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
                 $expectedOtpHash = hash_hmac('sha256', 'otp6|' . strtolower($recipient) . '|' . $codeCandidate, $secret);
                 $exactTokStmt = $pdo->prepare("
                     SELECT id FROM owner_auth_tokens
