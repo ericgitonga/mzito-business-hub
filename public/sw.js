@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'mbh-pwa-v0.2.0';
+const CACHE_VERSION = 'mbh-pwa-v0.3.0';
 const CACHE_PREFIX = 'mbh-pwa-';
 const MAX_CACHE_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours (Kenya DPA 2019 s. 40 freshness limit)
 

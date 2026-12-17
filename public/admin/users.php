@@ -393,7 +393,7 @@ $currentUsersActionUrl = $buildUserPageUrl($userCurrentPage);
                             $linkBizStatus = (string)$lnk['status'];
                         ?>
                           <div style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;">
-                            <a href="/admin/edit-business.php?id=<?= $linkBizId ?>" style="color:#C8102E;font-weight:700;text-decoration:none;" title="Edit this business in admin console">
+                            <a href="/admin/edit-business.php?id=<?= $linkBizId ?>" style="color:#1D4ED8;font-weight:700;text-decoration:none;" title="Edit this business in admin console">
                               #<?= $linkBizNum ?> <?= htmlspecialchars($linkBizName, ENT_QUOTES, 'UTF-8') ?>
                             </a>
                             <span style="font-size:0.7rem;padding:0.1rem 0.4rem;border-radius:999px;<?= $linkBizStatus === 'approved' ? 'background:#ECFDF5;color:#065F46;' : 'background:#FFFBEB;color:#92400E;' ?>">

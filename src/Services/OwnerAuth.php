@@ -374,7 +374,7 @@ final class OwnerAuth
                     'business_number' => (int)($row['business_number'] ?? 0),
                     'name' => (string)$row['name'],
                     'slug' => (string)$row['slug'],
-                    'school_badge' => (string)($row['school_badge'] ?? \MzitoBusinessHub\Config\StrathmoreSchools::DEFAULT_SCHOOL),
+                    'school_badge' => (string)($row['school_badge'] ?? \MzitoBusinessHub\Config\CohortConfig::DEFAULT_SCHOOL),
                     'matched_domain' => $exactPubMatch ? $normEmail : (string)$emailDomain,
                 ];
             }
@@ -537,8 +537,8 @@ final class OwnerAuth
             $ownerStmt->execute([':oid' => $ownerId]);
             $row = $ownerStmt->fetch(PDO::FETCH_ASSOC);
             if ($row && !empty($row['alumni_school']) && !empty($row['alumni_house'])) {
-                return \MzitoBusinessHub\Config\StrathmoreSchools::isValidSchoolCode((string)$row['alumni_school'])
-                    && \MzitoBusinessHub\Config\StrathmoreSchools::isValidCohortOrReferee((string)$row['alumni_house']);
+                return \MzitoBusinessHub\Config\CohortConfig::isValidSchoolCode((string)$row['alumni_school'])
+                    && \MzitoBusinessHub\Config\CohortConfig::isValidCohortOrReferee((string)$row['alumni_house']);
             }
         } catch (\Throwable $e) {
             return false;
@@ -613,19 +613,19 @@ final class OwnerAuth
             return ['success' => false, 'error' => 'Invalid owner ID.'];
         }
 
-        $schoolClean = \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode($school, !\MzitoBusinessHub\Config\StrathmoreSchools::isStrictVetting());
-        if ($schoolClean === '' || !\MzitoBusinessHub\Config\StrathmoreSchools::isValidSchoolCode($schoolClean)) {
+        $schoolClean = \MzitoBusinessHub\Config\CohortConfig::normalizeSchoolCode($school, !\MzitoBusinessHub\Config\CohortConfig::isStrictVetting());
+        if ($schoolClean === '' || !\MzitoBusinessHub\Config\CohortConfig::isValidSchoolCode($schoolClean)) {
             return ['success' => false, 'error' => 'Invalid BCom Entrepreneurship / Mzito Case Study cohort selection.'];
         }
 
         $houseClean = trim($house);
-        if (!\MzitoBusinessHub\Config\StrathmoreSchools::isValidCohortOrReferee($houseClean)) {
+        if (!\MzitoBusinessHub\Config\CohortConfig::isValidCohortOrReferee($houseClean)) {
             return ['success' => false, 'error' => 'Please enter your Mzito Case Study Group, Class Stream, or Referee Name (2 to 120 characters).'];
         }
 
-        $maxYear = \MzitoBusinessHub\Config\StrathmoreSchools::maxGraduationYear();
-        if ($year !== null && !\MzitoBusinessHub\Config\StrathmoreSchools::isValidGraduationYear($year)) {
-            return ['success' => false, 'error' => "Graduation / cohort year must be between " . \MzitoBusinessHub\Config\StrathmoreSchools::FOUNDING_YEAR . " and {$maxYear}."];
+        $maxYear = \MzitoBusinessHub\Config\CohortConfig::maxGraduationYear();
+        if ($year !== null && !\MzitoBusinessHub\Config\CohortConfig::isValidGraduationYear($year)) {
+            return ['success' => false, 'error' => "Graduation / cohort year must be between " . \MzitoBusinessHub\Config\CohortConfig::FOUNDING_YEAR . " and {$maxYear}."];
         }
 
         try {

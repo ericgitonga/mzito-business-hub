@@ -38,16 +38,16 @@ if (!headers_sent()) {
       <div style="display:inline-flex;align-items:center;gap:0.4rem;background:#ECFDF5;color:#065F46;border:1px solid #6EE7B7;border-radius:999px;padding:0.22rem 0.75rem;font-size:0.76rem;font-weight:800;margin-bottom:0.75rem;">
         📜 Community Charter &bull; Keep the Front Door 100% Free
       </div>
-      <h2 style="margin:0 0 0.55rem 0;color:#C8102E;font-size:1.45rem;">Our Promise to Every Mzito Student Founder &amp; Visitor</h2>
+      <h2 style="margin:0 0 0.55rem 0;color:#1D4ED8;font-size:1.45rem;">Our Promise to Every Mzito Student Founder &amp; Visitor</h2>
       <p style="margin:0 0 1.35rem 0;color:#374151;font-size:0.95rem;">
-        <strong>Mzito Business Hub</strong> showcases <strong>businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study</strong> at Strathmore Business School so peers, mentors, and clients can discover, trust, and support student-built ventures without paywalls at the door. Here are the four clear commitments governing listings, bookings, optional tools, and verification integrity:
+        <strong>Mzito Business Hub</strong> showcases <strong>businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study</strong> in the Mzito Case Study so peers, mentors, and clients can discover, trust, and support student-built ventures without paywalls at the door. Here are the four clear commitments governing listings, bookings, optional tools, and verification integrity:
       </p>
 
 <?= mbh_render_community_charter_clauses() ?>
 
       <hr style="border:none;border-top:1px solid #E5E7EB;margin:1.75rem 0;">
 
-      <h3 style="margin:0 0 0.85rem 0;color:#00338D;font-size:1.12rem;">Founder Frequently Asked Questions</h3>
+      <h3 style="margin:0 0 0.85rem 0;color:#1D4ED8;font-size:1.12rem;">Founder Frequently Asked Questions</h3>
       <div style="display:grid;gap:0.9rem;">
         <div style="background:#FAF8F5;border:1px solid #E5E7EB;border-radius:10px;padding:0.95rem 1.1rem;">
           <strong style="color:#111827;display:block;margin-bottom:0.25rem;">Will my free listing ever be placed behind a paywall later?</strong>

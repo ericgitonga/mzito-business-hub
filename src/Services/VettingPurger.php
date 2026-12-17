@@ -458,7 +458,7 @@ final class VettingPurger
         $rawPhone = trim((string)($vetting['raw_submitter_phone'] ?? ($vetting['submitter_phone'] ?? '')));
         $submitterPhone = trim((string)($vetting['submitter_phone'] ?? ''));
 
-        $vetErrors = \MzitoBusinessHub\Config\StrathmoreSchools::validateVettingFields(
+        $vetErrors = \MzitoBusinessHub\Config\CohortConfig::validateVettingFields(
             $schoolCode,
             $houseName,
             $yearLeft,
@@ -1414,7 +1414,7 @@ final class VettingPurger
                     $adminFounderName = trim((string)$data['name']) ?: null;
                 }
                 $rawSchool = strtoupper(trim((string)($data['founder_school'] ?? '')));
-                $adminFounderSchool = \MzitoBusinessHub\Config\StrathmoreSchools::isValidSchoolCode($rawSchool) ? $rawSchool : null;
+                $adminFounderSchool = \MzitoBusinessHub\Config\CohortConfig::isValidSchoolCode($rawSchool) ? $rawSchool : null;
                 $rawYear = trim((string)($data['founder_year'] ?? ''));
                 $adminFounderYear = $rawYear !== '' ? ltrim($rawYear, "'") : null;
             } else {
@@ -1486,7 +1486,7 @@ final class VettingPurger
             ':name' => trim((string)$data['name']),
             ':tagline' => trim((string)$data['tagline']),
             ':description' => trim((string)$data['description']),
-            ':school_badge' => \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode((string)($data['school_badge'] ?? '')),
+            ':school_badge' => \MzitoBusinessHub\Config\CohortConfig::normalizeSchoolCode((string)($data['school_badge'] ?? '')),
             ':founder_role' => $adminFounderRole,
             ':founder_name' => $adminFounderName,
             ':founder_school' => $adminFounderSchool,
@@ -1629,7 +1629,7 @@ final class VettingPurger
     }
 
     /**
-     * Directly create and publish a known Strathmore business from the Admin Console
+     * Directly create and publish a known Mzito Case Study business from the Admin Console
      * WITHOUT going through the public alumni verification queue.
      */
     public static function createBusinessDirectly(PDO $pdo, array $data): int
@@ -1697,7 +1697,7 @@ final class VettingPurger
             }
             $provenanceNote = mb_substr("[{$basis}] {$provenanceNote}", 0, 255);
         } elseif ($provenanceNote === '') {
-            $provenanceNote = 'Admin-curated verified Strathmore business listing';
+            $provenanceNote = 'Admin-curated verified Mzito Case Study business listing';
         } else {
             $provenanceNote = mb_substr($provenanceNote, 0, 255);
         }
@@ -1760,7 +1760,7 @@ final class VettingPurger
             ':slug' => $slug,
             ':tagline' => mb_substr($tagline, 0, 180),
             ':description' => $description,
-            ':school_badge' => \MzitoBusinessHub\Config\StrathmoreSchools::normalizeSchoolCode((string)($data['school_badge'] ?? '')),
+            ':school_badge' => \MzitoBusinessHub\Config\CohortConfig::normalizeSchoolCode((string)($data['school_badge'] ?? '')),
             ':logo_path' => $logoPath,
             ':sector_id' => $sectorId,
             ':specialty_id' => $specialtyId,
@@ -1977,7 +1977,7 @@ final class VettingPurger
             }
             if (array_key_exists('founder_school', $data)) {
                 $rawSchool = strtoupper(trim((string)$data['founder_school']));
-                $ownerFounderSchool = \MzitoBusinessHub\Config\StrathmoreSchools::isValidSchoolCode($rawSchool) ? $rawSchool : null;
+                $ownerFounderSchool = \MzitoBusinessHub\Config\CohortConfig::isValidSchoolCode($rawSchool) ? $rawSchool : null;
             } else {
                 $ownerFounderSchool = $oldBiz['founder_school'] ?? null;
             }

@@ -65,8 +65,8 @@ testAssert(str_contains($indexSrc, 'id="filter-country"') && str_contains($index
 // 4. Check CSS styling in public/assets/css/app.css (#374)
 $cssSrc = (string)file_get_contents(dirname(__DIR__) . '/public/assets/css/app.css');
 testAssert(str_contains($cssSrc, 'background: var(--bg-ivory);'), 'app.css styles body in Ivory');
-testAssert(str_contains($cssSrc, '.site-header') && str_contains($cssSrc, 'var(--su-blue)') && str_contains($cssSrc, 'var(--su-red)'), 'app.css styles site-header in jungle green / maroon blend');
-testAssert(str_contains($cssSrc, '.foot-site') && str_contains($cssSrc, 'var(--su-blue)') && str_contains($cssSrc, 'var(--su-red)'), 'app.css styles 4-column footer in jungle green / maroon blend');
+testAssert(str_contains($cssSrc, '.site-header') && str_contains($cssSrc, 'var(--brand-blue)') && str_contains($cssSrc, 'var(--brand-blue)'), 'app.css styles site-header in jungle green / maroon blend');
+testAssert(str_contains($cssSrc, '.foot-site') && str_contains($cssSrc, 'var(--brand-blue)') && str_contains($cssSrc, 'var(--brand-blue)'), 'app.css styles 4-column footer in jungle green / maroon blend');
 testAssert(str_contains($cssSrc, '.directory-layout-wrapper'), 'app.css contains .directory-layout-wrapper');
 testAssert(str_contains($cssSrc, '.filters-sidebar'), 'app.css contains .filters-sidebar');
 testAssert(str_contains($cssSrc, '.view-switcher-bar'), 'app.css contains .view-switcher-bar');
@@ -177,7 +177,7 @@ testAssert(str_contains($dirJs, 'function isMobileContext()') && str_contains($d
 testAssert(str_contains($appCss, '.btn-action-whatsapp.btn-action-disabled') && str_contains($appCss, 'cursor: not-allowed !important;'), 'app.css styles disabled/greyed-out WhatsApp button');
 testAssert(str_contains($dirJs, 'btn-action-primary btn-action-whatsapp btn-action-disabled') && str_contains($dirJs, 'title="No WhatsApp line provided"'), 'directory.js renders greyed-out disabled button when listing lacks WhatsApp');
 
-// 14. Check visual Popular with Strathmore Alumni and New badges are removed from cards
+// 14. Check visual Popular with Mzito Cohort and New badges are removed from cards
 testAssert(!str_contains($dirJs, 'biz-card-popular-badge') && !str_contains($dirJs, 'biz-card-new-badge'), 'directory.js removes visual popular and new badge pills from card templates while preserving ranking');
 
 // 15. Check Recommendations panel & confirmation footnote in index.php

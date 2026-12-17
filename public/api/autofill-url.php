@@ -67,7 +67,7 @@ try {
                 '@type' => 'LegalService',
                 'name' => 'Wakili Peak Advocates LLP',
                 'slogan' => 'Corporate, Conveyancing, Commercial Litigation & IP Law across East Africa',
-                'description' => 'Premier corporate and commercial law firm in Upper Hill, Nairobi founded by Strathmore alumni.',
+                'description' => 'Premier corporate and commercial law firm in Upper Hill, Nairobi founded by Mzito Case Study student founders.',
                 'telephone' => '0722998877',
                 'email' => 'chambers@wakilipeak.mbh-demo.co.ke',
                 'address' => [
