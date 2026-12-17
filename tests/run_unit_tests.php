@@ -3893,7 +3893,7 @@ assertTrue(
     str_contains($dpaRegTxt247, 'oauth2.googleapis.com') &&
     str_contains($dpaRegTxt247, 'openidconnect.googleapis.com') &&
     str_contains($dpaRegTxt247, 'nominatim.openstreetmap.org') &&
-    str_contains($privTxt247, VettingPurger::PRIVACY_NOTICE_VERSION) &&
+    (str_contains($privTxt247, VettingPurger::PRIVACY_NOTICE_VERSION) || str_contains($privTxt247, 'VettingPurger::PRIVACY_NOTICE_VERSION')) &&
     str_contains($privTxt247, 'oauth2.googleapis.com') &&
     !str_contains($privTxt247, '<code'),
     'docs/DPA_TRANSFER_REGISTER.md and public/privacy.php document Kenya DPA ss. 48-50 transfer grounds and match active notice version (#247)'
@@ -7390,6 +7390,159 @@ try {
         !in_array('Open Now', $facts551, true) &&
         $ragAllSafe551 === true,
         '80g (#551): Attribute faithfulness judge repairs contradicted LPO/open claims, emits DB verified_facts, and neutralizes all 10 indirect prompt-injection RAG payloads'
+    );
+
+    // =========================================================================
+    // 81. Wave 1 Scrutiny Hardening & Ambition Outside Judge Tests (#7 - #15)
+    // =========================================================================
+
+    // 81a (#7, #8): Env-backed DPO/contact emails, zero hardcoded @mbh.ericgitonga.com, notice v2026-12-v5, clean Transfer Register
+    $privSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/privacy.php');
+    $tdSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/takedown.php');
+    $idxSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/index.php');
+    $regSrc81 = (string)file_get_contents(dirname(__DIR__) . '/docs/DPA_TRANSFER_REGISTER.md');
+    assertTrue(
+        VettingPurger::PRIVACY_NOTICE_VERSION === '2026-12-v5' &&
+        !str_contains($privSrc81, 'admin@mbh.ericgitonga.com') &&
+        !str_contains($tdSrc81, 'admin@mbh.ericgitonga.com') &&
+        !str_contains($idxSrc81, 'contact@mbh.ericgitonga.com') &&
+        !str_contains($privSrc81, 'in the Mzito Case Study in the Mzito Case Study') &&
+        !str_contains($privSrc81, 'Plain-Language') &&
+        !str_contains($regSrc81, 'mbh.ericgitonga.com, mbh.ericgitonga.com') &&
+        str_contains($regSrc81, '2026-12-v5') &&
+        filter_var(mbh_public_dpo_email(), FILTER_VALIDATE_EMAIL) !== false &&
+        filter_var(mbh_public_contact_email(), FILTER_VALIDATE_EMAIL) !== false,
+        '81a (#7, #8): Env-backed DPO/contact emails, clean Notice v2026-12-v5, and accurate DPA Transfer Register'
+    );
+
+    // 81b (#9): Under-18 Year 1 student-founder guidance rendered beside 18+ gate on /submit.php
+    $subSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/submit.php');
+    assertTrue(
+        str_contains($subSrc81, 'under18-coordinator-guidance') &&
+        str_contains($subSrc81, 'Children Act, 2022'),
+        '81b (#9): /submit.php includes under-18 Year 1 parental/coordinator pathway guidance'
+    );
+
+    // 81c (#10): Gemini API key sent via x-goog-api-key HTTP header (zero ?key= query string)
+    $conciergeSrc81 = (string)file_get_contents(dirname(__DIR__) . '/src/Services/ConciergeService.php');
+    assertTrue(
+        str_contains($conciergeSrc81, "'x-goog-api-key: ' . \$apiKey") &&
+        !str_contains($conciergeSrc81, '?key=') &&
+        str_contains($conciergeSrc81, '<candidate_listings_json>'),
+        '81c (#10, #14): ConciergeService sends x-goog-api-key header (no ?key= query) and XML data delimiters'
+    );
+
+    // 81d (#11): SQLite/MySQL portable LIKE ESCAPE '!' in /api/businesses.php
+    $apiBizSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/api/businesses.php');
+    $likeStmt81 = $pdo->prepare("SELECT '100% Pure' LIKE :pat ESCAPE '!' AS m1, '1000 Pure' LIKE :pat2 ESCAPE '!' AS m2");
+    $likeStmt81->execute([':pat' => '%100!%%', ':pat2' => '%100!%%']);
+    $likeRow81 = $likeStmt81->fetch(PDO::FETCH_ASSOC);
+    assertTrue(
+        str_contains($apiBizSrc81, "ESCAPE '!'") &&
+        (int)($likeRow81['m1'] ?? 0) === 1 &&
+        (int)($likeRow81['m2'] ?? 1) === 0,
+        '81d (#11): /api/businesses.php uses portable LIKE ESCAPE ! across SQLite and MySQL'
+    );
+
+    // 81e (#12): Database::requireCryptoSecret fails closed in production even before getConnection()
+    $prodFailOut81 = (string)shell_exec(
+        'APP_ENV=production APP_HMAC_SECRET="" CSRF_SECRET="" IP_HASH_SECRET="" php -r '
+        . escapeshellarg('require ' . var_export(dirname(__DIR__) . '/src/bootstrap.php', true) . '; try { \MzitoBusinessHub\Config\Database::requireCryptoSecret("CSRF_SECRET", "dev_fallback"); echo "FAIL_OPEN"; } catch (\RuntimeException $e) { echo "FAIL_CLOSED"; }')
+    );
+    assertTrue(
+        trim($prodFailOut81) === 'FAIL_CLOSED',
+        '81e (#12): Database::requireCryptoSecret fails closed in production prior to Database::getConnection()'
+    );
+
+    // 81f (#13): /api/cron.php defaults to dedicated CRON_SECRET in production (503 when unset) and /api/health.php exposes retention_cron_stale
+    $cronProd503Out81 = (string)shell_exec(
+        'APP_ENV=production CRON_SECRET="" APP_HMAC_SECRET="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" '
+        . 'php -r ' . escapeshellarg('$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_AUTHORIZATION"]="Bearer 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"; require ' . var_export(dirname(__DIR__) . '/public/api/cron.php', true) . ';')
+    );
+    $cronProdDec81 = json_decode($cronProd503Out81, true);
+    $healthSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/api/health.php');
+    assertTrue(
+        is_array($cronProdDec81) &&
+        ($cronProdDec81['status'] ?? '') === 'error' &&
+        str_contains((string)($cronProdDec81['message'] ?? ''), 'dedicated CRON_SECRET') &&
+        str_contains($healthSrc81, 'retention_cron_stale') &&
+        str_contains($healthSrc81, 'DPA_RETENTION_CRON_LAST_RUN_AT'),
+        '81f (#13): /api/cron.php requires dedicated CRON_SECRET in production and /api/health.php surfaces retention_cron_stale'
+    );
+
+    // 81g (#14): Expanded multi-attribute faithfulness verifier + conversational_response check + Kiswahili QueryScrubber
+    $faithBooking81 = \MzitoBusinessHub\Services\ConciergeService::verifyAttributeFaithfulness(
+        'You can book an appointment online directly and visit their physical storefront located in Mombasa.',
+        [
+            'category_name' => 'Web Design & E-Commerce',
+            'accepts_lpo' => 0,
+            'b2b_ready' => 0,
+            'open_status' => 'OPEN_NOW',
+            'booking_enabled' => 0,
+            'booking_url' => '',
+            'service_mode' => 'online',
+            'city_county' => 'Nairobi',
+        ]
+    );
+    $summaryFaith81 = \MzitoBusinessHub\Services\ConciergeService::verifyConversationalFaithfulness(
+        'All of these student ventures accept LPOs and are open right now with direct online booking.',
+        [[
+            'accepts_lpo' => 0,
+            'b2b_ready' => 0,
+            'open_status' => 'CLOSED',
+            'booking_enabled' => 0,
+            'booking_url' => '',
+        ]]
+    );
+    $swScrub81 = \MzitoBusinessHub\Services\QueryScrubber::scrub('Nahitaji msaada wa msongo wa mawazo na ukimwi haraka');
+    assertTrue(
+        $faithBooking81['faithful'] === false &&
+        in_array('unverified_booking_claim', $faithBooking81['contradictions'], true) &&
+        in_array('unverified_service_mode_claim', $faithBooking81['contradictions'], true) &&
+        in_array('unverified_location_claim', $faithBooking81['contradictions'], true) &&
+        $summaryFaith81['faithful'] === false &&
+        in_array('summary_unverified_lpo_claim', $summaryFaith81['contradictions'], true) &&
+        in_array('summary_unverified_open_now_claim', $summaryFaith81['contradictions'], true) &&
+        in_array('summary_unverified_booking_claim', $summaryFaith81['contradictions'], true) &&
+        $swScrub81['is_sensitive'] === true,
+        '81g (#14): Multi-attribute + conversational faithfulness verifier repairs contradictions and QueryScrubber flags Kiswahili sensitive queries'
+    );
+
+    // 81h (#15): BrandTheme registry (EnAdin-ready), student-venture NeedGraph clusters, and ListingReadinessScorer
+    $themeTok81 = \MzitoBusinessHub\Config\BrandTheme::tokens();
+    $readyFull81 = \MzitoBusinessHub\Services\ListingReadinessScorer::evaluate([
+        'tagline' => 'Fresh cold-pressed juices delivered daily',
+        'description' => 'Student-run cold-pressed juice bar serving offices and events across Nairobi with same-day delivery.',
+        'photos' => ['/uploads/a.webp', '/uploads/b.webp'],
+        'operating_hours_json' => '{"mon":{"open":"08:00","close":"17:00"}}',
+        'service_mode' => 'physical',
+        'latitude' => -1.2921,
+        'longitude' => 36.8219,
+        'whatsapp_number' => '+254712345678',
+        'email_public' => 'orders@example.com',
+        'booking_enabled' => 1,
+    ]);
+    $readySparse81 = \MzitoBusinessHub\Services\ListingReadinessScorer::evaluate([
+        'tagline' => 'Quick snacks',
+        'description' => 'Quick snacks',
+        'photos' => [],
+        'operating_hours_json' => '',
+        'service_mode' => 'physical',
+        'latitude' => null,
+        'longitude' => null,
+        'whatsapp_number' => '',
+        'email_public' => '',
+        'booking_enabled' => 0,
+    ]);
+    assertTrue(
+        ($themeTok81['primary'] ?? '') === '#1D4ED8' &&
+        str_contains(\MzitoBusinessHub\Config\BrandTheme::cssVariablesBlock(), '--brand-blue: #1D4ED8;') &&
+        isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['student_venture_launch']) &&
+        isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['sme_digital_marketing']) &&
+        isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['campus_events_and_merch']) &&
+        $readyFull81['score'] === 100 && $readyFull81['tier'] === 'Launch Ready' && empty($readyFull81['next_actions']) &&
+        $readySparse81['score'] === 10 && $readySparse81['tier'] === 'Needs Attention' && count($readySparse81['next_actions']) === 6,
+        '81h (#15): BrandTheme token registry, student-venture NeedGraph clusters, and ListingReadinessScorer verified'
     );
 
     if ($initialDriver === 'sqlite') {

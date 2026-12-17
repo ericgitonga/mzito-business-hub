@@ -1143,10 +1143,13 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
       <!-- TERMS, AGE ATTESTATION & KENYA DPA CONSENT (Explicit Retention & Deletion Terms) -->
       <div style="background:#F9FAFB;border:1px solid #CBD5E1;border-radius:10px;padding:1rem;margin-top:1.15rem;font-size:0.84rem;">
-        <label style="display:flex;align-items:flex-start;gap:0.55rem;margin-bottom:0.55rem;cursor:pointer;">
+        <label style="display:flex;align-items:flex-start;gap:0.55rem;margin-bottom:0.45rem;cursor:pointer;">
           <input type="checkbox" name="age_attestation_18" value="1" required style="margin-top:0.2rem;accent-color:#1D4ED8;">
           <span><strong>Adult-Only Attestation (Kenya DPA s. 33):</strong> I confirm that I am 18 years of age or older, authorized to list this business, and that this listing and its photographs contain no personal contact details or identifiable images of any person under 18. *</span>
         </label>
+        <div data-testid="under18-coordinator-guidance" style="margin:0 0 0.7rem 1.45rem;padding:0.5rem 0.75rem;background:#EFF6FF;border-left:3px solid #1D4ED8;border-radius:6px;font-size:0.78rem;color:#1E3A8A;line-height:1.45;">
+          <strong>Under 18 (e.g., Year 1 BCom student founder)?</strong> Please do not tick the 18+ box. Under Section 33 of the Kenya Data Protection Act, 2019 and the Children Act, 2022, coordinate with your Mzito Case Study course coordinator or email <a href="mailto:<?= htmlspecialchars(mbh_public_dpo_email(), ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;text-decoration:underline;"><?= htmlspecialchars(mbh_public_dpo_email(), ENT_QUOTES, 'UTF-8') ?></a> so your business can be listed with verified written parent or guardian consent.
+        </div>
         <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;">
           <input type="checkbox" name="dpa_consent_directory" value="1" required style="margin-top:0.2rem;accent-color:#1D4ED8;">
           <span><strong>Directory Publication Consent &amp; Privacy Notice:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Privacy Notice</a> and <a href="/charter.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Community Charter</a>, and explicitly consent to publishing the business profile, location, and public contact details in the public Mzito Business Hub directory. I understand that my School Number is used strictly once for alumni verification and is permanently deleted immediately upon review, while my Name and Year of Departure are retained and publicly displayed to show the world only if I choose founder attribution. *</span>

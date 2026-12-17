@@ -235,6 +235,7 @@ $tokens = AntiSpamGate::generateFormTokens();
                 </div>
                 <?php endif; ?>
                 <p style="margin:0.35rem 0 0 0;font-size:0.86rem;color:#4B5563;"><?= htmlspecialchars((string)$biz['tagline'], ENT_QUOTES, 'UTF-8') ?></p>
+                <?= \MzitoBusinessHub\Services\ListingReadinessScorer::renderOwnerReadinessHtml($bid, $biz) ?>
                 <?= EngagementRanker::renderOwnerInsightsHtml($bid, $engagementSummaries[$bid] ?? EngagementRanker::getOwnerEngagementSummary($pdo, $bid)) ?>
               </div>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">

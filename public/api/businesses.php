@@ -140,12 +140,12 @@ try {
         $orClauses = [];
         $colsToSearch = ['b.name', 'b.tagline', 'b.description', 'sec.name', 'spec.name', "COALESCE(sec2.name, '')", "COALESCE(spec2.name, '')", 'b.area_neighborhood', 'b.country', 'b.city_county', 'b.street_road'];
         foreach ($expandedTerms as $idx => $term) {
-            $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $term);
+            $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $term);
             $val = '%' . $escaped . '%';
             $colParts = [];
             foreach ($colsToSearch as $cIdx => $colName) {
                 $pk = ":q_{$idx}_{$cIdx}";
-                $colParts[] = "{$colName} LIKE {$pk}";
+                $colParts[] = "{$colName} LIKE {$pk} ESCAPE '!'";
                 $params[$pk] = $val;
             }
             $orClauses[] = '(' . implode(' OR ', $colParts) . ')';

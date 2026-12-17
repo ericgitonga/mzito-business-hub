@@ -220,7 +220,7 @@ final class EngagementRanker
         $utcDate = gmdate('Y-m-d', $ts);
         $ipHmac = AntiSpamGate::pseudonymizeIp($clientIp);
         $uaClass = self::normalizeUserAgentClass($userAgent);
-        $secret = Database::env('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
+        $secret = Database::requireCryptoSecret('IP_HASH_SECRET', 'dev_dpa_ip_salt_secret_key_32_bytes_min');
         return hash_hmac('sha256', "{$utcDate}|{$ipHmac}|{$uaClass}|{$businessId}|{$signalGroup}", $secret);
     }
 

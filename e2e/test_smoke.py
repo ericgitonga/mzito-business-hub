@@ -433,13 +433,21 @@ def test_privacy_and_dpa_takedown_pages():
     assert st_priv == 200
     assert "Kenya Data Protection Act, 2019" in html_priv
     assert "OpenStreetMap" in html_priv and "Nominatim" in html_priv and "OSRM" in html_priv
+    assert "2026-12-v5" in html_priv
+    assert "admin@mbh.ericgitonga.com" not in html_priv
+    assert "Plain-Language" not in html_priv
     assert "DELETE FROM" not in html_priv
     assert "business_vetting_queue" not in html_priv
     assert "<code>" not in html_priv
 
+    st_sub, html_sub, _ = _request("/submit.php")
+    assert st_sub == 200
+    assert "under18-coordinator-guidance" in html_sub
+
     st_td, html_td, _ = _request("/takedown.php")
     assert st_td == 200
     assert "Request a Listing Removal or Correction" in html_td
+    assert "admin@mbh.ericgitonga.com" not in html_td
     assert "<code>" not in html_td
     assert "quarantined_dpa" not in html_td
     assert 'name="form_sig"' in html_td

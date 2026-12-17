@@ -145,6 +145,40 @@ final class NeedGraph
                 'Printing, Signage & Branded Merchandise',
             ],
         ],
+        'student_venture_launch' => [
+            'label' => 'Student Venture & Mzito Case Study Launch',
+            'description' => 'Taking a BCom Entrepreneurship venture from prototype to paying customers with lean branding, digital storefront, bookkeeping, and delivery.',
+            'specialties' => [
+                'Branding, Graphic Design & PR Agency',
+                'Web Design & E-Commerce',
+                'Audit, Tax & Accounting (CPA)',
+                'Printing, Signage & Branded Merchandise',
+                'Commercial Photography & Videography',
+                'Courier, Last-Mile & Freight Logistics',
+            ],
+        ],
+        'sme_digital_marketing' => [
+            'label' => 'SME Digital Presence & Customer Growth',
+            'description' => 'Building online visibility, product visuals, e-commerce checkouts, and analytics for growing Kenyan SMEs and student brands.',
+            'specialties' => [
+                'Web Design & E-Commerce',
+                'Branding, Graphic Design & PR Agency',
+                'Commercial Photography & Videography',
+                'Custom Software & Mobile App Dev',
+                'Data Analytics & AI Solutions',
+            ],
+        ],
+        'campus_events_and_merch' => [
+            'label' => 'Pop-Up Markets, Demo Days & Branded Merch',
+            'description' => 'Organizing student showcase booths, branded apparel, event catering, photography, and sound setup.',
+            'specialties' => [
+                'Printing, Signage & Branded Merchandise',
+                'Event & Corporate Catering',
+                'Commercial Photography & Videography',
+                'Event Planning, Tent/Sound & Decor',
+                'Music, Live Bands, DJs & Sound Production',
+            ],
+        ],
     ];
 
     /**

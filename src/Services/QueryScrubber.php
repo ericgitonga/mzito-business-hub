@@ -28,8 +28,8 @@ final class QueryScrubber
     // Matches National ID, Passport, Huduma/Alien ID identifiers
     private const ID_PATTERN = '/\b(?:id|national\s*id|id\s*no|passport(?:\s*no)?|huduma(?:\s*no)?)\s*(?:is|:|-|=|\s)\s*[A-Z0-9]{6,10}\b/i';
 
-    // Matches sensitive health, medical conditions, criminal accusations or intimate personal life (Kenya DPA 2019 s. 2)
-    private const SENSITIVE_HEALTH_LEGAL_PATTERN = '/\b(?:hiv|aids|arv|sti|std|cancer|oncolog(?:y|ist)|abort(?:ion)?|pregnan(?:t|cy)|psychiatr(?:y|ic|ist)|therapy|depression|bipolar|suicid(?:e|al)|rehab(?:ilitation)?|arrest(?:ed)?|jail|prison|criminal|prosecut(?:ed|ion)|lawsuit|defamation|bankrupt(?:cy)?)\b/i';
+    // Matches sensitive health, medical conditions, criminal accusations or intimate personal life in English & Kiswahili (Kenya DPA 2019 s. 2 & s. 49(1), #14)
+    private const SENSITIVE_HEALTH_LEGAL_PATTERN = '/\b(?:hiv|aids|arv|sti|std|cancer|oncolog(?:y|ist)|abort(?:ion)?|pregnan(?:t|cy)|psychiatr(?:y|ic|ist)|therapy|depression|bipolar|suicid(?:e|al)|rehab(?:ilitation)?|arrest(?:ed)?|jail|prison|criminal|prosecut(?:ed|ion)|lawsuit|defamation|bankrupt(?:cy)?|ukimwi|ujauzito|mimba|saratani|msongo\s+wa\s+mawazo|kujitoa\s+uhai|kifungo|jela|mahakama|kesi\s+ya\s+jinai|ugonjwa\s+wa\s+akili)\b/i';
 
     // Matches identifiable residential street/plot/flat/apartment/box addresses
     private const ADDRESS_PII_PATTERN = '/\b(?:house\s*(?:no|number)?|plot\s*(?:no|number)?|flat\s*(?:no|number)?|apt\s*(?:no|number)?|apartment\s*(?:no|number)?|door\s*(?:no|number)?|p\.?o\.?\s*box)\s*[:#.-]?\s*\d+[a-zA-Z0-9\/-]*/i';

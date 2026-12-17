@@ -143,6 +143,32 @@ final class Database
         }
     }
 
+    /**
+     * L1 Security Gate (#12): Fail-closed cryptographic secret lookup.
+     * Validates the requested secret strictly when APP_ENV=production (even prior to Database::getConnection()),
+     * guaranteeing hardcoded non-production fallback strings can never be used in production.
+     */
+    public static function requireCryptoSecret(string $key, string $nonProdFallback): string
+    {
+        self::loadEnv();
+        $val = self::env($key, '');
+        $placeholders = [
+            '',
+            'replace_with_64_char_random_hex_secret_for_signed_tokens',
+            'replace_with_64_char_random_hex_secret_for_dpa_ip_hashing',
+            'replace_with_64_char_random_hex_secret_for_csrf_protection',
+            'changeme',
+            'default',
+        ];
+        if (self::isProduction()) {
+            if (in_array($val, $placeholders, true) || strlen($val) < 32) {
+                throw new RuntimeException("FATAL: Production cryptographic secret {$key} must be configured with a high-entropy value.");
+            }
+            return $val;
+        }
+        return $val !== '' ? $val : $nonProdFallback;
+    }
+
     public static function getConnection(): PDO
     {
         if (self::$pdo !== null) {

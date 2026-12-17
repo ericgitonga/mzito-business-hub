@@ -89,7 +89,7 @@ final class AdminAuth
 
     public static function currentCredentialFingerprint(): string
     {
-        $secret = Database::env('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
+        $secret = Database::requireCryptoSecret('APP_HMAC_SECRET', 'dev_fallback_secret_key_32_bytes_min_len');
         $passHash = Database::env('ADMIN_PASSWORD_HASH', '');
         $accessToken = Database::env('ADMIN_ACCESS_TOKEN', Database::env('ADMIN_Access_Token', ''));
         return hash_hmac('sha256', "admin_cred_v1|{$passHash}|{$accessToken}", $secret);

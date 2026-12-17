@@ -13,6 +13,16 @@ try {
     $catCount = (int)$pdo->query("SELECT COUNT(*) FROM categories")->fetchColumn();
     $bizCount = (int)$pdo->query("SELECT COUNT(*) FROM businesses WHERE status = 'approved'")->fetchColumn();
     $version = trim((string)@file_get_contents(dirname(__DIR__, 2) . '/VERSION')) ?: '0.1.0';
+    $cronHeartbeatUtc = trim((string)Database::getSetting($pdo, 'DPA_RETENTION_CRON_LAST_RUN_AT', ''));
+    $retentionCronStale = true;
+    if ($cronHeartbeatUtc !== '') {
+        try {
+            $hbDt = new \DateTimeImmutable($cronHeartbeatUtc . ' UTC');
+            $retentionCronStale = ((time() - $hbDt->getTimestamp()) > 86400);
+        } catch (\Throwable $hbErr) {
+            $retentionCronStale = true;
+        }
+    }
 
     if (!$readiness['schema_ready']) {
         http_response_code(503);
@@ -26,6 +36,8 @@ try {
         'schema_ready' => $readiness['schema_ready'],
         'categories_count' => $catCount,
         'approved_businesses_count' => $bizCount,
+        'cron_heartbeat_utc' => $cronHeartbeatUtc !== '' ? $cronHeartbeatUtc : null,
+        'retention_cron_stale' => $retentionCronStale,
         'timezone' => date_default_timezone_get(),
     ], JSON_UNESCAPED_SLASHES);
 } catch (\Throwable $e) {
