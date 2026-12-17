@@ -1,0 +1,75 @@
+name: Scheduled DPA Retention & Outbox Worker
+
+on:
+  schedule:
+    # Run every 15 minutes to keep DPA retention heartbeat fresh and flush outbound email retries
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for manual execution'
+        required: false
+        default: 'Manual WebCron dispatch'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-cron-worker
+  cancel-in-progress: false
+
+jobs:
+  trigger-cron:
+    name: Dispatch Remote WebCron
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping WebCron Endpoint
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET || secrets.APP_HMAC_SECRET }}
+          CRON_ENDPOINT: ${{ secrets.CRON_ENDPOINT_URL || vars.CRON_ENDPOINT_URL || 'https://mbh.ericgitonga.com/api/cron.php' }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CRON_SECRET:-}" ]; then
+            echo "::notice::CRON_SECRET is not configured yet; skipping scheduled WebCron ping until repository secrets are added."
+            exit 0
+          fi
+
+          echo "Pinging WebCron endpoint at ${CRON_ENDPOINT}..."
+          HTTP_STATUS=$(curl -s -S -o /tmp/cron_response.json -w "%{http_code}" \
+            -X POST "${CRON_ENDPOINT}" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "User-Agent: MbhWebCron/1.0" \
+            --max-time 60)
+
+          echo "HTTP Response Status: ${HTTP_STATUS}"
+          if [ -f /tmp/cron_response.json ]; then
+            cat /tmp/cron_response.json
+            echo ""
+          fi
+
+          if [ "${HTTP_STATUS}" -ne 200 ]; then
+            echo "::error::WebCron returned non-200 HTTP code: ${HTTP_STATUS}"
+            exit 1
+          fi
+
+          # Proactive SMTP Health and Outbox Failure Sentinel (#460)
+          # Fails workflow immediately so GitHub sends an instant push notification & email alert upon failure
+          python3 -c "
+          import json, sys
+          try:
+              with open('/tmp/cron_response.json') as f:
+                  data = json.load(f)
+              smtp = data.get('smtp_health', {})
+              outbox = data.get('outbox_retry', {})
+              if smtp.get('healthy') is False:
+                  print(f'::error::SMTP Relay Health Check Failed: {smtp.get(\"error\", \"Unknown error\")}')
+                  sys.exit(1)
+              if outbox.get('failed', 0) > 0:
+                  print(f'::error::Outbox Retry Has {outbox.get(\"failed\")} Failing Email(s)!')
+                  sys.exit(1)
+          except Exception as e:
+              print(f'::warning::Could not evaluate SMTP health JSON: {e}')
+          "
+
+          echo "WebCron execution completed successfully."
