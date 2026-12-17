@@ -1,2 +1,29 @@
-# mzito-business-hub
-Mzito Business Hub — Verified Strathmore University Alumni Business Directory
+# Mzito Business Hub
+
+Verified Strathmore University Alumni Business Directory (`https://mbh.ericgitonga.com`, migrating to `https://www.mzitobusinesshub.com`).
+
+## Features
+
+- **Strathmore University Brand Palette**: Styled in Strathmore Blue (`#00338D`), Strathmore Red (`#C8102E`), and Strathmore Gold (`#CBA052`) with custom MBH crest icons and PWA support.
+- **Discovery & Proximity Map**: Full-text & specialty search, Strathmore School filters (`SBS`, `SCES`, `SLS`, `STH`, `SIMS`, `SHSS`, `SI`, `SGS`, `SC`, `SU`), operating hours (`Open Now`), global phone normalization, B2B/LPO shortlist CSV/vCard export, direct appointment booking, and privacy-gated OpenStreetMap proximity pins.
+- **Flexible Alumni Vetting (Kenya DPA 2019 Zero-Retention)**:
+  - Prototype mode (`MBH_VETTING_MODE=prototype`, default): Graduation Year / Cohort + Alumni Chapter / Cohort or Referee Name, with optional Strathmore School/Institute, Programme, and Student/Admission Number.
+  - Strict mode (`MBH_VETTING_MODE=strict`): Requires specific Strathmore School/Institute + Graduation Year + Student/Admission Number without schema changes.
+  - Ephemeral vetting rows live strictly in `business_vetting_queue` while pending and are permanently deleted upon approval or rejection.
+- **Strict Preview vs. Production Isolation**: Fictional Strathmore-themed demo listings are available exclusively in `/admin/preprod` sandbox and preview/testing environments — never seeded into or deployed to production.
+
+## Local Development & Testing
+
+```bash
+# Run local PHP server (SQLite auto-initializes in development/testing)
+php -S 127.0.0.1:8080 -t public
+
+# Run PHP & Python unit tests
+conda activate ds
+pytest -v
+
+# Run Playwright E2E suite
+BASE_URL=http://127.0.0.1:8080 python e2e/run.py
+```
+
+See [docs/DOMAIN_MIGRATION.md](docs/DOMAIN_MIGRATION.md) for the zero-code-change cutover guide from `mbh.ericgitonga.com` to `mzitobusinesshub.com`.

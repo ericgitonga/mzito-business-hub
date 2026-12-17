@@ -1,0 +1,8 @@
+name: Retired Preprod Workflow (Deprecated)
+on:
+  workflow_dispatch:
+jobs:
+  retired:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Preprod workflow is retired. Use deploy-preview.yml or /admin/preprod."

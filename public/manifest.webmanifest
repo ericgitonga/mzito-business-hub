@@ -1,0 +1,91 @@
+{
+  "id": "/",
+  "name": "Mzito Business Hub — Strathmore University Alumni Business Directory",
+  "short_name": "Mzito Hub",
+  "description": "Discover, map, and book verified businesses owned by alumni of Strathmore University.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F9FC",
+  "theme_color": "#00338D",
+  "categories": [
+    "business",
+    "shopping",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/mbh-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/mbh-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Search Directory",
+      "short_name": "Search",
+      "description": "Search verified Strathmore businesses by keyword or specialty",
+      "url": "/?source=pwa#search-q",
+      "icons": [
+        {
+          "src": "/favicon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Book Appointment",
+      "short_name": "Book",
+      "description": "Browse Strathmore businesses accepting appointment & consultation bookings",
+      "url": "/?source=pwa&filter=bookable",
+      "icons": [
+        {
+          "src": "/favicon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Strathmore Alumni Perks",
+      "short_name": "Perks",
+      "description": "View businesses offering exclusive Strathmore University alumni perks",
+      "url": "/?source=pwa&filter=has_perk",
+      "icons": [
+        {
+          "src": "/favicon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "List Your Business",
+      "short_name": "List Business",
+      "description": "Submit a verified Strathmore University alumni business",
+      "url": "/submit.php?source=pwa",
+      "icons": [
+        {
+          "src": "/favicon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
