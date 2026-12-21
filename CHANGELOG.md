@@ -5,6 +5,13 @@ All notable changes to Mzito Business Hub will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-21
+
+### Changed
+- Branded the entire site in the official **EnAdin** 4-colour system (**Black** `#111111`, **Green** `#067A3D` / `#055A2D` / `#0AAB56`, **Red** `#DC1214`, **Blue** `#0570BC`, and **White** `#FFFFFF`) across `src/Config/BrandTheme.php`, `public/assets/css/app.css`, all public/owner/admin PHP views, Leaflet map pins (`#067A3D` current student ventures, `#0570BC` graduate/alumni ventures), transactional emails, PWA manifests, bespoke MBH crest icons (`favicon.svg`, `favicon.ico`, `mbh-icon-512.png`, `mbh-icon-maskable-512.png`), and the `og-preview.png` social share card.
+- Integrated the referenced EnAdin Mzito Case Study (*"JM's SME and JW's company embark on a global Sustainability journey with Mzito"*) into `/charter.php#mzito-case-study`, `CohortConfig`, `NeedGraph::ECOSYSTEM_CLUSTERS['mzito_sustainability_csv']`, Hub Advisor starter prompts, and non-production sandbox descriptions — highlighting Sustainability, the 17 Sustainable Development Goals (SDGs), Creating Shared Value (CSV), and supply-chain/SME capacity building with zero external institutional references.
+- Updated Service Worker cache key to `mbh-pwa-v0.5.0`.
+
 ## [0.4.0] - 2026-12-17
 
 ### Security & Kenya DPA 2019 Hardening (Wave 1 Scrutiny)

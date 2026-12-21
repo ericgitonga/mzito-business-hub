@@ -879,7 +879,7 @@
           <div class="card-secondary-row">
             <a href="/biz/${escapeHtml(biz.slug)}" onclick="event.preventDefault(); openBizDetail('${escapeHtml(biz.slug)}')" class="link-secondary">Details &rarr;</a>
             <a href="${escapeHtml(routeUrl)}" target="_blank" rel="noopener" data-route-biz-id="${biz.id}" class="link-secondary" onclick="event.stopPropagation();">🧭 Route</a>
-            <button type="button" class="btn-shortlist-toggle" data-shortlist-id="${biz.id}" title="Add to B2B Procurement Shortlist" style="background:${inShortlist ? '#1D4ED8' : '#F3F4F6'};color:${inShortlist ? '#fff' : '#374151'};border:none;border-radius:6px;padding:0.25rem 0.55rem;font-size:0.74rem;font-weight:600;cursor:pointer;margin-left:auto;" onclick="event.stopPropagation();">
+            <button type="button" class="btn-shortlist-toggle" data-shortlist-id="${biz.id}" title="Add to B2B Procurement Shortlist" style="background:${inShortlist ? '#067A3D' : '#F3F4F6'};color:${inShortlist ? '#fff' : '#374151'};border:none;border-radius:6px;padding:0.25rem 0.55rem;font-size:0.74rem;font-weight:600;cursor:pointer;margin-left:auto;" onclick="event.stopPropagation();">
               ${inShortlist ? '✓ Shortlisted' : '+ Shortlist'}
             </button>
           </div>
@@ -1069,7 +1069,7 @@
       els.cardsGrid.classList.remove('cards-grid-grouped');
       els.cardsGrid.innerHTML = `
         <div style="grid-column:1/-1;background:#fff;padding:2rem;border-radius:12px;text-align:center;border:1px dashed #D1D5DB;">
-          <h3 style="margin:0 0 0.5rem 0;color:#1D4ED8;">No matching businesses found</h3>
+          <h3 style="margin:0 0 0.5rem 0;color:#067A3D;">No matching businesses found</h3>
           <p style="margin:0;color:#6B7280;font-size:0.9rem;">Try clearing filters or searching another Kenyan/Swahili keyword (e.g., wakili, daktari, solar, coffee).</p>
         </div>
       `;
@@ -1242,7 +1242,7 @@
     if (directMatches.length > 0) {
       html += `
         <div class="concierge-tier-header" data-testid="concierge-tier-direct-header">
-          <h3 style="margin:0.8rem 0 0.35rem 0;font-size:1.05rem;color:#1D4ED8;display:flex;align-items:center;gap:0.4rem;">
+          <h3 style="margin:0.8rem 0 0.35rem 0;font-size:1.05rem;color:#067A3D;display:flex;align-items:center;gap:0.4rem;">
             🎯 Direct Matches <span class="concierge-tier-count">(${directMatches.length})</span>
           </h3>
           <p style="margin:0 0 0.6rem 0;font-size:0.8rem;color:#6B7280;">Verified Mzito Case Study student founders businesses matching your immediate search specialty.</p>
@@ -1255,7 +1255,7 @@
     if (ecosystemMatches.length > 0) {
       html += `
         <div class="concierge-tier-header" data-testid="concierge-tier-ecosystem-header" style="margin-top:1.5rem;">
-          <h3 style="margin:0.8rem 0 0.35rem 0;font-size:1.05rem;color:#1D4ED8;display:flex;align-items:center;gap:0.4rem;">
+          <h3 style="margin:0.8rem 0 0.35rem 0;font-size:1.05rem;color:#067A3D;display:flex;align-items:center;gap:0.4rem;">
             🌐 Smart Ecosystem Suggestions <span class="concierge-tier-count">(${ecosystemMatches.length})</span>
           </h3>
           <p style="margin:0 0 0.6rem 0;font-size:0.8rem;color:#6B7280;">Complementary partners (upstream prerequisites, downstream execution, companion services) across your business journey.</p>
@@ -1267,7 +1267,7 @@
     if (directMatches.length === 0 && ecosystemMatches.length === 0) {
       html += `
         <div style="grid-column:1/-1;background:#fff;padding:2rem;border-radius:12px;text-align:center;border:1px dashed #D1D5DB;">
-          <h3 style="margin:0 0 0.5rem 0;color:#1D4ED8;">No direct or ecosystem matches found</h3>
+          <h3 style="margin:0 0 0.5rem 0;color:#067A3D;">No direct or ecosystem matches found</h3>
           <p style="margin:0;color:#6B7280;font-size:0.9rem;">Try broadening your inquiry or phrasing your project in different words.</p>
         </div>
       `;
@@ -1295,7 +1295,7 @@
                class="btn-whatsapp-invite" data-testid="btn-whatsapp-invite">
               💬 Invite a Mzito via WhatsApp &rarr;
             </a>
-            <a href="/submit.php" style="font-size:0.8rem;color:#1D4ED8;text-decoration:underline;font-weight:600;">Or list your business in this field</a>
+            <a href="/submit.php" style="font-size:0.8rem;color:#067A3D;text-decoration:underline;font-weight:600;">Or list your business in this field</a>
           </div>
         </div>
       `;
@@ -1521,7 +1521,7 @@
     const destCues = [biz.building_name, biz.street_road, biz.area_neighborhood, biz.city_county].filter(Boolean).join(', ');
     const landmarkCue = biz.landmark_directions ? `Landmark: ${biz.landmark_directions}` : '';
     const overviewItems = (data.steps || []).map(st => (
-      `<li>${escapeHtml(st.instruction)}${st.distance ? ` <strong style="color:#1D4ED8;">(${escapeHtml(st.distance)})</strong>` : ''}</li>`
+      `<li>${escapeHtml(st.instruction)}${st.distance ? ` <strong style="color:#067A3D;">(${escapeHtml(st.distance)})</strong>` : ''}</li>`
     ));
     if (destCues) {
       overviewItems.push(`<li>Destination area: <strong>${escapeHtml(destCues)}</strong>${landmarkCue ? ` — <em>${escapeHtml(landmarkCue)}</em>` : ''}</li>`);
@@ -1540,13 +1540,13 @@
           <span class="route-metrics-pill">🚗 ~${Number(data.road_km).toFixed(1)} km drive • ~${Number(data.duration_min)} min</span>
           <span style="font-size:0.75rem;color:#4B5563;margin-left:0.35rem;">(${Number(data.straight_km).toFixed(1)} km direct to <strong>${escapeHtml(biz.name)}</strong>)</span>
         </div>
-        <button type="button" data-clear-route="1" style="background:none;border:none;color:#1D4ED8;font-weight:800;font-size:0.76rem;cursor:pointer;">✕ Show All Businesses</button>
+        <button type="button" data-clear-route="1" style="background:none;border:none;color:#067A3D;font-weight:800;font-size:0.76rem;cursor:pointer;">✕ Show All Businesses</button>
       </div>
 
       ${coarseBanner}
 
       <form data-origin-search-form="${biz.id}" style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-top:0.5rem;">
-        <span style="font-size:0.74rem;font-weight:700;color:#1D4ED8;">📍 Start (${escapeHtml(originLabel || 'My Location')}):</span>
+        <span style="font-size:0.74rem;font-weight:700;color:#067A3D;">📍 Start (${escapeHtml(originLabel || 'My Location')}):</span>
         <input type="text" name="origin_query" class="input-control" style="flex:1;min-width:190px;padding:0.26rem 0.55rem;font-size:0.75rem;"
           placeholder="Type your street/area (e.g. Marist Lane, Karen) or drag blue pin..."
           value="${isCustomOrigin ? escapeHtml(originLabel) : ''}">
@@ -1564,7 +1564,7 @@
 
       ${stepsHtml ? `
         <div style="margin-top:0.5rem;">
-          <div style="font-size:0.76rem;font-weight:700;color:#1D4ED8;margin-bottom:0.2rem;">General Route Overview</div>
+          <div style="font-size:0.76rem;font-weight:700;color:#067A3D;margin-bottom:0.2rem;">General Route Overview</div>
           <ul class="route-steps-list" style="list-style:disc;padding-left:1.15rem;">${stepsHtml}</ul>
         </div>
       ` : ''}
@@ -1719,7 +1719,7 @@
   async function geocodeAndSetCustomOrigin(bizId, queryText) {
     const biz = state.businesses.find(b => Number(b.id) === Number(bizId));
     if (!biz || !queryText.trim()) return;
-    const loadingHtml = `<div style="font-weight:700;color:#1D4ED8;">📍 Locating "${escapeHtml(queryText.trim())}" &amp; calculating route to ${escapeHtml(biz.name)}...</div>`;
+    const loadingHtml = `<div style="font-weight:700;color:#067A3D;">📍 Locating "${escapeHtml(queryText.trim())}" &amp; calculating route to ${escapeHtml(biz.name)}...</div>`;
     if (els.mapRouteDrawer) {
       els.mapRouteDrawer.style.display = 'block';
       els.mapRouteDrawer.innerHTML = loadingHtml;
@@ -1757,7 +1757,7 @@
     state.focusedBusinessId = biz.id;
     toggleMapVisibility(true, { scrollIntoView: true });
 
-    const loadingHtml = `<div style="font-weight:700;color:#1D4ED8;">📍 Getting your location &amp; calculating route to ${escapeHtml(biz.name)}...</div>`;
+    const loadingHtml = `<div style="font-weight:700;color:#067A3D;">📍 Getting your location &amp; calculating route to ${escapeHtml(biz.name)}...</div>`;
     if (els.mapRouteDrawer) {
       els.mapRouteDrawer.style.display = 'block';
       els.mapRouteDrawer.innerHTML = loadingHtml;
@@ -1830,14 +1830,14 @@
       els.mapCanvas.innerHTML = `
         <div data-testid="map-consent-placeholder" style="display:flex;flex-direction:column;height:100%;min-height:320px;align-items:center;justify-content:center;background:#F9FAFB;padding:1.5rem;text-align:center;gap:0.75rem;">
           <div style="font-size:1.85rem;" aria-hidden="true">🗺️</div>
-          <h3 style="margin:0;font-size:1rem;color:#1D4ED8;">Interactive OpenStreetMap Pin Map</h3>
+          <h3 style="margin:0;font-size:1rem;color:#067A3D;">Interactive OpenStreetMap Pin Map</h3>
           <p style="margin:0;max-width:360px;font-size:0.81rem;color:#4B5563;line-height:1.5;">
             Interactive street map tiles are served by <strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>). Loading map tiles shares your browser IP address and map view with OpenStreetMap.
           </p>
           <button type="button" id="btn-enable-osm-map" data-testid="btn-enable-osm-map" class="btn btn-green" style="font-size:0.84rem;padding:0.55rem 1.05rem;">
             🗺️ Load Interactive Map (OpenStreetMap)
           </button>
-          <span style="font-size:0.73rem;color:#6B7280;">${visiblePinned.length} verified location pin(s) ready on this page • <a href="/privacy.php" style="color:#1D4ED8;font-weight:600;">Privacy Notice</a></span>
+          <span style="font-size:0.73rem;color:#6B7280;">${visiblePinned.length} verified location pin(s) ready on this page • <a href="/privacy.php" style="color:#067A3D;font-weight:600;">Privacy Notice</a></span>
         </div>
       `;
       return;
@@ -1866,7 +1866,7 @@
       markersLayer = window.L.layerGroup().addTo(leafletMap);
 
       mapOverlayBadge = document.createElement('div');
-      mapOverlayBadge.style.cssText = 'position:absolute;top:10px;right:12px;background:rgba(255,255,255,0.95);padding:5px 11px;border-radius:8px;font-size:0.74rem;font-weight:700;color:#1D4ED8;border:1px solid #D1D5DB;z-index:1000;box-shadow:0 2px 6px rgba(0,0,0,0.12);pointer-events:none;';
+      mapOverlayBadge.style.cssText = 'position:absolute;top:10px;right:12px;background:rgba(255,255,255,0.95);padding:5px 11px;border-radius:8px;font-size:0.74rem;font-weight:700;color:#067A3D;border:1px solid #D1D5DB;z-index:1000;box-shadow:0 2px 6px rgba(0,0,0,0.12);pointer-events:none;';
       els.mapCanvas.appendChild(mapOverlayBadge);
     }
 
@@ -1890,10 +1890,10 @@
       const radiusMeters = (Number(state.radiusKm) || 2) * 1000;
       window.L.circle([uLat, uLng], {
         radius: radiusMeters,
-        color: '#1D4ED8',
+        color: '#067A3D',
         weight: 2,
         dashArray: '6, 6',
-        fillColor: '#1D4ED8',
+        fillColor: '#067A3D',
         fillOpacity: 0.08,
       }).addTo(markersLayer);
 
@@ -1901,7 +1901,7 @@
         radius: 8,
         color: '#ffffff',
         weight: 3,
-        fillColor: '#2563EB',
+        fillColor: '#0570BC',
         fillOpacity: 1,
       }).addTo(markersLayer);
       userDot.bindTooltip('Your Current Location', { direction: 'top', offset: [0, -8] });
@@ -1914,8 +1914,8 @@
       const bLng = Number(b.longitude);
       const isAccentSchool = ['BCOM-ALUM'].includes(String(b.school_badge || 'MZITO').toUpperCase());
       const bg = isAccentSchool
-        ? 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)'
-        : '#1D4ED8';
+        ? 'linear-gradient(135deg, #04548F 0%, #0570BC 100%)'
+        : '#067A3D';
       const pinSchoolClass = isAccentSchool ? 'bbiz-pin-aghs' : 'bbiz-pin-ahs';
       const label = b.name.length > 24 ? b.name.slice(0, 22) + '…' : b.name;
       const area = b.area_neighborhood || b.city_county || '';
@@ -1942,12 +1942,12 @@
     if (state.activeRoute && Array.isArray(state.activeRoute.data.polyline) && state.activeRoute.data.polyline.length >= 2) {
       const polyPts = state.activeRoute.data.polyline;
       // Gold outer casing + Crimson inner route line
-      window.L.polyline(polyPts, { color: '#93C5FD', weight: 8, opacity: 0.85 }).addTo(routeLayer);
-      const mainLine = window.L.polyline(polyPts, { color: '#1D4ED8', weight: 4.5, opacity: 0.95 }).addTo(routeLayer);
+      window.L.polyline(polyPts, { color: '#86EFAC', weight: 8, opacity: 0.85 }).addTo(routeLayer);
+      const mainLine = window.L.polyline(polyPts, { color: '#067A3D', weight: 4.5, opacity: 0.95 }).addTo(routeLayer);
 
       const startIcon = window.L.divIcon({
         className: 'bbiz-start-pin',
-        html: '<div style="width:20px;height:20px;border-radius:50%;background:#2563EB;border:3px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.35);cursor:grab;" title="Drag to adjust your exact starting location"></div>',
+        html: '<div style="width:20px;height:20px;border-radius:50%;background:#DC1214;border:3px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.35);cursor:grab;" title="Drag to adjust your exact starting location"></div>',
         iconSize: [20, 20],
         iconAnchor: [10, 10],
       });
@@ -2347,8 +2347,8 @@
       if (sameSector.length > 0) {
         moreGrid.innerHTML = sameSector.map(b => `
           <a class="mini-biz-card" href="/biz/${escapeHtml(b.slug)}" onclick="event.preventDefault(); openBizDetail('${escapeHtml(b.slug)}')">
-            <strong style="color:#1D4ED8;">${escapeHtml(b.name)}</strong>
-            <span style="font-size:12px;color:#1D4ED8;">${escapeHtml(b.specialty_name || '')}</span>
+            <strong style="color:#067A3D;">${escapeHtml(b.name)}</strong>
+            <span style="font-size:12px;color:#067A3D;">${escapeHtml(b.specialty_name || '')}</span>
             <span style="font-size:11.5px;color:#7E8D84;">${escapeHtml(b.city_county || '')}</span>
           </a>
         `).join('');
@@ -3230,7 +3230,7 @@
     if (items.length === 0) {
       containerList.innerHTML = `
         <div style="background:#FFFFFF;border:1px dashed #D1D5DB;border-radius:12px;padding:2rem;text-align:center;">
-          <h3 style="margin:0 0 0.5rem 0;color:#1D4ED8;">No matching businesses found</h3>
+          <h3 style="margin:0 0 0.5rem 0;color:#067A3D;">No matching businesses found</h3>
           <p style="margin:0;color:#6B7280;font-size:0.9rem;">Try clearing your search or selecting another sector or location.</p>
         </div>
       `;
@@ -3333,8 +3333,8 @@
     containerSector.innerHTML = Object.entries(bySector).map(([secName, bizList]) => `
       <section style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:14px;padding:20px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1.5px solid #E2E8F0;padding-bottom:8px;">
-          <h3 style="font-size:16px;font-weight:800;color:#1D4ED8;margin:0;">📁 ${escapeHtml(secName)}</h3>
-          <span style="font-size:12px;font-weight:700;background:#EFF6FF;color:#1D4ED8;padding:3px 10px;border-radius:999px;">${bizList.length} ${bizList.length === 1 ? 'Biashara' : 'Biasharas'}</span>
+          <h3 style="font-size:16px;font-weight:800;color:#067A3D;margin:0;">📁 ${escapeHtml(secName)}</h3>
+          <span style="font-size:12px;font-weight:700;background:#ECFDF3;color:#067A3D;padding:3px 10px;border-radius:999px;">${bizList.length} ${bizList.length === 1 ? 'Biashara' : 'Biasharas'}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:16px;">
           ${bizList.map(b => {
@@ -3344,8 +3344,8 @@
             const waClean = hasWa ? normWa.replace(/[^0-9]/g, '') : '';
             return `
               <div style="border:1px solid #CBD5E1;border-radius:10px;padding:16px;background:#F8FAFC;">
-                <div style="font-weight:800;font-size:16px;color:#1D4ED8;cursor:pointer;" onclick="openBizDetail('${escapeHtml(b.slug)}')">${escapeHtml(b.name)}</div>
-                <div style="font-size:12.5px;color:#1D4ED8;font-weight:700;margin-top:2px;">${escapeHtml(b.specialty_name || '')} · ${escapeHtml(b.city_county || '')}</div>
+                <div style="font-weight:800;font-size:16px;color:#067A3D;cursor:pointer;" onclick="openBizDetail('${escapeHtml(b.slug)}')">${escapeHtml(b.name)}</div>
+                <div style="font-size:12.5px;color:#067A3D;font-weight:700;margin-top:2px;">${escapeHtml(b.specialty_name || '')} · ${escapeHtml(b.city_county || '')}</div>
                 ${formatFounderAttributionText(b, escapeHtml) ? `<div style="font-size:12px;color:#475569;margin:4px 0;">👤 ${formatFounderAttributionText(b, escapeHtml)}</div>` : ''}
                 <div style="display:flex;gap:6px;margin-top:12px;align-items:center;">
                   ${hasWa ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" class="btn-action-primary btn-action-whatsapp" style="font-size:12px;height:32px;padding:0 12px;">💬 WhatsApp</a>` : `<button type="button" class="btn-action-primary btn-action-whatsapp btn-action-disabled" disabled style="font-size:12px;height:32px;padding:0 12px;" title="No WhatsApp line provided">💬 WhatsApp</button>`}
@@ -3467,7 +3467,7 @@
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'toast-msg';
-      toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1E3A8A;color:#FFFFFF;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.2);z-index:2000;';
+      toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#055A2D;color:#FFFFFF;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.2);z-index:2000;';
       document.body.appendChild(toast);
     }
     toast.textContent = msg;
@@ -3605,11 +3605,11 @@
             ${biz.regulator_name ? `<span class="badge-distance">🛡️ ${escapeHtml(biz.regulator_name)}${biz.regulator_license ? ': ' + escapeHtml(biz.regulator_license) : ''}</span>` : ''}
           </div>
           <h2 style="margin:0;font-size:1.4rem;color:#111827;">${escapeHtml(biz.name)}</h2>
-          <div style="font-size:0.86rem;font-weight:700;color:#1D4ED8;margin-top:0.2rem;">
+          <div style="font-size:0.86rem;font-weight:700;color:#067A3D;margin-top:0.2rem;">
             ${escapeHtml(biz.sector_name)} &rarr; ${escapeHtml(biz.specialty_name)}
           </div>
           ${biz.secondary_sector_name && biz.secondary_specialty_name ? `
-            <div data-testid="modal-secondary-taxonomy" style="font-size:0.8rem;font-weight:700;color:#1D4ED8;margin-top:0.18rem;">
+            <div data-testid="modal-secondary-taxonomy" style="font-size:0.8rem;font-weight:700;color:#067A3D;margin-top:0.18rem;">
               + Secondary Field: ${escapeHtml(biz.secondary_sector_name)} &rarr; ${escapeHtml(biz.secondary_specialty_name)}
             </div>
           ` : ''}
@@ -3645,7 +3645,7 @@
           <div id="modal-booking-drawer-${biz.id}" data-testid="modal-booking-drawer" class="modal-booking-drawer" hidden>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.65rem;">
               <div>
-                <h4 style="margin:0;color:#1D4ED8;font-size:0.98rem;">📅 Request an Appointment / Consultation with ${escapeHtml(biz.name)}</h4>
+                <h4 style="margin:0;color:#067A3D;font-size:0.98rem;">📅 Request an Appointment / Consultation with ${escapeHtml(biz.name)}</h4>
                 <p style="margin:0.15rem 0 0 0;font-size:0.78rem;color:#4B5563;">Share your preferred slot below — your request goes directly to the business with zero platform commission.</p>
               </div>
               <button type="button" data-close-booking-drawer="${biz.id}" class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.76rem;">✕ Close</button>
@@ -3705,7 +3705,7 @@
                 </label>
                 <label for="booking-privacy-${biz.id}" style="display:flex;align-items:flex-start;gap:0.45rem;cursor:pointer;">
                   <input type="checkbox" id="booking-privacy-${biz.id}" name="privacy_acknowledged" data-testid="booking-privacy-checkbox" value="1" required style="margin-top:0.15rem;">
-                  <span>I consent to sharing the details above with <strong>${escapeHtml(biz.name)}</strong> to arrange this appointment in accordance with the <a href="/privacy.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Privacy Notice</a>. *</span>
+                  <span>I consent to sharing the details above with <strong>${escapeHtml(biz.name)}</strong> to arrange this appointment in accordance with the <a href="/privacy.php" target="_blank" style="color:#067A3D;text-decoration:underline;">Privacy Notice</a>. *</span>
                 </label>
               </div>
 
@@ -3724,11 +3724,11 @@
           </div>
         ` : ''}
 
-        <div id="modal-route-box" class="map-route-drawer" style="display:none;border-radius:10px;border:1px solid #93C5FD;margin-top:1rem;"></div>
+        <div id="modal-route-box" class="map-route-drawer" style="display:none;border-radius:10px;border:1px solid #86EFAC;margin-top:1rem;"></div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.15rem;margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid #E5E7EB;">
           <div>
-            <h4 style="margin:0 0 0.5rem 0;color:#1D4ED8;font-size:0.9rem;">📍 Physical Location & Navigation Pin</h4>
+            <h4 style="margin:0 0 0.5rem 0;color:#067A3D;font-size:0.9rem;">📍 Physical Location & Navigation Pin</h4>
             <p style="margin:0 0 0.35rem 0;font-size:0.88rem;color:#111827;">
               <strong>${escapeHtml(biz.building_name || biz.branch_name || biz.name)}</strong>
               ${biz.floor_suite ? `, ${escapeHtml(biz.floor_suite)}` : ''}
@@ -3737,7 +3737,7 @@
               ${escapeHtml([biz.street_road, biz.area_neighborhood, biz.city_county, (biz.country && biz.country !== 'Kenya') ? biz.country : ''].filter(Boolean).join(', '))}
             </p>
             ${biz.landmark_directions ? `<p style="margin:0 0 0.5rem 0;font-size:0.8rem;color:#6B7280;"><em>Landmark: ${escapeHtml(biz.landmark_directions)}</em></p>` : ''}
-            ${biz.plus_code ? `<p style="margin:0 0 0.65rem 0;font-size:0.78rem;color:#1D4ED8;font-family:monospace;">Plus Code: ${escapeHtml(biz.plus_code)}</p>` : ''}
+            ${biz.plus_code ? `<p style="margin:0 0 0.65rem 0;font-size:0.78rem;color:#067A3D;font-family:monospace;">Plus Code: ${escapeHtml(biz.plus_code)}</p>` : ''}
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
               ${hasCoords ? `
                 <button type="button" data-route-biz-id="${biz.id}" class="btn btn-gold" style="font-size:0.8rem;">
@@ -3750,7 +3750,7 @@
           </div>
 
           <div>
-            <h4 style="margin:0 0 0.5rem 0;color:#1D4ED8;font-size:0.9rem;">🕒 Operating Hours (East Africa Time)</h4>
+            <h4 style="margin:0 0 0.5rem 0;color:#067A3D;font-size:0.9rem;">🕒 Operating Hours (East Africa Time)</h4>
             <table class="hours-table">
               <tbody>${scheduleRows}</tbody>
             </table>
@@ -3767,7 +3767,7 @@
             ${biz.can_edit && biz.edit_url
               ? `<a href="${escapeHtml(biz.edit_url)}" class="btn btn-green" style="font-size:0.78rem;padding:0.38rem 0.8rem;">✏️ Edit My Business Listing</a>`
               : `<a href="/owner/login.php?biz=${biz.id}" class="btn btn-green" style="font-size:0.78rem;padding:0.38rem 0.8rem;">🔑 Owner Sign In to Edit</a>`}
-            <a href="/takedown.php?business_id=${biz.id}" style="color:#1D4ED8;font-weight:600;font-size:0.76rem;">Report or Remove Listing</a>
+            <a href="/takedown.php?business_id=${biz.id}" style="color:#067A3D;font-weight:600;font-size:0.76rem;">Report or Remove Listing</a>
           </div>
         </div>
       </div>
@@ -4099,7 +4099,7 @@
       if (submitBtn) submitBtn.disabled = true;
       if (statusEl) {
         statusEl.style.display = 'block';
-        statusEl.style.color = '#1D4ED8';
+        statusEl.style.color = '#067A3D';
         statusEl.textContent = '⏳ Sending your appointment request...';
       }
 

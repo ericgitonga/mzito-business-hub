@@ -114,16 +114,16 @@ final class Mailer
         $catNotice = '';
         if ($customCategory !== null) {
             $customCatName = htmlspecialchars((string)$customCategory['name'], ENT_QUOTES, 'UTF-8');
-            $catNotice = "<p style='background:#FFFBEB;border-left:4px solid #93C5FD;padding:10px;'><strong>Custom Specialty Requested:</strong> {$customCatName} (Pending Admin Approval)</p>";
+            $catNotice = "<p style='background:#FFFBEB;border-left:4px solid #86EFAC;padding:10px;'><strong>Custom Specialty Requested:</strong> {$customCatName} (Pending Admin Approval)</p>";
         }
 
         $subject = "[Mzito Business Hub] Review Required: {$business['name']} ({$vetting['school_code']})";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:620px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:4px;'>New Mzito Business Hub Submission</h2>
+                <h2 style='color:#067A3D;margin-bottom:4px;'>New Mzito Business Hub Submission</h2>
                 <p style='color:#4B5563;margin-top:0;'>Submitted by <strong>{$submitterName}</strong> ({$submitterEmail})</p>
-                <div style='background:#F0FDF4;border:1px solid #1D4ED8;border-radius:8px;padding:14px;margin:16px 0;'>
-                    <h3 style='margin:0 0 8px 0;color:#1D4ED8;'>Submission Summary (Alumni Vetting Protected)</h3>
+                <div style='background:#F0FDF4;border:1px solid #067A3D;border-radius:8px;padding:14px;margin:16px 0;'>
+                    <h3 style='margin:0 0 8px 0;color:#067A3D;'>Submission Summary (Alumni Vetting Protected)</h3>
                     <p style='margin:4px 0;'><strong>Business Name:</strong> {$bizName} (#{$bizId})</p>
                     <p style='margin:4px 0;'><strong>School Affiliation:</strong> {$school}</p>
                     <p style='margin:8px 0 0 0;font-size:13px;color:#065F46;'>
@@ -136,7 +136,7 @@ final class Mailer
                     <a href='{$adminEditUrl}' style='background:#D97706;color:#ffffff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:bold;'>Inspect Submission #{$bizId}</a>
                 </p>
                 <p style='margin-top:14px;'>
-                    <a href='{$approveUrl}' style='background:#1D4ED8;color:#ffffff;padding:9px 15px;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:8px;'>Quick Approve &amp; Purge Vetting</a>
+                    <a href='{$approveUrl}' style='background:#067A3D;color:#ffffff;padding:9px 15px;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:8px;'>Quick Approve &amp; Purge Vetting</a>
                     <a href='{$rejectUrl}' style='background:#991B1B;color:#ffffff;padding:9px 15px;border-radius:6px;text-decoration:none;font-weight:bold;'>Quick Reject &amp; Purge Vetting</a>
                 </p>
             </div>
@@ -178,9 +178,9 @@ final class Mailer
         $subject = "[Mzito Business Hub] Appointment Request for {$bizNameRaw} ({$prefDateClean})";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:620px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:4px;'>📅 New Appointment / Consultation Request</h2>
+                <h2 style='color:#067A3D;margin-bottom:4px;'>📅 New Appointment / Consultation Request</h2>
                 <p style='color:#4B5563;margin-top:0;'>A visitor on <strong>Mzito Business Hub</strong> requested an appointment with <strong>{$bizName}</strong>.</p>
-                <div style='background:#FAF6F0;border:1px solid #93C5FD;border-radius:10px;padding:14px;margin:16px 0;'>
+                <div style='background:#FAF6F0;border:1px solid #86EFAC;border-radius:10px;padding:14px;margin:16px 0;'>
                     <p style='margin:5px 0;'><strong>Requester Name:</strong> <span data-visitor-pii='1'>{$reqNameHtml}</span></p>
                     <p style='margin:5px 0;'><strong>Requester Email:</strong> <span data-visitor-pii='1'>{$reqEmailHtml}</span></p>
                     <p style='margin:5px 0;'><strong>Phone / WhatsApp:</strong> <span data-visitor-pii='1'>{$reqPhoneHtml}</span></p>
@@ -189,7 +189,7 @@ final class Mailer
                     <p style='margin:8px 0 0 0;'><strong>Consultation Topic / Note:</strong><br><span data-visitor-pii='1'>{$topicHtml}</span></p>
                 </div>
                 <p style='font-size:13px;color:#374151;'>
-                    Reply directly to this email to confirm or reschedule with the requester. You can update or pause appointment booking anytime in your <a href='{$ownerPortalUrl}' style='color:#1D4ED8;font-weight:bold;'>Owner Portal</a>.
+                    Reply directly to this email to confirm or reschedule with the requester. You can update or pause appointment booking anytime in your <a href='{$ownerPortalUrl}' style='color:#067A3D;font-weight:bold;'>Owner Portal</a>.
                 </p>
             </div>
         ";
@@ -907,16 +907,16 @@ final class Mailer
         $bizContext = '';
         if ($targetBusinessName !== null && trim($targetBusinessName) !== '') {
             $safeBiz = htmlspecialchars($targetBusinessName, ENT_QUOTES, 'UTF-8');
-            $bizContext = "<p style='background:#F0FDF4;border-left:4px solid #1D4ED8;padding:10px;'>Enter this code on the sign-in screen to set your password and edit <strong>{$safeBiz}</strong>.</p>";
+            $bizContext = "<p style='background:#F0FDF4;border-left:4px solid #067A3D;padding:10px;'>Enter this code on the sign-in screen to set your password and edit <strong>{$safeBiz}</strong>.</p>";
         }
 
         $subject = "[Mzito Business Hub] Your 6-Digit Verification Code: {$safeCode}";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:560px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:6px;'>Set or Reset Your Owner Password</h2>
+                <h2 style='color:#067A3D;margin-bottom:6px;'>Set or Reset Your Owner Password</h2>
                 <p style='color:#4B5563;'>Enter this 6-digit verification code in your open browser window for <strong>{$safeEmail}</strong>:</p>
                 <div style='background:#FFFBEB;border:2px solid #D97706;border-radius:12px;padding:16px;text-align:center;margin:18px 0;'>
-                    <div style='font-size:30px;font-weight:800;letter-spacing:8px;color:#1D4ED8;font-family:monospace;'>{$safeCode}</div>
+                    <div style='font-size:30px;font-weight:800;letter-spacing:8px;color:#067A3D;font-family:monospace;'>{$safeCode}</div>
                     <div style='font-size:12px;color:#6B7280;margin-top:6px;'>Valid for 15 minutes</div>
                 </div>
                 {$bizContext}
@@ -941,11 +941,11 @@ final class Mailer
         $subject = "[Mzito Business Hub] Approved & Live: {$business['name']}";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:580px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:6px;'>Your Mzito Business Hub Listing is Live!</h2>
+                <h2 style='color:#067A3D;margin-bottom:6px;'>Your Mzito Business Hub Listing is Live!</h2>
                 <p style='color:#374151;'><strong>{$bizName}</strong> has been verified and published on the Mzito Business Hub directory. As promised, your one-time alumni vetting details (House, Year Left, and School Number) have been permanently deleted.</p>
                 <p style='color:#374151;'>Whenever you want to update your hours, photos, contacts, or map pin, sign in with your email and password:</p>
                 <p style='margin:20px 0;'>
-                    <a href='{$safeLoginUrl}' style='background:#1D4ED8;color:#ffffff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:bold;'>Sign In &amp; Edit {$bizName}</a>
+                    <a href='{$safeLoginUrl}' style='background:#067A3D;color:#ffffff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:bold;'>Sign In &amp; Edit {$bizName}</a>
                 </p>
             </div>
         ";
@@ -963,17 +963,17 @@ final class Mailer
         $claimLine = '';
         if ($claimBusinessName !== null && trim($claimBusinessName) !== '') {
             $safeBiz = htmlspecialchars($claimBusinessName, ENT_QUOTES, 'UTF-8');
-            $claimLine = "<p style='background:#F0FDF4;border-left:4px solid #1D4ED8;padding:10px;'>Signing in with this link will also link <strong>{$safeBiz}</strong> to your persistent Owner Account so you can manage and update it anytime.</p>";
+            $claimLine = "<p style='background:#F0FDF4;border-left:4px solid #067A3D;padding:10px;'>Signing in with this link will also link <strong>{$safeBiz}</strong> to your persistent Owner Account so you can manage and update it anytime.</p>";
         }
 
         $subject = '[Mzito Business Hub] Your Sign-In Link to Manage Your Business Listing';
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:580px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:6px;'>Sign in to Mzito Business Hub</h2>
+                <h2 style='color:#067A3D;margin-bottom:6px;'>Sign in to Mzito Business Hub</h2>
                 <p style='color:#4B5563;'>Click the button below to sign in as <strong>{$safeEmail}</strong> and manage your business listing(s). Your session will stay signed in on this device for 30 days.</p>
                 {$claimLine}
                 <p style='margin:22px 0;'>
-                    <a href='{$safeUrl}' style='background:#1D4ED8;color:#ffffff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:bold;'>Sign In &amp; Manage My Business</a>
+                    <a href='{$safeUrl}' style='background:#067A3D;color:#ffffff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:bold;'>Sign In &amp; Manage My Business</a>
                 </p>
                 <p style='font-size:12px;color:#6B7280;'>This single-use link expires in 30 minutes. If you did not request it, you can safely ignore this email.</p>
             </div>
@@ -1006,12 +1006,12 @@ final class Mailer
         $subject = "[Mzito Business Hub] Owner Updated Name/Category: {$newBiz['name']} ({$bizUid})";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:620px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:4px;'>Owner Updated Business Name or Category</h2>
+                <h2 style='color:#067A3D;margin-bottom:4px;'>Owner Updated Business Name or Category</h2>
                 <p style='color:#4B5563;margin-top:0;'>Verified owner <strong>{$ownerEmail}</strong> updated a core identity field on Business #{$bizId} (<code>{$bizUid}</code>):</p>
                 <ul style='background:#FFFBEB;border:1px solid #F59E0B;border-radius:8px;padding:12px 28px;margin:14px 0;'>
                     {$diffRows}
                 </ul>
-                <p><a href='{$editUrl}' style='background:#1D4ED8;color:#ffffff;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:bold;'>Review in Admin Console</a></p>
+                <p><a href='{$editUrl}' style='background:#067A3D;color:#ffffff;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:bold;'>Review in Admin Console</a></p>
             </div>
         ";
 
@@ -1063,7 +1063,7 @@ final class Mailer
         $subject = "[Mzito Business Hub] Confirm Removal Request for {$business['name']}";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:580px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:6px;'>Confirm Listing Removal / Pause</h2>
+                <h2 style='color:#067A3D;margin-bottom:6px;'>Confirm Listing Removal / Pause</h2>
                 <p style='color:#374151;'>We received a request to hide <strong>{$bizName}</strong> from the Mzito Business Hub public directory.</p>
                 <p style='color:#374151;'>Click the button below within 2 hours to confirm you control this email address and immediately pause the listing:</p>
                 <p style='margin:20px 0;'>
@@ -1096,12 +1096,12 @@ final class Mailer
         $subject = "[Mzito Business Hub] Takedown / Privacy Request (#{$bizId} {$business['name']})";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:620px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:4px;'>Takedown / Privacy Request</h2>
+                <h2 style='color:#067A3D;margin-bottom:4px;'>Takedown / Privacy Request</h2>
                 <p><strong>Action Status:</strong> {$modeLabel}</p>
                 <p><strong>Listing:</strong> {$bizName} (#{$bizId})</p>
                 <p><strong>Requester:</strong> {$reqName} ({$reqEmail})</p>
                 <p><strong>Reason:</strong><br>{$reason}</p>
-                <p style='margin-top:18px;'><a href='{$adminUrl}' style='background:#1D4ED8;color:#ffffff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:bold;'>Review in Admin Console</a></p>
+                <p style='margin-top:18px;'><a href='{$adminUrl}' style='background:#067A3D;color:#ffffff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:bold;'>Review in Admin Console</a></p>
             </div>
         ";
         return self::enqueueAndSend($pdo, $adminEmail, $subject, $bodyHtml, (string)($requestInfo['requester_email'] ?? null), $bizId);
@@ -1119,9 +1119,9 @@ final class Mailer
         $subject = "[Mzito Business Hub] Notice: Review Request Received for {$business['name']}";
         $bodyHtml = "
             <div style='font-family:sans-serif;max-width:580px;color:#111827;'>
-                <h2 style='color:#1D4ED8;margin-bottom:6px;'>Listing Review Notice</h2>
+                <h2 style='color:#067A3D;margin-bottom:6px;'>Listing Review Notice</h2>
                 <p style='color:#374151;'>A third-party report or correction request was submitted regarding <strong>{$bizName}</strong>. Your listing remains published while our directory administrators review the report.</p>
-                <p style='margin:18px 0;'><a href='{$portalUrl}' style='background:#1D4ED8;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;'>Open Owner Portal</a></p>
+                <p style='margin:18px 0;'><a href='{$portalUrl}' style='background:#067A3D;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;'>Open Owner Portal</a></p>
             </div>
         ";
         return self::enqueueAndSend($pdo, $ownerEmail, $subject, $bodyHtml, null, $bizId);

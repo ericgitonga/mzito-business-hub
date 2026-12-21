@@ -611,15 +611,16 @@ assertTrue(
     'OwnerAuth::authenticateWithPassword rejects invalid password (#119)'
 );
 
-// 26. Verify Ticket #122: Cohort-themed map markers (Royal Blue #1D4ED8 & Deep Navy-Blue gradient)
+// 26. Verify Ticket #122: Cohort-themed map markers (EnAdin Green #067A3D & EnAdin Blue gradient)
 $dirJs = (string)file_get_contents(dirname(__DIR__) . '/public/assets/js/directory.js');
 $appCss = (string)file_get_contents(dirname(__DIR__) . '/public/assets/css/app.css');
 assertTrue(
     str_contains($dirJs, 'bbiz-pin-aghs') &&
     str_contains($dirJs, 'bbiz-pin-ahs') &&
-    str_contains($dirJs, 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%)') &&
+    str_contains($dirJs, 'linear-gradient(135deg, #04548F 0%, #0570BC 100%)') &&
+    str_contains($dirJs, "'#067A3D'") &&
     str_contains($appCss, '.bbiz-pin-aghs'),
-    'Map markers use Royal Blue (#1D4ED8) and Deep Navy-Blue gradient (#122)'
+    'Map markers use EnAdin Green (#067A3D) and EnAdin Blue gradient (#122)'
 );
 
 // 27. Verify Ticket #124: Cookie banner buttons use 'Allow for Analysis' and 'Allow only Essential'
@@ -714,13 +715,13 @@ assertTrue(
     'mbh_render_place_fields dynamically renders standard administrative unit label and defaults to Kenya -> Nairobi (#134)'
 );
 
-// 29. Verify Ticket #130: Map legend in public/index.php reflects AHS (Green) & AGHS (Green & Maroon)
+// 29. Verify Ticket #130: Map legend in public/index.php reflects EnAdin Green (Current Students) & EnAdin Blue (Graduate / Alumni)
 $indexHtml = (string)file_get_contents(dirname(__DIR__) . '/public/index.php');
 assertTrue(
-    str_contains($indexHtml, 'Royal Blue = Current Student Ventures') &&
-    str_contains($indexHtml, 'Deep Navy = Graduate / Alumni Ventures') &&
+    str_contains($indexHtml, 'EnAdin Green = Current Student Ventures') &&
+    str_contains($indexHtml, 'EnAdin Blue = Graduate / Alumni Ventures') &&
     !str_contains($indexHtml, 'Green = Open Now • Crimson = Closed'),
-    'public/index.php map legend displays Green = AHS and Green & Maroon = AGHS (#130)'
+    'public/index.php map legend displays EnAdin Green and EnAdin Blue cohort markers (#130)'
 );
 
 // 31. Verify Ticket #136: Pending Listings in Admin Queue & Editor display submitter Name, Email, and Phone Number
@@ -4430,7 +4431,7 @@ assertTrue(
     ($siteManifest['display'] ?? '') === 'standalone' &&
     ($siteManifest['start_url'] ?? '') === '/?source=pwa' &&
     ($siteManifest['scope'] ?? '') === '/' &&
-    ($siteManifest['theme_color'] ?? '') === '#1D4ED8' &&
+    ($siteManifest['theme_color'] ?? '') === '#067A3D' &&
     ($siteManifest['short_name'] ?? '') === 'Mzito Hub' &&
     $hasAny192 && $hasAny512 && $hasMaskable512 &&
     isset($siteManifest['shortcuts']) && is_array($siteManifest['shortcuts']) && count($siteManifest['shortcuts']) === 4,
@@ -4470,7 +4471,7 @@ assertTrue(
 $pwaMetaHtml = mbh_head_meta_tags();
 assertTrue(
     str_contains($pwaMetaHtml, 'rel="manifest" href="/site.webmanifest"') &&
-    str_contains($pwaMetaHtml, 'name="theme-color" content="#1D4ED8"') &&
+    str_contains($pwaMetaHtml, 'name="theme-color" content="#067A3D"') &&
     str_contains($pwaMetaHtml, 'name="mobile-web-app-capable" content="yes"') &&
     str_contains($pwaMetaHtml, 'name="apple-mobile-web-app-capable" content="yes"') &&
     str_contains($pwaMetaHtml, 'name="apple-mobile-web-app-title" content="Mzito Hub"'),
@@ -7508,8 +7509,9 @@ try {
         '81g (#14): Multi-attribute + conversational faithfulness verifier repairs contradictions and QueryScrubber flags Kiswahili sensitive queries'
     );
 
-    // 81h (#15): BrandTheme registry (EnAdin-ready), student-venture NeedGraph clusters, and ListingReadinessScorer
+    // 81h (#15): BrandTheme registry (EnAdin palette), Mzito Case Study sustainability cluster, and ListingReadinessScorer
     $themeTok81 = \MzitoBusinessHub\Config\BrandTheme::tokens();
+    $charterSrc81 = (string)file_get_contents(dirname(__DIR__) . '/public/charter.php');
     $readyFull81 = \MzitoBusinessHub\Services\ListingReadinessScorer::evaluate([
         'tagline' => 'Fresh cold-pressed juices delivered daily',
         'description' => 'Student-run cold-pressed juice bar serving offices and events across Nairobi with same-day delivery.',
@@ -7535,14 +7537,23 @@ try {
         'booking_enabled' => 0,
     ]);
     assertTrue(
-        ($themeTok81['primary'] ?? '') === '#1D4ED8' &&
-        str_contains(\MzitoBusinessHub\Config\BrandTheme::cssVariablesBlock(), '--brand-blue: #1D4ED8;') &&
+        ($themeTok81['theme_slug'] ?? '') === 'enadin' &&
+        ($themeTok81['primary'] ?? '') === '#067A3D' &&
+        ($themeTok81['accent_blue'] ?? '') === '#0570BC' &&
+        ($themeTok81['accent_red'] ?? '') === '#DC1214' &&
+        ($themeTok81['ink_black'] ?? '') === '#111111' &&
+        str_contains(\MzitoBusinessHub\Config\BrandTheme::cssVariablesBlock(), '--enadin-green: #067A3D;') &&
+        str_contains(\MzitoBusinessHub\Config\CohortConfig::CASE_STUDY_TITLE, 'Sustainability journey with Mzito') &&
+        str_contains($charterSrc81, 'mzito-case-study-section') &&
+        str_contains($charterSrc81, 'Creating Shared Value') &&
+        !str_contains(strtolower($charterSrc81), 'strathmore') &&
+        isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['mzito_sustainability_csv']) &&
         isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['student_venture_launch']) &&
         isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['sme_digital_marketing']) &&
         isset(\MzitoBusinessHub\Services\NeedGraph::ECOSYSTEM_CLUSTERS['campus_events_and_merch']) &&
         $readyFull81['score'] === 100 && $readyFull81['tier'] === 'Launch Ready' && empty($readyFull81['next_actions']) &&
         $readySparse81['score'] === 10 && $readySparse81['tier'] === 'Needs Attention' && count($readySparse81['next_actions']) === 6,
-        '81h (#15): BrandTheme token registry, student-venture NeedGraph clusters, and ListingReadinessScorer verified'
+        '81h (#15): EnAdin BrandTheme registry, Mzito Case Study sustainability cluster, and ListingReadinessScorer verified'
     );
 
     if ($initialDriver === 'sqlite') {

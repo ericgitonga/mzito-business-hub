@@ -145,6 +145,19 @@ final class NeedGraph
                 'Printing, Signage & Branded Merchandise',
             ],
         ],
+        'mzito_sustainability_csv' => [
+            'label' => 'Mzito Sustainability, 17 SDGs & Creating Shared Value (CSV)',
+            'description' => "Guiding SMEs and corporate suppliers (such as JM's SME and JW's company in the Mzito Case Study) through corporate sustainability policy compliance, 17 SDGs alignment, Creating Shared Value (CSV), and supply-chain capacity building.",
+            'specialties' => [
+                'Management & Strategy Consulting',
+                'Audit, Tax & Accounting (CPA)',
+                'Advocates & Law Firm',
+                'Plumbing, Electrical & Solar Installation',
+                'Agri-Processing & Value Addition',
+                'Branding, Graphic Design & PR Agency',
+                'Courier, Last-Mile & Freight Logistics',
+            ],
+        ],
         'student_venture_launch' => [
             'label' => 'Student Venture & Mzito Case Study Launch',
             'description' => 'Taking a BCom Entrepreneurship venture from prototype to paying customers with lean branding, digital storefront, bookkeeping, and delivery.',

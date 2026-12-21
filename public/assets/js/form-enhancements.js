@@ -1299,7 +1299,7 @@
       lastResolvedValue = val;
       if (statusEl) {
         statusEl.style.display = 'block';
-        statusEl.style.color = '#1D4ED8';
+        statusEl.style.color = '#067A3D';
         statusEl.textContent = '⏳ Extracting map pin coordinates...';
       }
 

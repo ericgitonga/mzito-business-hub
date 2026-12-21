@@ -463,11 +463,11 @@ final class PreprodSandbox
   <title>Pre-Prod Preview Sandbox Gate — Mzito Business Hub</title>
   <style>
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#F9FAFB; color:#111827; }
-    .hdr { background:linear-gradient(135deg,#1D4ED8,#1D4ED8); color:#fff; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+    .hdr { background:linear-gradient(135deg,#067A3D,#067A3D); color:#fff; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
     .card { max-width:460px; margin:3.5rem auto; background:#fff; border:2px solid #F59E0B; border-radius:14px; padding:1.75rem; box-shadow:0 8px 24px rgba(0,0,0,0.08); }
     .badge { display:inline-block; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:999px; padding:0.2rem 0.65rem; font-size:0.75rem; font-weight:800; margin-bottom:0.65rem; }
     input[type="password"] { width:100%; box-sizing:border-box; padding:0.65rem 0.85rem; border:1px solid #D1D5DB; border-radius:8px; font-size:0.95rem; margin-top:0.35rem; }
-    button { width:100%; margin-top:1rem; background:#1D4ED8; color:#fff; border:none; border-radius:8px; padding:0.72rem 1rem; font-size:0.95rem; font-weight:700; cursor:pointer; }
+    button { width:100%; margin-top:1rem; background:#067A3D; color:#fff; border:none; border-radius:8px; padding:0.72rem 1rem; font-size:0.95rem; font-weight:700; cursor:pointer; }
     button:hover { background:#0D3B31; }
   </style>
 </head>
@@ -481,7 +481,7 @@ final class PreprodSandbox
   </header>
   <main class="card">
     <span class="badge">🧪 ADMIN PREVIEW GATE</span>
-    <h1 style="margin:0 0 0.4rem 0;font-size:1.3rem;color:#1D4ED8;">Unlock Pre-Prod Preview Site</h1>
+    <h1 style="margin:0 0 0.4rem 0;font-size:1.3rem;color:#067A3D;">Unlock Pre-Prod Preview Site</h1>
     <p style="margin:0 0 1.15rem 0;font-size:0.88rem;color:#4B5563;line-height:1.5;">
       Enter your Mzito Business Hub Admin password (or open 1-click from the Live Admin Console) to test pre-production code, dummy listings, owner workflows, and automated checks safely.
     </p>
@@ -662,7 +662,7 @@ SCRIPT;
     <a href="{$bEsc}/owner/login.php" style="color:#78350F;font-weight:700;text-decoration:underline;">Owner Portal</a>
     <span>·</span>
     <a href="{$bEsc}/admin/sandbox.php" style="background:#D97706;color:#fff;text-decoration:none;padding:0.2rem 0.6rem;border-radius:6px;font-weight:800;">🛠️ Sandbox &amp; Outbox</a>
-    <a href="https://mbh.ericgitonga.com/admin/index.php" style="background:#1D4ED8;color:#fff;text-decoration:none;padding:0.2rem 0.6rem;border-radius:6px;font-weight:700;">↗ Live Prod</a>
+    <a href="https://mbh.ericgitonga.com/admin/index.php" style="background:#067A3D;color:#fff;text-decoration:none;padding:0.2rem 0.6rem;border-radius:6px;font-weight:700;">↗ Live Prod</a>
   </div>
 </div>
 BANNER;

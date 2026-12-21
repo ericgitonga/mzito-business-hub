@@ -230,7 +230,7 @@ $currentUsersActionUrl = $buildUserPageUrl($userCurrentPage);
     <section id="registered-users" data-testid="admin-registered-users-section" style="margin-bottom:2.5rem;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:0.85rem;">
         <div>
-          <h2 style="color:#1D4ED8;margin:0;display:flex;align-items:center;gap:0.5rem;">
+          <h2 style="color:#067A3D;margin:0;display:flex;align-items:center;gap:0.5rem;">
             👥 Registered Owners &amp; User Accounts (<?= $totalMatchingOwners ?>)
           </h2>
           <div style="font-size:0.8rem;color:#6B7280;margin-top:0.25rem;">
@@ -365,7 +365,7 @@ $currentUsersActionUrl = $buildUserPageUrl($userCurrentPage);
                   <td style="padding:0.75rem 1rem;">
                     <div style="display:flex;flex-direction:column;gap:0.3rem;align-items:flex-start;">
                       <?php if ($hasGoogle): ?>
-                        <span style="font-size:0.74rem;background:#EFF6FF;color:#1E40AF;padding:0.15rem 0.5rem;border-radius:4px;font-weight:700;border:1px solid #BFDBFE;">
+                        <span style="font-size:0.74rem;background:#ECFDF3;color:#055A2D;padding:0.15rem 0.5rem;border-radius:4px;font-weight:700;border:1px solid #BBF7D0;">
                           🌐 Google SSO
                         </span>
                       <?php endif; ?>
@@ -393,7 +393,7 @@ $currentUsersActionUrl = $buildUserPageUrl($userCurrentPage);
                             $linkBizStatus = (string)$lnk['status'];
                         ?>
                           <div style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;">
-                            <a href="/admin/edit-business.php?id=<?= $linkBizId ?>" style="color:#1D4ED8;font-weight:700;text-decoration:none;" title="Edit this business in admin console">
+                            <a href="/admin/edit-business.php?id=<?= $linkBizId ?>" style="color:#067A3D;font-weight:700;text-decoration:none;" title="Edit this business in admin console">
                               #<?= $linkBizNum ?> <?= htmlspecialchars($linkBizName, ENT_QUOTES, 'UTF-8') ?>
                             </a>
                             <span style="font-size:0.7rem;padding:0.1rem 0.4rem;border-radius:999px;<?= $linkBizStatus === 'approved' ? 'background:#ECFDF5;color:#065F46;' : 'background:#FFFBEB;color:#92400E;' ?>">

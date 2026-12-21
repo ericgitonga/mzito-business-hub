@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $flashErr = 'Please enter a valid recipient email address for the test.';
         } else {
             $testSubject = '[Mzito Business Hub] Outbound SMTP Relay Test Delivery';
-            $testBody = "<div style='font-family:sans-serif;max-width:540px;color:#111827;'><h2 style='color:#1D4ED8;'>✓ SMTP Relay Test Succeeded!</h2><p>Your authenticated SMTP delivery configuration on Mzito Business Hub is verified and working cleanly.</p><p style='font-size:12px;color:#6B7280;'>Timestamp: " . gmdate('Y-m-d H:i:s') . " UTC</p></div>";
+            $testBody = "<div style='font-family:sans-serif;max-width:540px;color:#111827;'><h2 style='color:#067A3D;'>✓ SMTP Relay Test Succeeded!</h2><p>Your authenticated SMTP delivery configuration on Mzito Business Hub is verified and working cleanly.</p><p style='font-size:12px;color:#6B7280;'>Timestamp: " . gmdate('Y-m-d H:i:s') . " UTC</p></div>";
             $outboxId = Mailer::enqueueAndSend($pdo, $testRecipient, $testSubject, $testBody);
             $checkStmt = $pdo->prepare("SELECT status FROM email_outbox WHERE id = :id LIMIT 1");
             $checkStmt->execute([':id' => $outboxId]);
@@ -395,10 +395,10 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
 
     <!-- QUICK JUMP NAVIGATION BAR -->
     <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem;padding:0.6rem 0.85rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;font-size:0.83rem;color:#4B5563;">
-      <strong style="color:#1D4ED8;">Jump to:</strong>
-      <a href="#vetting-queue" style="color:#1D4ED8;text-decoration:none;font-weight:600;">📋 Vetting Queue (<?= count($pendingRows) ?>)</a>
+      <strong style="color:#067A3D;">Jump to:</strong>
+      <a href="#vetting-queue" style="color:#067A3D;text-decoration:none;font-weight:600;">📋 Vetting Queue (<?= count($pendingRows) ?>)</a>
       <span style="color:#D1D5DB;">•</span>
-      <a href="#manage-businesses" style="color:#1D4ED8;text-decoration:none;font-weight:600;">🏢 Business Records (<?= $totalMatchingBusinesses ?>)</a>
+      <a href="#manage-businesses" style="color:#067A3D;text-decoration:none;font-weight:600;">🏢 Business Records (<?= $totalMatchingBusinesses ?>)</a>
       <?php if (!empty($takedownQueueRows)): ?>
         <span style="color:#D1D5DB;">•</span>
         <a href="#takedown-queue" style="color:#DC2626;text-decoration:none;font-weight:600;">🔒 Takedowns (<?= count($takedownQueueRows) ?>)</a>
@@ -450,7 +450,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
 
     <div class="vetting-privacy-banner" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
       <div>
-        <strong style="color:#1D4ED8;">🔒 Vetting Data Disposal Audit Status:</strong>
+        <strong style="color:#067A3D;">🔒 Vetting Data Disposal Audit Status:</strong>
         <span>Published Businesses: <strong data-testid="admin-approved-count"><?= $approvedCount ?></strong></span> •
         <span>Retained Vetting Rows for Reviewed Businesses: <strong data-testid="admin-leaked-vetting-count"><?= $leakedVettingCount ?> (Always 0)</strong></span>
       </div>
@@ -467,7 +467,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
     ?>
     <section id="smtp-config" style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
       <details>
-        <summary style="cursor:pointer;font-weight:800;color:#1D4ED8;font-size:0.92rem;">
+        <summary style="cursor:pointer;font-weight:800;color:#067A3D;font-size:0.92rem;">
           📧 Outbound SMTP Relay &amp; Delivery Diagnostics <span class="badge-verified" style="margin-left:0.5rem;">✓ Active Relay: <?= htmlspecialchars($effectiveSmtpHost, ENT_QUOTES, 'UTF-8') ?>:<?= htmlspecialchars((string)$smtpPort, ENT_QUOTES, 'UTF-8') ?></span>
         </summary>
         <div style="margin-top:0.85rem;font-size:0.82rem;color:#4B5563;">
@@ -497,12 +497,12 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
     ?>
     <section id="google-sso-config" style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
       <details>
-        <summary style="cursor:pointer;font-weight:800;color:#1D4ED8;font-size:0.92rem;">
+        <summary style="cursor:pointer;font-weight:800;color:#067A3D;font-size:0.92rem;">
           🌐 Owner Google SSO Configuration <?= $savedGoogleClientId !== '' ? '<span class="badge-verified" style="margin-left:0.5rem;">✓ Active</span>' : '<span style="font-size:0.78rem;color:#6B7280;font-weight:600;margin-left:0.5rem;">(Optional — Click to configure Google OAuth Client ID &amp; Secret)</span>' ?>
         </summary>
         <div style="margin-top:0.85rem;font-size:0.82rem;color:#4B5563;">
           <p style="margin:0 0 0.6rem 0;">
-            To enable the <strong>Continue with Google (SSO)</strong> button on <code>/owner/login.php</code>, create a Web Application OAuth Client in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:700;">Google Cloud Console &rarr; Credentials</a> with Authorized Redirect URI:
+            To enable the <strong>Continue with Google (SSO)</strong> button on <code>/owner/login.php</code>, create a Web Application OAuth Client in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="color:#067A3D;font-weight:700;">Google Cloud Console &rarr; Credentials</a> with Authorized Redirect URI:
             <code style="background:#F3F4F6;padding:0.15rem 0.4rem;border-radius:4px;user-select:all;"><?= htmlspecialchars($callbackUrl, ENT_QUOTES, 'UTF-8') ?></code>
           </p>
           <form method="POST" action="/admin/index.php" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;align-items:end;">
@@ -528,7 +528,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
     <section class="autofill-box" style="margin-bottom:2rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.5rem;">
         <div>
-          <h2 style="margin:0;font-size:1.08rem;color:#1D4ED8;">⚡ Direct-Add Known Mzito Case Study Business (Skip Verification Process)</h2>
+          <h2 style="margin:0;font-size:1.08rem;color:#067A3D;">⚡ Direct-Add Known Mzito Case Study Business (Skip Verification Process)</h2>
           <p style="margin:0.2rem 0 0 0;font-size:0.83rem;color:#4B5563;">
             Already know the business is Mzito? Paste its website URL below to auto-extract its details and publish straight to the directory, or add manually if it has no website.
           </p>
@@ -561,7 +561,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
             <div data-testid="admin-takedown-row" data-request-id="<?= $reqId ?>" style="background:#FFFBEB;border:1px solid #F59E0B;border-radius:12px;padding:1.1rem 1.25rem;">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
                 <div>
-                  <div style="font-weight:800;color:#1D4ED8;font-size:0.98rem;">
+                  <div style="font-weight:800;color:#067A3D;font-size:0.98rem;">
                     Request #<?= $reqId ?> — #<?= (int)$tr['business_number'] ?> <?= htmlspecialchars((string)$tr['business_name'], ENT_QUOTES, 'UTF-8') ?>
                     <span style="font-size:0.75rem;background:#FEF3C7;color:#92400E;padding:0.15rem 0.5rem;border-radius:999px;margin-left:0.35rem;">
                       <?= htmlspecialchars((string)$tr['status'], ENT_QUOTES, 'UTF-8') ?>
@@ -600,7 +600,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
 
     <!-- SECTION 1: PENDING VETTING QUEUE -->
     <section id="vetting-queue" data-testid="admin-pending-queue" style="margin-bottom:2.25rem;">
-      <h2 style="color:#1D4ED8;margin-bottom:0.75rem;">1. Pending Vetting Queue (<?= count($pendingRows) ?>)</h2>
+      <h2 style="color:#067A3D;margin-bottom:0.75rem;">1. Pending Vetting Queue (<?= count($pendingRows) ?>)</h2>
       <?php if (empty($pendingRows)): ?>
         <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.25rem;color:#6B7280;font-size:0.9rem;">
           No pending submissions waiting in the vetting queue.
@@ -614,7 +614,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
               <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
                 <div>
                   <h3 style="margin:0 0 0.25rem 0;"><?= htmlspecialchars((string)$row['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-                  <div style="font-size:0.84rem;color:#1D4ED8;font-weight:700;">
+                  <div style="font-size:0.84rem;color:#067A3D;font-weight:700;">
                     <?php if (!empty($row['sector_name']) && !empty($row['specialty_name'])): ?>
                       <?= htmlspecialchars((string)$row['sector_name'], ENT_QUOTES, 'UTF-8') ?> &rarr;
                       <?= htmlspecialchars((string)$row['specialty_name'], ENT_QUOTES, 'UTF-8') ?>
@@ -661,7 +661,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
                   <span>
                     Email:
                     <?php if ($subEmail !== ''): ?>
-                      <a href="mailto:<?= htmlspecialchars($subEmail, ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">
+                      <a href="mailto:<?= htmlspecialchars($subEmail, ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:700;text-decoration:underline;">
                         ✉️ <?= htmlspecialchars($subEmail, ENT_QUOTES, 'UTF-8') ?>
                       </a>
                     <?php else: ?>
@@ -671,7 +671,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
                   <span>
                     Phone:
                     <?php if ($subPhone !== ''): ?>
-                      <a href="tel:<?= htmlspecialchars($subPhone, ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">
+                      <a href="tel:<?= htmlspecialchars($subPhone, ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:700;text-decoration:underline;">
                         📞 <?= htmlspecialchars($subPhone, ENT_QUOTES, 'UTF-8') ?>
                       </a>
                       <?php if ($waDigits !== ''): ?>
@@ -685,7 +685,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
               </div>
 
               <div style="margin-top:0.6rem;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:0.75rem 0.95rem;font-size:0.83rem;">
-                <strong style="color:#1D4ED8;">🎓 Temporary Vetting Credentials (Permanently deleted on Approve/Reject):</strong><br>
+                <strong style="color:#067A3D;">🎓 Temporary Vetting Credentials (Permanently deleted on Approve/Reject):</strong><br>
                 School: <strong><?= htmlspecialchars((string)($row['school_code'] ?? $row['school_badge']), ENT_QUOTES, 'UTF-8') ?></strong> |
                 House: <strong><?= htmlspecialchars((string)($row['house_name'] ?? 'Purged'), ENT_QUOTES, 'UTF-8') ?></strong> |
                 Year Left: <strong><?= htmlspecialchars((string)($row['year_left'] ?? 'Purged'), ENT_QUOTES, 'UTF-8') ?></strong> |
@@ -712,16 +712,16 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
                    title="Sort <?= htmlspecialchars(strip_tags($label), ENT_QUOTES, 'UTF-8') ?> ascending"
                    aria-label="Sort <?= htmlspecialchars(strip_tags($label), ENT_QUOTES, 'UTF-8') ?> ascending"
                    data-testid="sort-<?= $col ?>-asc"
-                   style="color:<?= $ascActive ? '#1D4ED8' : '#9CA3AF' ?>;font-size:0.7rem;text-decoration:none;display:block;line-height:0.7;padding:1px 2px;font-weight:<?= $ascActive ? '900' : 'normal' ?>;"
-                   onmouseover="this.style.color='#1D4ED8'"
-                   onmouseout="this.style.color='<?= $ascActive ? '#1D4ED8' : '#9CA3AF' ?>'">&#9650;</a>
+                   style="color:<?= $ascActive ? '#067A3D' : '#9CA3AF' ?>;font-size:0.7rem;text-decoration:none;display:block;line-height:0.7;padding:1px 2px;font-weight:<?= $ascActive ? '900' : 'normal' ?>;"
+                   onmouseover="this.style.color='#067A3D'"
+                   onmouseout="this.style.color='<?= $ascActive ? '#067A3D' : '#9CA3AF' ?>'">&#9650;</a>
                 <a href="<?= $buildSortUrl($col, 'desc') ?>" 
                    title="Sort <?= htmlspecialchars(strip_tags($label), ENT_QUOTES, 'UTF-8') ?> descending"
                    aria-label="Sort <?= htmlspecialchars(strip_tags($label), ENT_QUOTES, 'UTF-8') ?> descending"
                    data-testid="sort-<?= $col ?>-desc"
-                   style="color:<?= $descActive ? '#1D4ED8' : '#9CA3AF' ?>;font-size:0.7rem;text-decoration:none;display:block;line-height:0.7;padding:1px 2px;font-weight:<?= $descActive ? '900' : 'normal' ?>;"
-                   onmouseover="this.style.color='#1D4ED8'"
-                   onmouseout="this.style.color='<?= $descActive ? '#1D4ED8' : '#9CA3AF' ?>'">&#9660;</a>
+                   style="color:<?= $descActive ? '#067A3D' : '#9CA3AF' ?>;font-size:0.7rem;text-decoration:none;display:block;line-height:0.7;padding:1px 2px;font-weight:<?= $descActive ? '900' : 'normal' ?>;"
+                   onmouseover="this.style.color='#067A3D'"
+                   onmouseout="this.style.color='<?= $descActive ? '#067A3D' : '#9CA3AF' ?>'">&#9660;</a>
               </span>
             </div>
           </th>
@@ -731,7 +731,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
     <section id="manage-businesses">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:0.85rem;">
         <div>
-          <h2 style="color:#1D4ED8;margin:0;">2. Manage Existing Business Records (<?= $totalMatchingBusinesses ?>)</h2>
+          <h2 style="color:#067A3D;margin:0;">2. Manage Existing Business Records (<?= $totalMatchingBusinesses ?>)</h2>
           <div style="font-size:0.8rem;color:#6B7280;margin-top:0.2rem;">
             Showing <strong><?= $showingFrom ?>&ndash;<?= $showingTo ?></strong> of <strong><?= $totalMatchingBusinesses ?></strong> business <?= $totalMatchingBusinesses === 1 ? 'record' : 'records' ?>
           </div>
@@ -786,13 +786,13 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
             ?>
               <tr data-testid="admin-business-row" data-business-id="<?= $bid ?>" style="border-bottom:1px solid #F3F4F6;">
                 <td class="admin-biz-id-col">
-                  <div style="font-weight:800;color:#1D4ED8;font-size:0.9rem;">#<?= (int)$b['business_number'] ?></div>
+                  <div style="font-weight:800;color:#067A3D;font-size:0.9rem;">#<?= (int)$b['business_number'] ?></div>
                   <div style="font-family:monospace;font-size:0.7rem;color:#6B7280;" title="Immutable unique business_id"><?= htmlspecialchars((string)($b['business_id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></div>
                 </td>
                 <td class="admin-biz-name-col">
                   <div style="font-weight:800;color:#111827;"><?= htmlspecialchars((string)$b['name'], ENT_QUOTES, 'UTF-8') ?></div>
                   <?php if (!empty($b['website_url'])): ?>
-                    <a href="<?= htmlspecialchars((string)$b['website_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem;color:#1D4ED8;overflow-wrap:anywhere;">
+                    <a href="<?= htmlspecialchars((string)$b['website_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem;color:#067A3D;overflow-wrap:anywhere;">
                       <?= htmlspecialchars((string)$b['website_url'], ENT_QUOTES, 'UTF-8') ?> &nearr;
                     </a>
                   <?php endif; ?>
@@ -815,7 +815,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
                 </td>
                 <td class="admin-biz-cat-col">
                   <?php if (!empty($b['sector_name']) && !empty($b['specialty_name'])): ?>
-                    <div style="font-weight:600;color:#1D4ED8;"><?= htmlspecialchars((string)$b['sector_name'], ENT_QUOTES, 'UTF-8') ?></div>
+                    <div style="font-weight:600;color:#067A3D;"><?= htmlspecialchars((string)$b['sector_name'], ENT_QUOTES, 'UTF-8') ?></div>
                     <div style="font-size:0.76rem;color:#6B7280;"><?= htmlspecialchars((string)$b['specialty_name'], ENT_QUOTES, 'UTF-8') ?></div>
                   <?php else: ?>
                     <div style="font-weight:700;color:#DC2626;font-size:0.76rem;background:#FEF2F2;border:1px solid #FECACA;border-radius:6px;padding:0.2rem 0.45rem;display:inline-block;">
@@ -845,7 +845,7 @@ $buildSortUrl = static function (string $col, string $dir) use ($searchQ, $statu
                       <a href="<?= htmlspecialchars($waShareHref, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline admin-action-btn" style="color:#065F46;border-color:#059669;background:#ECFDF5;" title="Send 1-Click Set-Password &amp; Edit Link via WhatsApp">
                         💬 WhatsApp Link
                       </a>
-                      <button type="button" data-copy-claim="<?= htmlspecialchars($claimUrl, ENT_QUOTES, 'UTF-8') ?>" data-biz-name="<?= htmlspecialchars((string)$b['name'], ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline admin-action-btn" style="color:#1D4ED8;border-color:#1D4ED8;" title="Copy 1-Click Owner Claim &amp; Password Setup Link">
+                      <button type="button" data-copy-claim="<?= htmlspecialchars($claimUrl, ENT_QUOTES, 'UTF-8') ?>" data-biz-name="<?= htmlspecialchars((string)$b['name'], ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline admin-action-btn" style="color:#067A3D;border-color:#067A3D;" title="Copy 1-Click Owner Claim &amp; Password Setup Link">
                         🔗 Claim Link
                       </button>
                     </div>
