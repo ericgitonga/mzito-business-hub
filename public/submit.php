@@ -717,9 +717,9 @@ $isStrictVetting = CohortConfig::isStrictVetting();
       </div>
 
       <!-- ONE-CLICK WEBSITE URL AUTO-FILL / ENRICHER (#387) -->
-      <div class="enrich-box autofill-box" style="background:#EFF6FF;border:1.5px dashed #1D4ED8;border-radius:12px;padding:16px 18px;margin-bottom:1.5rem;display:flex;flex-direction:column;gap:10px;">
+      <div class="enrich-box autofill-box" style="background:#ECFDF3;border:1.5px dashed #067A3D;border-radius:12px;padding:16px 18px;margin-bottom:1.5rem;display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-          <span style="font-size:13.5px;font-weight:800;color:#1D4ED8;display:flex;align-items:center;gap:6px;">
+          <span style="font-size:13.5px;font-weight:800;color:#067A3D;display:flex;align-items:center;gap:6px;">
             ✨ Have a business website? Pre-fill details automatically
           </span>
           <button type="button" id="btn-try-demo-url" class="btn btn-outline" style="font-size:0.75rem;padding:0.25rem 0.65rem;">
@@ -738,7 +738,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
       <!-- SECTION 1: YOUR BUSINESS (Simple Form Matching Kanyi Mockup #386) -->
       <div style="margin-bottom:1.5rem;">
-        <h2 style="font-size:1.2rem;font-weight:800;color:#1D4ED8;margin:0 0 0.85rem 0;padding-bottom:0.4rem;border-bottom:1.5px solid #CBD5E1;">
+        <h2 style="font-size:1.2rem;font-weight:800;color:#067A3D;margin:0 0 0.85rem 0;padding-bottom:0.4rem;border-bottom:1.5px solid #CBD5E1;">
           Your business
         </h2>
 
@@ -797,7 +797,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
           <!-- Optional Secondary Industry Sector & Specialty Toggle (#395) -->
           <div style="margin-top:0.2rem;margin-bottom:0.2rem;">
             <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer;font-size:0.83rem;color:#374151;">
-              <input type="checkbox" id="toggle-secondary-sector" name="toggle_secondary_sector" value="1" <?= (!empty($_POST['toggle_secondary_sector']) || !empty($_POST['secondary_sector_id'])) ? 'checked' : '' ?> style="width:16px;height:16px;accent-color:#1D4ED8;">
+              <input type="checkbox" id="toggle-secondary-sector" name="toggle_secondary_sector" value="1" <?= (!empty($_POST['toggle_secondary_sector']) || !empty($_POST['secondary_sector_id'])) ? 'checked' : '' ?> style="width:16px;height:16px;accent-color:#067A3D;">
               <span>Operates in an additional industry / sector (spans two fields)</span>
             </label>
             <div id="secondary-sector-container" style="<?= (!empty($_POST['toggle_secondary_sector']) || !empty($_POST['secondary_sector_id'])) ? '' : 'display:none;' ?>margin-top:0.75rem;">
@@ -821,7 +821,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
       <!-- SECTION 2: ABOUT YOU, FOR VETTING (Simple Form Matching Kanyi Mockup #386) -->
       <div style="margin-bottom:1.5rem;">
-        <h2 style="font-size:1.2rem;font-weight:800;color:#1D4ED8;margin:0 0 0.25rem 0;padding-bottom:0.4rem;border-bottom:1.5px solid #CBD5E1;">
+        <h2 style="font-size:1.2rem;font-weight:800;color:#067A3D;margin:0 0 0.25rem 0;padding-bottom:0.4rem;border-bottom:1.5px solid #CBD5E1;">
           About you, for vetting
         </h2>
         <p style="font-size:0.82rem;color:#4B5563;margin:0 0 0.9rem 0;">
@@ -886,20 +886,20 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
           <div style="margin-top:0.4rem;display:flex;flex-direction:column;gap:0.55rem;">
             <div style="padding:0.75rem 0.9rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;">
-              <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;font-weight:700;color:#1D4ED8;">
-                <input type="checkbox" id="l-show" name="show_founder_publicly" value="1" <?= (in_array($_POST['founder_role'] ?? '', ['founder', 'co_founder'], true) || !empty($_POST['show_founder_publicly'])) ? 'checked' : '' ?> style="margin-top:0.2rem;accent-color:#1D4ED8;">
+              <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;font-weight:700;color:#067A3D;">
+                <input type="checkbox" id="l-show" name="show_founder_publicly" value="1" <?= (in_array($_POST['founder_role'] ?? '', ['founder', 'co_founder'], true) || !empty($_POST['show_founder_publicly'])) ? 'checked' : '' ?> style="margin-top:0.2rem;accent-color:#067A3D;">
                 <span>Show founder attribution on my listing</span>
               </label>
 
-              <div id="founder-role-choice-wrap" style="<?= (in_array($_POST['founder_role'] ?? '', ['founder', 'co_founder'], true) || !empty($_POST['show_founder_publicly'])) ? '' : 'display:none;' ?>margin-top:0.6rem;padding-top:0.6rem;border-top:1px dashed #93C5FD;">
+              <div id="founder-role-choice-wrap" style="<?= (in_array($_POST['founder_role'] ?? '', ['founder', 'co_founder'], true) || !empty($_POST['show_founder_publicly'])) ? '' : 'display:none;' ?>margin-top:0.6rem;padding-top:0.6rem;border-top:1px dashed #86EFAC;">
                 <div style="font-size:0.82rem;font-weight:700;color:#374151;margin-bottom:0.35rem;">Choose your founding role:</div>
                 <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.85rem;">
                   <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
-                    <input type="radio" id="simple-founder-role-founder" name="simple_founder_role" value="founder" <?= (empty($_POST['simple_founder_role']) || ($_POST['simple_founder_role'] ?? '') === 'founder' || ($_POST['founder_role'] ?? '') === 'founder') ? 'checked' : '' ?> style="accent-color:#1D4ED8;">
+                    <input type="radio" id="simple-founder-role-founder" name="simple_founder_role" value="founder" <?= (empty($_POST['simple_founder_role']) || ($_POST['simple_founder_role'] ?? '') === 'founder' || ($_POST['founder_role'] ?? '') === 'founder') ? 'checked' : '' ?> style="accent-color:#067A3D;">
                     <span><strong>Founder (Solo)</strong> &mdash; Show <em>"Founded by..."</em></span>
                   </label>
                   <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
-                    <input type="radio" id="simple-founder-role-cofounder" name="simple_founder_role" value="co_founder" <?= (($_POST['simple_founder_role'] ?? '') === 'co_founder' || ($_POST['founder_role'] ?? '') === 'co_founder') ? 'checked' : '' ?> style="accent-color:#1D4ED8;">
+                    <input type="radio" id="simple-founder-role-cofounder" name="simple_founder_role" value="co_founder" <?= (($_POST['simple_founder_role'] ?? '') === 'co_founder' || ($_POST['founder_role'] ?? '') === 'co_founder') ? 'checked' : '' ?> style="accent-color:#067A3D;">
                     <span><strong>Co-Founder (Joint with others)</strong> &mdash; Show <em>"Co-Founded by..."</em></span>
                   </label>
                 </div>
@@ -909,15 +909,15 @@ $isStrictVetting = CohortConfig::isStrictVetting();
                   <div style="font-size:0.77rem;color:#6B7280;margin-bottom:0.4rem;">Name is compulsory when opting in. School affiliation and completion year are optional.</div>
                   <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.84rem;">
                     <label style="display:flex;align-items:center;gap:0.45rem;color:#111827;">
-                      <input type="checkbox" checked disabled style="accent-color:#1D4ED8;">
+                      <input type="checkbox" checked disabled style="accent-color:#067A3D;">
                       <span><strong>Full Name</strong> <span style="font-size:0.75rem;color:#047857;font-weight:600;">(Compulsory &mdash; uses verified submitter name)</span></span>
                     </label>
                     <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
-                      <input type="checkbox" id="simple-display-school" name="display_founder_school" value="1" <?= (!isset($_POST['display_founder_school']) || !empty($_POST['display_founder_school'])) ? 'checked' : '' ?> style="accent-color:#1D4ED8;">
+                      <input type="checkbox" id="simple-display-school" name="display_founder_school" value="1" <?= (!isset($_POST['display_founder_school']) || !empty($_POST['display_founder_school'])) ? 'checked' : '' ?> style="accent-color:#067A3D;">
                       <span>Include BCom Entrepreneurship Cohort Badge (e.g. Mzito Cohort, BCom Yr 4)</span>
                     </label>
                     <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
-                      <input type="checkbox" id="simple-display-year" name="display_founder_year" value="1" <?= (!isset($_POST['display_founder_year']) || !empty($_POST['display_founder_year'])) ? 'checked' : '' ?> style="accent-color:#1D4ED8;">
+                      <input type="checkbox" id="simple-display-year" name="display_founder_year" value="1" <?= (!isset($_POST['display_founder_year']) || !empty($_POST['display_founder_year'])) ? 'checked' : '' ?> style="accent-color:#067A3D;">
                       <span>Include Completion Year</span>
                     </label>
                   </div>
@@ -935,7 +935,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
             </div>
 
             <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;">
-              <input type="checkbox" id="l-assist" name="assist_requested" value="1" style="margin-top:0.2rem;accent-color:#1D4ED8;">
+              <input type="checkbox" id="l-assist" name="assist_requested" value="1" style="margin-top:0.2rem;accent-color:#067A3D;">
               <span>I would like the team to help me complete my listing</span>
             </label>
           </div>
@@ -944,8 +944,8 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
       <!-- ADVANCED / ADDITIONAL QUESTIONS TOGGLE (#386) -->
       <div class="advanced-toggle-wrap" style="margin:1.5rem 0 1rem 0;padding:14px 16px;background:#F9FAFB;border-radius:12px;border:1.5px solid #CBD5E1;">
-        <label style="display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;margin:0;color:#1D4ED8;font-size:0.95rem;">
-          <input type="checkbox" id="toggle-advanced-details" name="toggle_advanced_details" value="1" style="width:18px;height:18px;accent-color:#1D4ED8;">
+        <label style="display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;margin:0;color:#067A3D;font-size:0.95rem;">
+          <input type="checkbox" id="toggle-advanced-details" name="toggle_advanced_details" value="1" style="width:18px;height:18px;accent-color:#067A3D;">
           <span>⚙️ Show Advanced / Additional Details (Specialty, Full Description, Pin, Perks, B2B, Hours, Socials, Photos)</span>
         </label>
         <p style="margin:4px 0 0 28px;font-size:12px;color:#6B7280;">
@@ -955,7 +955,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
       <!-- ADVANCED FIELDS CONTAINER (Collapsed by Default) -->
       <div id="advanced-fields-container" style="display:none;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
-        <div style="font-weight:800;font-size:1rem;color:#1D4ED8;margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid #CBD5E1;">
+        <div style="font-weight:800;font-size:1rem;color:#067A3D;margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid #CBD5E1;">
           Additional Details &amp; Customization
         </div>
 
@@ -983,7 +983,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
 
         <!-- Founder / Co-Founder Attribution (#383, #384) -->
         <div style="margin-bottom:1.25rem;padding:1rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;">
-          <label style="font-size:0.88rem;font-weight:800;color:#1D4ED8;display:block;margin-bottom:0.4rem;">
+          <label style="font-size:0.88rem;font-weight:800;color:#067A3D;display:block;margin-bottom:0.4rem;">
             Founder / Co-Founder Attribution (Detailed Mode)
           </label>
           <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
@@ -1043,7 +1043,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
         </div>
 
         <!-- Physical Location & Operating Hours -->
-        <div style="font-weight:800;font-size:0.92rem;color:#1D4ED8;margin-bottom:0.6rem;padding-top:0.8rem;border-top:1px solid #CBD5E1;">
+        <div style="font-weight:800;font-size:0.92rem;color:#067A3D;margin-bottom:0.6rem;padding-top:0.8rem;border-top:1px solid #CBD5E1;">
           Physical Location, Coordinates &amp; Directions
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.9rem;margin-bottom:1rem;">
@@ -1092,7 +1092,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
         <?= mbh_render_hours_and_photos_fields() ?>
 
         <!-- Public Contacts & Socials -->
-        <div style="font-weight:800;font-size:0.92rem;color:#1D4ED8;margin-top:1.25rem;margin-bottom:0.6rem;padding-top:0.8rem;border-top:1px solid #CBD5E1;">
+        <div style="font-weight:800;font-size:0.92rem;color:#067A3D;margin-top:1.25rem;margin-bottom:0.6rem;padding-top:0.8rem;border-top:1px solid #CBD5E1;">
           Public Direct Contacts, Booking &amp; Social Links
         </div>
 
@@ -1144,15 +1144,15 @@ $isStrictVetting = CohortConfig::isStrictVetting();
       <!-- TERMS, AGE ATTESTATION & KENYA DPA CONSENT (Explicit Retention & Deletion Terms) -->
       <div style="background:#F9FAFB;border:1px solid #CBD5E1;border-radius:10px;padding:1rem;margin-top:1.15rem;font-size:0.84rem;">
         <label style="display:flex;align-items:flex-start;gap:0.55rem;margin-bottom:0.45rem;cursor:pointer;">
-          <input type="checkbox" name="age_attestation_18" value="1" required style="margin-top:0.2rem;accent-color:#1D4ED8;">
+          <input type="checkbox" name="age_attestation_18" value="1" required style="margin-top:0.2rem;accent-color:#067A3D;">
           <span><strong>Adult-Only Attestation (Kenya DPA s. 33):</strong> I confirm that I am 18 years of age or older, authorized to list this business, and that this listing and its photographs contain no personal contact details or identifiable images of any person under 18. *</span>
         </label>
-        <div data-testid="under18-coordinator-guidance" style="margin:0 0 0.7rem 1.45rem;padding:0.5rem 0.75rem;background:#EFF6FF;border-left:3px solid #1D4ED8;border-radius:6px;font-size:0.78rem;color:#1E3A8A;line-height:1.45;">
-          <strong>Under 18 (e.g., Year 1 BCom student founder)?</strong> Please do not tick the 18+ box. Under Section 33 of the Kenya Data Protection Act, 2019 and the Children Act, 2022, coordinate with your Mzito Case Study course coordinator or email <a href="mailto:<?= htmlspecialchars(mbh_public_dpo_email(), ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;text-decoration:underline;"><?= htmlspecialchars(mbh_public_dpo_email(), ENT_QUOTES, 'UTF-8') ?></a> so your business can be listed with verified written parent or guardian consent.
+        <div data-testid="under18-coordinator-guidance" style="margin:0 0 0.7rem 1.45rem;padding:0.5rem 0.75rem;background:#ECFDF3;border-left:3px solid #067A3D;border-radius:6px;font-size:0.78rem;color:#055A2D;line-height:1.45;">
+          <strong>Under 18 (e.g., Year 1 BCom student founder)?</strong> Please do not tick the 18+ box. Under Section 33 of the Kenya Data Protection Act, 2019 and the Children Act, 2022, coordinate with your Mzito Case Study course coordinator or email <a href="mailto:<?= htmlspecialchars(mbh_public_dpo_email(), ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:700;text-decoration:underline;"><?= htmlspecialchars(mbh_public_dpo_email(), ENT_QUOTES, 'UTF-8') ?></a> so your business can be listed with verified written parent or guardian consent.
         </div>
         <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;">
-          <input type="checkbox" name="dpa_consent_directory" value="1" required style="margin-top:0.2rem;accent-color:#1D4ED8;">
-          <span><strong>Directory Publication Consent &amp; Privacy Notice:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Privacy Notice</a> and <a href="/charter.php" target="_blank" style="color:#1D4ED8;text-decoration:underline;">Community Charter</a>, and explicitly consent to publishing the business profile, location, and public contact details in the public Mzito Business Hub directory. I understand that my School Number is used strictly once for alumni verification and is permanently deleted immediately upon review, while my Name and Year of Departure are retained and publicly displayed to show the world only if I choose founder attribution. *</span>
+          <input type="checkbox" name="dpa_consent_directory" value="1" required style="margin-top:0.2rem;accent-color:#067A3D;">
+          <span><strong>Directory Publication Consent &amp; Privacy Notice:</strong> I have read the <a href="/privacy.php" target="_blank" style="color:#067A3D;text-decoration:underline;">Privacy Notice</a> and <a href="/charter.php" target="_blank" style="color:#067A3D;text-decoration:underline;">Community Charter</a>, and explicitly consent to publishing the business profile, location, and public contact details in the public Mzito Business Hub directory. I understand that my School Number is used strictly once for alumni verification and is permanently deleted immediately upon review, while my Name and Year of Departure are retained and publicly displayed to show the world only if I choose founder attribution. *</span>
         </label>
       </div>
 
@@ -1366,7 +1366,7 @@ $isStrictVetting = CohortConfig::isStrictVetting();
           btnExtract.disabled = true;
           btnExtract.textContent = '⏳ Extracting from Website...';
           statusBox.style.display = 'block';
-          statusBox.style.color = '#1D4ED8';
+          statusBox.style.color = '#067A3D';
           statusBox.textContent = 'Reading your website to fill in your business name, description, contacts, and location...';
 
           try {

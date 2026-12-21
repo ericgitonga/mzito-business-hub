@@ -383,7 +383,7 @@ $pageCanonicalPath = $requestedBiz
         <button type="button" class="filter-group-title filter-collapse-btn" id="btn-toggle-sector-collapse" data-testid="btn-toggle-sector-collapse" aria-expanded="false" aria-controls="sidebar-sector-nav" onclick="toggleSectorCollapse()">
           <span style="display:inline-flex;align-items:center;gap:6px;">
             <span>SECTOR</span>
-            <span id="sector-selected-hint" class="sector-selected-hint" style="display:none;font-size:10px;text-transform:none;letter-spacing:normal;color:#1D4ED8;background:#EFF6FF;padding:1px 7px;border-radius:999px;font-weight:700;"></span>
+            <span id="sector-selected-hint" class="sector-selected-hint" style="display:none;font-size:10px;text-transform:none;letter-spacing:normal;color:#067A3D;background:#ECFDF3;padding:1px 7px;border-radius:999px;font-weight:700;"></span>
           </span>
           <span class="collapse-arrow" id="sector-collapse-arrow" aria-hidden="true">▾</span>
         </button>
@@ -597,6 +597,7 @@ $pageCanonicalPath = $requestedBiz
             <div class="concierge-starter-prompts" data-testid="concierge-starter-prompts">
               <span class="concierge-starter-label">Try asking:</span>
               <button type="button" class="starter-prompt-chip" data-prompt="Launching a new enterprise or company">🚀 Launching a new company</button>
+              <button type="button" class="starter-prompt-chip" data-prompt="Preparing an SME for corporate sustainability, 17 SDGs & Creating Shared Value (CSV) supply-chain compliance">🌱 SME Sustainability &amp; CSV</button>
               <button type="button" class="starter-prompt-chip" data-prompt="Looking for an architect & contractor for a commercial build">🏗️ Commercial architecture &amp; build</button>
               <button type="button" class="starter-prompt-chip" data-prompt="Planning a corporate leadership offsite or retreat">🏕️ Corporate retreat or offsite</button>
               <button type="button" class="starter-prompt-chip" data-prompt="Exporting avocados & organic produce to Europe">🥑 Agricultural export &amp; logistics</button>
@@ -662,8 +663,8 @@ $pageCanonicalPath = $requestedBiz
 
       <!-- Bottom Map Toggle Bar (#397) -->
       <div id="map-toggle-bar" class="map-toggle-bar" data-testid="map-toggle-bar" style="margin-top:1.5rem;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:12px;padding:0.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
-        <label for="chk-show-map-bottom" style="display:inline-flex;align-items:center;gap:0.55rem;font-size:0.9rem;font-weight:700;color:#1D4ED8;cursor:pointer;user-select:none;margin:0;">
-          <input type="checkbox" id="chk-show-map-bottom" data-testid="chk-show-map-bottom" style="width:17px;height:17px;cursor:pointer;accent-color:#1D4ED8;" onchange="toggleMapVisibility(this.checked)">
+        <label for="chk-show-map-bottom" style="display:inline-flex;align-items:center;gap:0.55rem;font-size:0.9rem;font-weight:700;color:#067A3D;cursor:pointer;user-select:none;margin:0;">
+          <input type="checkbox" id="chk-show-map-bottom" data-testid="chk-show-map-bottom" style="width:17px;height:17px;cursor:pointer;accent-color:#067A3D;" onchange="toggleMapVisibility(this.checked)">
           <span>🗺️ Show Mzito Business Hub Proximity &amp; Pin Map</span>
         </label>
         <span style="font-size:0.76rem;color:#6B7280;">Check to view interactive location pins, clusters &amp; route directions</span>
@@ -673,11 +674,11 @@ $pageCanonicalPath = $requestedBiz
       <aside id="pane-map" class="map-dock" style="margin-top:1rem;display:none;" aria-label="Interactive Business Map">
         <div class="map-toolbar">
           <div>
-            <strong style="font-size:0.85rem;color:#1D4ED8;">🗺️ Live Mzito Business Hub Proximity &amp; Pin Map</strong>
+            <strong style="font-size:0.85rem;color:#067A3D;">🗺️ Live Mzito Business Hub Proximity &amp; Pin Map</strong>
             <div style="font-size:0.72rem;color:#4B5563;display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-top:0.15rem;">
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1D4ED8;border:1px solid #93C5FD;"></span>Royal Blue = Current Student Ventures</span>
+              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#067A3D;border:1px solid #86EFAC;"></span>EnAdin Green = Current Student Ventures</span>
               <span>•</span>
-              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);border:1px solid #93C5FD;"></span>Deep Navy = Graduate / Alumni Ventures</span>
+              <span style="display:inline-flex;align-items:center;gap:0.25rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, #04548F 0%, #0570BC 100%);border:1px solid #93C5FD;"></span>EnAdin Blue = Graduate / Alumni Ventures</span>
             </div>
           </div>
           <div id="map-focus-actions" style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;"></div>
@@ -884,7 +885,7 @@ $pageCanonicalPath = $requestedBiz
               <div style="font-size:12px;color:#7E8D84;">Primary business contact and verified WhatsApp</div>
             </div>
             <div id="detail-website-row" data-testid="detail-website-row" style="<?= $hasReqWebsite ? '' : 'display:none;' ?>">
-              <a href="<?= $reqWebsiteUrl ?>" id="detail-website-link" target="_blank" rel="noopener noreferrer" data-track="website" style="color:#1D4ED8;font-weight:700;word-break:break-all;text-decoration:underline;">
+              <a href="<?= $reqWebsiteUrl ?>" id="detail-website-link" target="_blank" rel="noopener noreferrer" data-track="website" style="color:#067A3D;font-weight:700;word-break:break-all;text-decoration:underline;">
                 <?= $hasReqWebsite ? htmlspecialchars((string)$requestedBiz['website_url'], ENT_QUOTES, 'UTF-8') : '' ?>
               </a>
               <div style="font-size:12px;color:#7E8D84;">Official business website</div>
@@ -898,7 +899,7 @@ $pageCanonicalPath = $requestedBiz
 
         <section class="detail-panel">
           <h2>Opening Hours</h2>
-          <div id="detail-hours-summary" style="font-size:13.5px;font-weight:700;color:#1D4ED8;">
+          <div id="detail-hours-summary" style="font-size:13.5px;font-weight:700;color:#067A3D;">
             Weekdays &amp; Saturday Operating Schedule
           </div>
           <div id="detail-hours-table-wrap"></div>
@@ -1003,7 +1004,7 @@ $pageCanonicalPath = $requestedBiz
               <span>I consent to having my name and alumni affiliation published as a verified recommendation for this business.</span>
             </label>
           </div>
-          <button type="submit" class="btn" style="width:100%;background:#22C55E;color:#1E3A8A;font-weight:700;padding:11px;font-size:14.5px;border:none;border-radius:8px;cursor:pointer;">
+          <button type="submit" class="btn" style="width:100%;background:#22C55E;color:#055A2D;font-weight:700;padding:11px;font-size:14.5px;border:none;border-radius:8px;cursor:pointer;">
             Vouch &amp; Recommend &rarr;
           </button>
         </form>
@@ -1094,7 +1095,7 @@ $pageCanonicalPath = $requestedBiz
         </p>
 <?= mbh_render_community_charter_clauses() ?>
         <div style="margin-top:1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;">
-          <a href="/charter.php" data-testid="modal-full-charter-link" style="font-size:0.82rem;font-weight:700;color:#1D4ED8;text-decoration:underline;">Open standalone Charter &amp; Founder FAQ page &rarr;</a>
+          <a href="/charter.php" data-testid="modal-full-charter-link" style="font-size:0.82rem;font-weight:700;color:#067A3D;text-decoration:underline;">Open standalone Charter &amp; Founder FAQ page &rarr;</a>
           <a href="/submit.php" class="btn btn-crimson" style="font-size:0.82rem;padding:0.45rem 0.9rem;">+ List Your Business (Free)</a>
         </div>
       </div>
@@ -1131,7 +1132,7 @@ $pageCanonicalPath = $requestedBiz
           </label>
           <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;font-size:0.82rem;color:#1E293B;">
             <input type="checkbox" id="concierge-processing-consent" data-testid="concierge-processing-consent" style="margin-top:0.15rem;">
-            <span><strong>AI Query Processing Consent (Kenya DPA s. 32 &amp; General Regulations Reg. 40(d), 46; Notice <span id="concierge-notice-version-label"><?= htmlspecialchars(\MzitoBusinessHub\Services\VettingPurger::PRIVACY_NOTICE_VERSION, ENT_QUOTES, 'UTF-8') ?></span>):</strong> I explicitly consent to temporary cross-border processing of my scrubbed inquiry by Google Gemini outside Kenya as described above and in our <a href="/privacy.php" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:600;">Privacy Notice</a>, understanding the possible risks of overseas transfer (destination countries may not hold an ODPC adequacy decision or offer equivalent Kenyan statutory remedies).</span>
+            <span><strong>AI Query Processing Consent (Kenya DPA s. 32 &amp; General Regulations Reg. 40(d), 46; Notice <span id="concierge-notice-version-label"><?= htmlspecialchars(\MzitoBusinessHub\Services\VettingPurger::PRIVACY_NOTICE_VERSION, ENT_QUOTES, 'UTF-8') ?></span>):</strong> I explicitly consent to temporary cross-border processing of my scrubbed inquiry by Google Gemini outside Kenya as described above and in our <a href="/privacy.php" target="_blank" rel="noopener noreferrer" style="color:#067A3D;font-weight:600;">Privacy Notice</a>, understanding the possible risks of overseas transfer (destination countries may not hold an ODPC adequacy decision or offer equivalent Kenyan statutory remedies).</span>
           </label>
         </div>
         <div id="concierge-consent-error" data-testid="concierge-consent-error" role="alert" style="display:none;margin:0 0 0.75rem 0;padding:0.5rem 0.7rem;border-radius:6px;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:0.8rem;"></div>
@@ -1157,9 +1158,8 @@ $pageCanonicalPath = $requestedBiz
       <div class="foot-cols">
         <nav class="foot-col" aria-label="The directory">
           <h2>THE DIRECTORY</h2>
-          <a href="/charter.php" data-testid="footer-charter-link">About and who runs it</a>
-          <a href="/charter.php">How vetting works</a>
-          <a href="/charter.php">Community Charter</a>
+          <a href="/charter.php#mzito-case-study" data-testid="footer-case-study-link">About the Mzito Case Study</a>
+          <a href="/charter.php" data-testid="footer-charter-link">Community Charter &amp; Vetting</a>
           <span class="foot-note">Core listings are free, forever.</span>
         </nav>
         <nav class="foot-col" aria-label="For business owners">

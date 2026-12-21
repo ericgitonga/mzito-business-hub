@@ -194,13 +194,13 @@ $tokens = AntiSpamGate::generateFormTokens();
     <!-- Section 1: Linked Businesses -->
     <section style="margin-bottom:2rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
-        <h2 data-testid="owner-linked-count" style="margin:0;color:#1D4ED8;font-size:1.2rem;">Your Linked Business Listings (<?= count($myBusinesses) ?>)</h2>
+        <h2 data-testid="owner-linked-count" style="margin:0;color:#067A3D;font-size:1.2rem;">Your Linked Business Listings (<?= count($myBusinesses) ?>)</h2>
         <a href="/submit.php" class="btn btn-crimson" style="font-size:0.82rem;">+ List Another Business</a>
       </div>
 
       <?php if (empty($myBusinesses)): ?>
         <div data-testid="owner-no-linked-businesses" style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.5rem;color:#374151;">
-          <h3 style="margin:0 0 0.4rem 0;color:#1D4ED8;">No Business Linked to <?= htmlspecialchars((string)$owner['email'], ENT_QUOTES, 'UTF-8') ?> Yet</h3>
+          <h3 style="margin:0 0 0.4rem 0;color:#067A3D;">No Business Linked to <?= htmlspecialchars((string)$owner['email'], ENT_QUOTES, 'UTF-8') ?> Yet</h3>
           <p style="margin:0 0 0.9rem 0;font-size:0.88rem;color:#4B5563;">
             For security, listings only link automatically when you sign in using the exact owner or public business email address on file, or when you open a single-use Owner Claim Link shared with you by the directory team.
           </p>
@@ -214,7 +214,7 @@ $tokens = AntiSpamGate::generateFormTokens();
             <div data-testid="owner-business-card" data-business-id="<?= $bid ?>" style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.25rem;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
               <div>
                 <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                  <span style="font-weight:800;color:#1D4ED8;font-size:0.85rem;">#<?= (int)$biz['business_number'] ?></span>
+                  <span style="font-weight:800;color:#067A3D;font-size:0.85rem;">#<?= (int)$biz['business_number'] ?></span>
                   <h3 style="margin:0;font-size:1.1rem;color:#111827;"><?= htmlspecialchars((string)$biz['name'], ENT_QUOTES, 'UTF-8') ?></h3>
                   <span class="badge-verified"><?= htmlspecialchars((string)$biz['school_badge'], ENT_QUOTES, 'UTF-8') ?></span>
                   <span style="font-size:0.74rem;background:#F3F4F6;color:#374151;padding:0.15rem 0.5rem;border-radius:999px;font-weight:600;">
@@ -226,11 +226,11 @@ $tokens = AntiSpamGate::generateFormTokens();
                     </span>
                   <?php endif; ?>
                 </div>
-                <div style="font-size:0.83rem;color:#1D4ED8;font-weight:700;margin-top:0.25rem;">
+                <div style="font-size:0.83rem;color:#067A3D;font-weight:700;margin-top:0.25rem;">
                   <?= htmlspecialchars((string)$biz['sector_name'], ENT_QUOTES, 'UTF-8') ?> &rarr; <?= htmlspecialchars((string)$biz['specialty_name'], ENT_QUOTES, 'UTF-8') ?>
                 </div>
                 <?php if (!empty($biz['secondary_sector_name']) && !empty($biz['secondary_specialty_name'])): ?>
-                <div style="font-size:0.78rem;color:#1D4ED8;font-weight:700;margin-top:0.15rem;">
+                <div style="font-size:0.78rem;color:#067A3D;font-weight:700;margin-top:0.15rem;">
                   + Also: <?= htmlspecialchars((string)$biz['secondary_sector_name'], ENT_QUOTES, 'UTF-8') ?> &rarr; <?= htmlspecialchars((string)$biz['secondary_specialty_name'], ENT_QUOTES, 'UTF-8') ?>
                 </div>
                 <?php endif; ?>
@@ -276,7 +276,7 @@ $tokens = AntiSpamGate::generateFormTokens();
     <!-- Section 1.5: Alumni Membership & Vouching Profile (#509, #510) -->
     <section data-testid="owner-alumni-profile-section" style="margin-top:1.5rem;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.35rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.4rem;">
-        <h3 style="margin:0;color:#1D4ED8;font-size:1rem;">Alumni Membership &amp; Vouching Verification</h3>
+        <h3 style="margin:0;color:#067A3D;font-size:1rem;">Alumni Membership &amp; Vouching Verification</h3>
         <?php if ($isVerifiedAlum): ?>
           <span style="font-size:0.75rem;background:#ECFDF5;color:#065F46;border:1px solid #059669;padding:0.2rem 0.6rem;border-radius:999px;font-weight:700;">
             ✓ Verified Alumnus Status Active
@@ -329,7 +329,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <!-- Section 2: Persistent Owner Contact Profile -->
     <section style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.35rem;">
-      <h3 style="margin:0 0 0.3rem 0;color:#1D4ED8;font-size:1rem;">Persistent Owner Contact Details &amp; Security</h3>
+      <h3 style="margin:0 0 0.3rem 0;color:#067A3D;font-size:1rem;">Persistent Owner Contact Details &amp; Security</h3>
       <p style="margin:0 0 0.9rem 0;font-size:0.82rem;color:#6B7280;">
         Saved to your Owner Account so you don't have to re-type your details when registering additional businesses. Updating your password automatically signs out any other browsers or phones. (For your privacy, your House, Year Left, and School Number are never stored here.)
       </p>
@@ -362,7 +362,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <!-- Section 2.5: Session Security & Sign Out (#470) -->
     <section data-testid="owner-session-security-section" style="margin-top:1.5rem;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.35rem;">
-      <h3 style="margin:0 0 0.3rem 0;color:#1D4ED8;font-size:1rem;">Account Session &amp; Sign Out</h3>
+      <h3 style="margin:0 0 0.3rem 0;color:#067A3D;font-size:1rem;">Account Session &amp; Sign Out</h3>
       <p style="margin:0 0 0.9rem 0;font-size:0.82rem;color:#4B5563;line-height:1.5;">
         You are currently signed in as <strong><?= htmlspecialchars((string)$owner['email'], ENT_QUOTES, 'UTF-8') ?></strong> on this device. You can sign out of this browser or invalidate all active sessions across all devices.
       </p>
@@ -385,7 +385,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <!-- Section 3: Kenya DPA Rights — Personal Data Export & Subject-Level Account Erasure (#215 M-07) -->
     <section data-testid="owner-dpa-rights-section" style="margin-top:1.5rem;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.35rem;">
-      <h3 style="margin:0 0 0.3rem 0;color:#1D4ED8;font-size:1rem;">Your Kenya DPA Privacy Rights: Data Export &amp; Complete Account Erasure</h3>
+      <h3 style="margin:0 0 0.3rem 0;color:#067A3D;font-size:1rem;">Your Kenya DPA Privacy Rights: Data Export &amp; Complete Account Erasure</h3>
       <p style="margin:0 0 0.9rem 0;font-size:0.82rem;color:#4B5563;line-height:1.5;">
         Download a complete JSON copy of your Owner Account profile, linked listings, session history, and correspondence metadata, or permanently erase your Owner Account (co-owned listings remain intact for your co-owners).
       </p>

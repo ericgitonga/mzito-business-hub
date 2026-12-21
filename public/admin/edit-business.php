@@ -144,14 +144,14 @@ $vettingRow = $vetStmt->fetch() ?: null;
         <span>Name: <strong><?= htmlspecialchars($vSubName !== '' ? $vSubName : 'Not provided', ENT_QUOTES, 'UTF-8') ?></strong></span>
         <span>Email:
           <?php if ($vSubEmail !== ''): ?>
-            <a href="mailto:<?= htmlspecialchars($vSubEmail, ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">✉️ <?= htmlspecialchars($vSubEmail, ENT_QUOTES, 'UTF-8') ?></a>
+            <a href="mailto:<?= htmlspecialchars($vSubEmail, ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:700;text-decoration:underline;">✉️ <?= htmlspecialchars($vSubEmail, ENT_QUOTES, 'UTF-8') ?></a>
           <?php else: ?>
             <strong>Not provided</strong>
           <?php endif; ?>
         </span>
         <span>Phone:
           <?php if ($vSubPhone !== ''): ?>
-            <a href="tel:<?= htmlspecialchars($vSubPhone, ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">📞 <?= htmlspecialchars($vSubPhone, ENT_QUOTES, 'UTF-8') ?></a>
+            <a href="tel:<?= htmlspecialchars($vSubPhone, ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:700;text-decoration:underline;">📞 <?= htmlspecialchars($vSubPhone, ENT_QUOTES, 'UTF-8') ?></a>
             <?php if ($vWaDigits !== ''): ?>
               &nbsp;<a href="https://wa.me/<?= htmlspecialchars($vWaDigits, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#DCFCE7;color:#065F46;border:1px solid #86EFAC;border-radius:6px;padding:0.1rem 0.45rem;font-size:0.76rem;font-weight:700;text-decoration:none;">💬 WhatsApp</a>
             <?php endif; ?>
@@ -200,7 +200,7 @@ $vettingRow = $vetStmt->fetch() ?: null;
 
     <!-- 1-Click Website URL Re-Extraction inside Admin Editor -->
     <section class="autofill-box">
-      <h2 style="margin:0 0 0.4rem 0;font-size:1rem;color:#1D4ED8;">⚡ Update / Re-Extract Details from Website URL</h2>
+      <h2 style="margin:0 0 0.4rem 0;font-size:1rem;color:#067A3D;">⚡ Update / Re-Extract Details from Website URL</h2>
       <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
         <input type="url" id="admin-autofill-url" class="input-control" style="flex:1;"
           value="<?= htmlspecialchars((string)($biz['website_url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
@@ -387,15 +387,15 @@ $vettingRow = $vetStmt->fetch() ?: null;
 
       <!-- Founder / Co-Founder Attribution (Voluntary Alumni Heritage Display #435) -->
       <div style="margin-top:1.1rem;padding:1rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;">
-        <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;font-weight:700;color:#1D4ED8;">
-          <input type="checkbox" id="admin_show_founder_publicly" name="show_founder_publicly" value="1" <?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? 'checked' : '' ?> style="margin-top:0.2rem;accent-color:#1D4ED8;" onchange="document.getElementById('admin-founder-fields').style.display = this.checked ? 'block' : 'none';">
+        <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;font-weight:700;color:#067A3D;">
+          <input type="checkbox" id="admin_show_founder_publicly" name="show_founder_publicly" value="1" <?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? 'checked' : '' ?> style="margin-top:0.2rem;accent-color:#067A3D;" onchange="document.getElementById('admin-founder-fields').style.display = this.checked ? 'block' : 'none';">
           <span>Show founder attribution publicly on this listing</span>
         </label>
         <p style="font-size:0.77rem;color:#6B7280;margin:0.3rem 0 0.6rem 1.6rem;line-height:1.4;">
           Optional under Kenya DPA 2019 ss. 28 &amp; 29. Can be revoked or modified at any time upon owner request.
         </p>
 
-        <div id="admin-founder-fields" style="<?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? '' : 'display:none;' ?>margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed #93C5FD;">
+        <div id="admin-founder-fields" style="<?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? '' : 'display:none;' ?>margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed #86EFAC;">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.85rem;">
             <div>
               <label style="font-weight:700;font-size:0.82rem;display:block;margin-bottom:0.25rem;">Founding Role</label>

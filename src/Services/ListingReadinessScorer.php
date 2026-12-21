@@ -106,7 +106,7 @@ final class ListingReadinessScorer
             $tierColor = '#065F46';
         } elseif ($score >= 60) {
             $tier = 'Growing';
-            $tierColor = '#1E3A8A';
+            $tierColor = '#055A2D';
         } else {
             $tier = 'Needs Attention';
             $tierColor = '#92400E';
@@ -134,7 +134,7 @@ final class ListingReadinessScorer
         $score = (int)$res['score'];
         $tier = htmlspecialchars($res['tier'], ENT_QUOTES, 'UTF-8');
         $tierColor = htmlspecialchars($res['tier_color'], ENT_QUOTES, 'UTF-8');
-        $barFill = $score >= 85 ? '#059669' : ($score >= 60 ? '#1D4ED8' : '#D97706');
+        $barFill = $score >= 85 ? '#059669' : ($score >= 60 ? '#067A3D' : '#D97706');
         $editHref = '/owner/edit-business.php?id=' . $businessId;
 
         $hintHtml = '';
@@ -142,18 +142,18 @@ final class ListingReadinessScorer
             $topHint = htmlspecialchars($res['next_actions'][0], ENT_QUOTES, 'UTF-8');
             $hintHtml = '<div style="margin-top:0.35rem;font-size:0.76rem;color:#374151;">'
                 . 'Next step: ' . $topHint
-                . ' &mdash; <a href="' . $editHref . '" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">Improve listing</a>'
+                . ' &mdash; <a href="' . $editHref . '" style="color:#067A3D;font-weight:700;text-decoration:underline;">Improve listing</a>'
                 . '</div>';
         } else {
             $hintHtml = '<div style="margin-top:0.35rem;font-size:0.76rem;color:#065F46;font-weight:600;">All 6 buyer-trust readiness checks complete.</div>';
         }
 
-        return '<div data-testid="owner-readiness-card" data-readiness-score="' . $score . '" style="margin-top:0.6rem;padding:0.6rem 0.75rem;background:#F8FAFC;border:1px solid #BFDBFE;border-radius:8px;max-width:560px;">'
+        return '<div data-testid="owner-readiness-card" data-readiness-score="' . $score . '" style="margin-top:0.6rem;padding:0.6rem 0.75rem;background:#F8FAFC;border:1px solid #BBF7D0;border-radius:8px;max-width:560px;">'
             . '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.78rem;font-weight:700;">'
-            . '<span style="color:#1E3A8A;">Listing Readiness: ' . $score . '/100</span>'
+            . '<span style="color:#055A2D;">Listing Readiness: ' . $score . '/100</span>'
             . '<span style="color:' . $tierColor . ';">' . $tier . ' (' . (int)$res['completed_count'] . '/' . (int)$res['total_checks'] . ')</span>'
             . '</div>'
-            . '<div style="margin-top:0.35rem;height:6px;background:#DBEAFE;border-radius:999px;overflow:hidden;">'
+            . '<div style="margin-top:0.35rem;height:6px;background:#DCFCE7;border-radius:999px;overflow:hidden;">'
             . '<div style="width:' . $score . '%;height:100%;background:' . $barFill . ';border-radius:999px;"></div>'
             . '</div>'
             . $hintHtml

@@ -190,7 +190,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
   <main style="max-width:560px;margin:2.5rem auto;padding:0 1.25rem;">
     <section style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.75rem;box-shadow:0 2px 10px rgba(0,0,0,0.04);">
-      <h2 style="margin-top:0;color:#1D4ED8;">Complete Your Owner Account Setup</h2>
+      <h2 style="margin-top:0;color:#067A3D;">Complete Your Owner Account Setup</h2>
       <p style="font-size:0.9rem;color:#374151;line-height:1.55;">
         Google verified your email address as
         <strong><?= htmlspecialchars((string)($pendingOnboarding['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></strong>.
@@ -210,7 +210,7 @@ $tokens = AntiSpamGate::generateFormTokens();
           <input type="checkbox" name="age_attestation_18" value="1" data-testid="google-onboarding-18-checkbox" required style="margin-top:0.2rem;">
           <span>
             I confirm that I am an adult aged <strong>18 years or older</strong>, that any business contact details or photographs I manage involve only adults (18+), and that I have read the
-            <a href="/privacy.php" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:700;">Privacy Notice (<?= htmlspecialchars(VettingPurger::PRIVACY_NOTICE_VERSION, ENT_QUOTES, 'UTF-8') ?>)</a>.
+            <a href="/privacy.php" target="_blank" rel="noopener" style="color:#067A3D;font-weight:700;">Privacy Notice (<?= htmlspecialchars(VettingPurger::PRIVACY_NOTICE_VERSION, ENT_QUOTES, 'UTF-8') ?>)</a>.
           </span>
         </label>
 

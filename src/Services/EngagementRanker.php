@@ -864,7 +864,7 @@ final class EngagementRanker
 
         return '<div data-testid="owner-engagement-insights" data-business-id="' . $businessId . '" '
             . 'style="margin-top:0.75rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;padding:0.7rem 0.85rem;max-width:520px;">'
-            . '<div style="font-size:0.82rem;font-weight:800;color:#1D4ED8;">📊 Private Engagement Insights '
+            . '<div style="font-size:0.82rem;font-weight:800;color:#067A3D;">📊 Private Engagement Insights '
             . '<span style="font-weight:600;color:#6B7280;font-size:0.74rem;">(only you can see this)</span></div>'
             . '<table style="width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:0.35rem;color:#374151;">'
             . '<thead><tr style="color:#6B7280;font-size:0.74rem;"><th style="text-align:left;padding:0.2rem 0.5rem;">Activity</th>'

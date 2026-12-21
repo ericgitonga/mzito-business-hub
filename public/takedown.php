@@ -244,7 +244,7 @@ $businesses = $pdo->query("SELECT id, business_number, name, city_county FROM bu
 
     <?php if ($pendingTokenRecord !== null): ?>
       <section style="background:#FFFBEB;border:2px solid #D97706;border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;">
-        <h2 style="margin-top:0;color:#1D4ED8;">Confirm Pause for <?= htmlspecialchars((string)$pendingTokenRecord['business_name'], ENT_QUOTES, 'UTF-8') ?></h2>
+        <h2 style="margin-top:0;color:#067A3D;">Confirm Pause for <?= htmlspecialchars((string)$pendingTokenRecord['business_name'], ENT_QUOTES, 'UTF-8') ?></h2>
         <p style="font-size:0.9rem;color:#374151;">
           Click the button below to confirm your email request and immediately hide <strong><?= htmlspecialchars((string)$pendingTokenRecord['business_name'], ENT_QUOTES, 'UTF-8') ?></strong> from the public directory while our team completes your request.
         </p>
@@ -270,7 +270,7 @@ $businesses = $pdo->query("SELECT id, business_number, name, city_county FROM bu
         <input type="text" id="td_website_ref" name="website" value="" tabindex="-1" autocomplete="nope">
       </div>
 
-      <h2 style="margin-top:0;color:#1D4ED8;">Request a Listing Removal or Correction</h2>
+      <h2 style="margin-top:0;color:#067A3D;">Request a Listing Removal or Correction</h2>
       <p style="font-size:0.88rem;color:#4B5563;line-height:1.55;">
         Verified business owners who are signed in (or who confirm via the single-use link sent to their registered business email) can pause their own listing immediately. Third-party accuracy or privacy reports are sent straight to our administrators at <strong><?= $dpoEmailEsc ?></strong> for priority review while keeping verified student listings protected against unverified disruption.
       </p>

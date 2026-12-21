@@ -39,21 +39,21 @@ $noticeVersionEsc = htmlspecialchars($noticeVersion, ENT_QUOTES, 'UTF-8');
 
   <main style="max-width:880px;margin:2rem auto;padding:0 1.25rem;">
     <article data-testid="privacy-notice-article" style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:2rem;box-shadow:0 2px 10px rgba(0,0,0,0.04);line-height:1.6;">
-      <h2 style="margin-top:0;color:#1D4ED8;">1. Who We Are &amp; Lawful Basis for Processing</h2>
+      <h2 style="margin-top:0;color:#067A3D;">1. Who We Are &amp; Lawful Basis for Processing</h2>
       <p>
         <strong>Mzito Business Hub</strong> operates a community business directory for adult (18+)
         <strong>BCom Entrepreneurship students affiliated with the Mzito Case Study</strong>, guided by the principles and data-subject rights set out in the
         <strong>Kenya Data Protection Act, 2019</strong>.
         <strong>Data Controller &amp; Data Protection Contact (Kenya DPA s. 29(a)):</strong> Mzito Business Hub Directory Administrators, Nairobi, Kenya — for privacy inquiries, access requests, data protection concerns, or removal requests, contact our designated Data Protection Contact at
-        <a href="mailto:<?= $dpoEmailEsc ?>" style="color:#1D4ED8;font-weight:600;"><?= $dpoEmailEsc ?></a>.
+        <a href="mailto:<?= $dpoEmailEsc ?>" style="color:#067A3D;font-weight:600;"><?= $dpoEmailEsc ?></a>.
       </p>
       <ul>
         <li><strong>Public Business Listings (Consent &amp; Provenance):</strong> Self-submitted and owner-claimed listings are published on the basis of explicit directory publication consent recorded with the active notice version and timestamp. Administrator-curated alumni business listings record their documented source note (such as direct founder authorization or a public corporate/alumni registry reference) and may be paused or removed at any time upon the owner's objection or request.</li>
         <li><strong>Business Entity Profile Data vs. Founder Personal Data:</strong> We strictly distinguish between business entity profile information (trading name, tagline, description, business phone, physical address, and website) and natural person data (founder personal name, school affiliation, and completion year). Publishing founder personal data is strictly voluntary and opt-in under Kenya DPA 2019 ss. 28 &amp; 29, is never enabled by default, and may be modified or revoked at any time via the Owner Portal without affecting the business listing.</li>
-        <li><strong>Adult-Only Scope (18+):</strong> Submission, claiming, first-time Google Owner Account onboarding, owner listing edits, and administrator curation each require confirmation that the account holder, listed contacts, and uploaded photographs involve only adults aged 18 or older. Any report involving a person under 18 can be flagged for urgent priority removal on our <a href="/takedown.php" style="color:#1D4ED8;font-weight:600;">Report or Remove a Listing</a> page.</li>
+        <li><strong>Adult-Only Scope (18+):</strong> Submission, claiming, first-time Google Owner Account onboarding, owner listing edits, and administrator curation each require confirmation that the account holder, listed contacts, and uploaded photographs involve only adults aged 18 or older. Any report involving a person under 18 can be flagged for urgent priority removal on our <a href="/takedown.php" style="color:#067A3D;font-weight:600;">Report or Remove a Listing</a> page.</li>
       </ul>
 
-      <h2 style="color:#1D4ED8;">2. One-Time Alumni Verification, Public Founder Attribution &amp; Reload-Checked Form Drafts</h2>
+      <h2 style="color:#067A3D;">2. One-Time Alumni Verification, Public Founder Attribution &amp; Reload-Checked Form Drafts</h2>
       <div class="vetting-privacy-banner">
         <strong>How We Handle School Verification Details, Founder Attribution &amp; Form Drafts:</strong>
         <ul>
@@ -64,7 +64,7 @@ $noticeVersionEsc = htmlspecialchars($noticeVersion, ENT_QUOTES, 'UTF-8');
         </ul>
       </div>
 
-      <h2 style="color:#1D4ED8;">3. Cookies, First-Party Usage Analysis &amp; Separate Map Permission</h2>
+      <h2 style="color:#067A3D;">3. Cookies, First-Party Usage Analysis &amp; Separate Map Permission</h2>
       <ul>
         <li><strong>Essential Security &amp; Sign-In State (Always Active When Needed):</strong> To protect forms and signed-in accounts, we use an essential session security token, an optional 30-day Owner Account sign-in cookie when you log in as a business owner, and one-way keyed security hashes of IP addresses (never raw IP addresses) to block automated spam and login abuse.</li>
         <li><strong>Allow only Essential (Default Before You Choose):</strong> No usage-analysis cookies are set, no visit beacons are sent, and third-party street map tiles remain off. Searching, filtering, and contacting businesses work normally.</li>
@@ -79,7 +79,7 @@ $noticeVersionEsc = htmlspecialchars($noticeVersion, ENT_QUOTES, 'UTF-8');
         <button type="button" onclick="if(window.BBizMetrics) window.BBizMetrics.resetChoice();" class="btn btn-outline" style="font-size:0.8rem;padding:0.35rem 0.8rem;">Reset Cookie &amp; Map Choices</button>
       </div>
 
-      <h2 style="color:#1D4ED8;">4. Optional Integrations, Service Providers &amp; Cross-Border Transfers</h2>
+      <h2 style="color:#067A3D;">4. Optional Integrations, Service Providers &amp; Cross-Border Transfers</h2>
       <p>
         We do not sell personal data or embed third-party advertising trackers. Our internal Sub-Processor &amp; Cross-Border Transfer Register documents each external integration under Sections 48–50 of the Kenya Data Protection Act, 2019:
       </p>
@@ -91,7 +91,7 @@ $noticeVersionEsc = htmlspecialchars($noticeVersion, ENT_QUOTES, 'UTF-8');
         <li><strong>Edge Security Proxy (Cloudflare), Hosting, TLS-Enforced Email Delivery &amp; Cross-Border Transfer Grounds (Kenya DPA ss. 48–50 &amp; General Regulations Reg. 40–46):</strong> Public web traffic passes through <strong>Cloudflare, Inc.</strong> (reverse proxy and TLS termination using Google Trust Services certificates) to protect against DDoS/bot abuse and deliver modern encrypted connections; because Cloudflare terminates TLS at the edge before forwarding over HTTPS to our origin host, Cloudflare transiently processes HTTP/TLS request and response traffic in transit (including client IP addresses, session headers, and submitted form content) under its Data Processing Addendum and security certifications (<strong>s. 48(a) / Reg. 41</strong> and <strong>s. 48(c)(vi)</strong>) without setting marketing trackers or caching dynamic PHP pages. Our web application and SQLite/MySQL database run on shared Linux hosting infrastructure, and transactional verification/moderation emails are sent exclusively through our configured SMTP relay with mandatory TLS encryption in production (unencrypted local mail fallback is disabled by default; failed deliveries remain queued for encrypted retry). Where Cloudflare, our hosting provider, SMTP relay, Google Identity Services, Google Gemini, or OpenStreetMap operate servers outside Kenya, transfers rely on appropriate contractual and technical safeguards (<strong>s. 48(a) &amp; Reg. 41</strong>), necessity for occasional user-initiated services or security (<strong>s. 48(c)(i)–(ii), (vi) &amp; Reg. 45</strong>), or—where other transfer grounds or an ODPC adequacy decision are absent—your explicit informed opt-in consent (<strong>General Regulations Reg. 40(d) &amp; Reg. 46</strong>) after notice of the possible risks of overseas transfer (namely that destination jurisdictions may lack an ODPC adequacy determination or equivalent local Kenyan enforcement remedies). No sensitive personal data is intentionally transferred outside Kenya under <strong>s. 49(1)</strong>. Infrastructure disaster-recovery snapshots are managed by the hosting operator for system restoration and age out under the hosting plan's rolling backup schedule.</li>
       </ul>
 
-      <h2 style="color:#1D4ED8;">5. Data Retention Schedule Across Records</h2>
+      <h2 style="color:#067A3D;">5. Data Retention Schedule Across Records</h2>
       <ul>
         <li><strong>Student / Admission Number:</strong> Permanently deleted immediately upon listing approval or rejection, or automatically after <strong>30 days</strong> if unreviewed, as it is never pertinent beyond initial vetting.</li>
         <li><strong>Public Founder Attribution (Name, BCom Cohort Level, Cohort / Expected Graduation Year):</strong> Retained and displayed publicly only if the business owner voluntarily opts in to show their student/cohort connection to the world.</li>
@@ -105,14 +105,14 @@ $noticeVersionEsc = htmlspecialchars($noticeVersion, ENT_QUOTES, 'UTF-8');
         <li><strong>Moderation Audit Trail:</strong> Personal actor email identifiers and IP hashes are pseudonymized after <strong>12 months (365 days)</strong>.</li>
       </ul>
 
-      <h2 style="color:#1D4ED8;">6. Your Data-Subject Rights: Access, JSON Export, Correction, Pause &amp; Erasure</h2>
+      <h2 style="color:#067A3D;">6. Your Data-Subject Rights: Access, JSON Export, Correction, Pause &amp; Erasure</h2>
       <p>
         Under Sections 26, 38, and 40 of the <strong>Kenya Data Protection Act, 2019</strong>, you may exercise access, correction, portability, objection, restriction, and erasure rights at any time:
       </p>
       <ul>
-        <li><strong>Self-Service JSON Data Export &amp; Account Erasure:</strong> Sign in at <a href="/owner/login.php" style="color:#1D4ED8;font-weight:700;">Owner Sign-In</a> and open <strong>My Businesses</strong> to download a JSON export of your Owner Account profile, linked business listings, active/past session metadata, takedown/correction records, and held correspondence (with third-party email addresses redacted to protect other individuals' privacy), or to erase your Owner Account, sessions, authentication tokens, and personal identifiers in retained correspondence (preserving co-owned listings for co-owners, or optionally deleting sole-owned listings with durable background media cleanup if any file removal requires retry).</li>
-        <li><strong>Immediate Owner Listing Pause:</strong> Signed-in linked owners — or authoritative listing owners confirming a single-use email link from our <a href="/takedown.php" style="color:#1D4ED8;font-weight:700;">Report or Remove a Listing Form</a> — can quarantine a listing and move its uploaded photos out of public web access immediately while review is completed.</li>
-        <li><strong>Third-Party Accuracy, Privacy &amp; Minor-Data Reports:</strong> Anyone may submit a correction, privacy objection, or urgent under-18 data report via <a href="/takedown.php" style="color:#1D4ED8;font-weight:700;">Report or Remove a Listing</a> or by emailing <a href="mailto:<?= $dpoEmailEsc ?>" style="color:#1D4ED8;font-weight:700;"><?= $dpoEmailEsc ?></a>.</li>
+        <li><strong>Self-Service JSON Data Export &amp; Account Erasure:</strong> Sign in at <a href="/owner/login.php" style="color:#067A3D;font-weight:700;">Owner Sign-In</a> and open <strong>My Businesses</strong> to download a JSON export of your Owner Account profile, linked business listings, active/past session metadata, takedown/correction records, and held correspondence (with third-party email addresses redacted to protect other individuals' privacy), or to erase your Owner Account, sessions, authentication tokens, and personal identifiers in retained correspondence (preserving co-owned listings for co-owners, or optionally deleting sole-owned listings with durable background media cleanup if any file removal requires retry).</li>
+        <li><strong>Immediate Owner Listing Pause:</strong> Signed-in linked owners — or authoritative listing owners confirming a single-use email link from our <a href="/takedown.php" style="color:#067A3D;font-weight:700;">Report or Remove a Listing Form</a> — can quarantine a listing and move its uploaded photos out of public web access immediately while review is completed.</li>
+        <li><strong>Third-Party Accuracy, Privacy &amp; Minor-Data Reports:</strong> Anyone may submit a correction, privacy objection, or urgent under-18 data report via <a href="/takedown.php" style="color:#067A3D;font-weight:700;">Report or Remove a Listing</a> or by emailing <a href="mailto:<?= $dpoEmailEsc ?>" style="color:#067A3D;font-weight:700;"><?= $dpoEmailEsc ?></a>.</li>
       </ul>
     </article>
   </main>

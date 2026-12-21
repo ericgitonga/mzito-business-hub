@@ -329,7 +329,10 @@ def test_directory_homepage_and_zero_vetting_exposure():
     assert "application/ld+json" in html
 
     st_svg, svg_body, _ = _request("/favicon.svg")
-    assert st_svg == 200 and "#1D4ED8" in svg_body and "#1E3A8A" in svg_body
+    assert st_svg == 200 and "#067A3D" in svg_body and "#0AAB56" in svg_body and "#DC1214" in svg_body and "#0570BC" in svg_body
+    st_charter, charter_body, _ = _request("/charter.php")
+    assert st_charter == 200 and "mzito-case-study-section" in charter_body and "Creating Shared Value" in charter_body
+    assert "strathmore" not in html.lower() and "strathmore" not in charter_body.lower()
     st_og, _, _ = _request("/assets/img/og-preview.png")
     assert st_og == 200
     st_css, css_body, _ = _request("/assets/css/app.css")

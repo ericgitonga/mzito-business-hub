@@ -172,7 +172,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <!-- Step 1: Optional 1-Click Website URL Auto-Fill -->
     <section class="autofill-box">
-      <h2 style="margin:0 0 0.35rem 0;font-size:1.02rem;color:#1D4ED8;">⚡ 1-Click Website URL Auto-Fill (Optional — Skip if Business Has No Website)</h2>
+      <h2 style="margin:0 0 0.35rem 0;font-size:1.02rem;color:#067A3D;">⚡ 1-Click Website URL Auto-Fill (Optional — Skip if Business Has No Website)</h2>
       <p style="margin:0 0 0.65rem 0;font-size:0.82rem;color:#4B5563;">
         Paste the business website URL to automatically pull its name, tagline, description, category, phone, email, address, coordinates, and social links.
       </p>
@@ -477,7 +477,7 @@ $tokens = AntiSpamGate::generateFormTokens();
           if (!url) return;
           btnAuto.disabled = true;
           statusBox.style.display = 'block';
-          statusBox.style.color = '#1D4ED8';
+          statusBox.style.color = '#067A3D';
           statusBox.textContent = 'Extracting details from website...';
           try {
             const csrf = document.getElementById('csrf_token').value;

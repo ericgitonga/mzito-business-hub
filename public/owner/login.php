@@ -358,8 +358,8 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
 
   <main style="max-width:540px;margin:2.25rem auto;padding:0 1.25rem;">
     <?php if ($claimBizName !== null): ?>
-      <div data-testid="owner-claim-banner" style="background:#F0FDF4;border:2px solid #1D4ED8;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem;">
-        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#1D4ED8;letter-spacing:0.04em;">🔗 Claim &amp; Link Pre-Populated Business</div>
+      <div data-testid="owner-claim-banner" style="background:#F0FDF4;border:2px solid #067A3D;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem;">
+        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#067A3D;letter-spacing:0.04em;">🔗 Claim &amp; Link Pre-Populated Business</div>
         <div style="font-size:1.02rem;font-weight:800;color:#111827;margin-top:0.2rem;"><?= htmlspecialchars((string)$claimBizName, ENT_QUOTES, 'UTF-8') ?></div>
         <p style="margin:0.35rem 0 0 0;font-size:0.84rem;color:#374151;">
           Sign in below to link <strong><?= htmlspecialchars((string)$claimBizName, ENT_QUOTES, 'UTF-8') ?></strong> to your Owner Account so you can edit its details anytime.
@@ -368,15 +368,15 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
     <?php endif; ?>
 
     <?php if ($claimBizName === null && $targetBizName !== null): ?>
-      <div style="background:#EFF6FF;border:2px solid #1D4ED8;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem;">
-        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#1E40AF;letter-spacing:0.04em;">✏️ Sign In to Edit Business Listing</div>
+      <div style="background:#ECFDF3;border:2px solid #067A3D;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem;">
+        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#055A2D;letter-spacing:0.04em;">✏️ Sign In to Edit Business Listing</div>
         <div style="font-size:1.05rem;font-weight:800;color:#111827;margin-top:0.2rem;"><?= htmlspecialchars((string)$targetBizName, ENT_QUOTES, 'UTF-8') ?></div>
         <?php if (!empty($targetBizHints)): ?>
-          <div style="margin-top:0.45rem;padding:0.45rem 0.7rem;background:#DBEAFE;border-radius:8px;font-size:0.82rem;color:#1E3A8A;">
+          <div style="margin-top:0.45rem;padding:0.45rem 0.7rem;background:#DCFCE7;border-radius:8px;font-size:0.82rem;color:#055A2D;">
             📧 <strong>Linked owner email on file:</strong> <?= htmlspecialchars(implode(' or ', $targetBizHints), ENT_QUOTES, 'UTF-8') ?>
           </div>
         <?php endif; ?>
-        <p style="margin:0.45rem 0 0 0;font-size:0.83rem;color:#1E3A8A;">
+        <p style="margin:0.45rem 0 0 0;font-size:0.83rem;color:#055A2D;">
           Sign in with your email and password below to go straight to editing <strong><?= htmlspecialchars((string)$targetBizName, ENT_QUOTES, 'UTF-8') ?></strong>. Once signed in, the <strong>✏️ Edit My Business</strong> button will also appear directly on your card in the directory.
         </p>
       </div>
@@ -401,7 +401,7 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
 
     <section style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,0.05);">
       <?php if ($viewStep === 'verify_otp'): ?>
-        <h2 style="margin:0 0 0.35rem 0;color:#1D4ED8;font-size:1.2rem;">Enter 6-Digit Code &amp; Set Your Password</h2>
+        <h2 style="margin:0 0 0.35rem 0;color:#067A3D;font-size:1.2rem;">Enter 6-Digit Code &amp; Set Your Password</h2>
         <p style="margin:0 0 0.85rem 0;font-size:0.86rem;color:#4B5563;">
           Check your inbox (and Spam/Junk folder) for the 6-digit code sent to <strong><?= htmlspecialchars($stickyEmail, ENT_QUOTES, 'UTF-8') ?></strong>. Entering it right here keeps you signed in inside your current browser.
         </p>
@@ -446,13 +446,13 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
           </button>
         </form>
         <div style="margin-top:0.95rem;text-align:center;font-size:0.83rem;">
-          <a href="/owner/login.php?mode=reset&amp;email=<?= urlencode($stickyEmail) ?><?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" id="otp-resend-link" data-testid="otp-resend-link" style="color:#1D4ED8;font-weight:700;">Resend 6-digit code</a>
+          <a href="/owner/login.php?mode=reset&amp;email=<?= urlencode($stickyEmail) ?><?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" id="otp-resend-link" data-testid="otp-resend-link" style="color:#067A3D;font-weight:700;">Resend 6-digit code</a>
           &nbsp;·&nbsp;
           <a href="/owner/login.php?mode=login<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" style="color:#4B5563;">Back to Email &amp; Password Sign In</a>
         </div>
 
       <?php elseif ($viewStep === 'reset'): ?>
-        <h2 style="margin:0 0 0.35rem 0;color:#1D4ED8;font-size:1.2rem;">Set or Reset Your Owner Password</h2>
+        <h2 style="margin:0 0 0.35rem 0;color:#067A3D;font-size:1.2rem;">Set or Reset Your Owner Password</h2>
         <p style="margin:0 0 1.15rem 0;font-size:0.86rem;color:#4B5563;">
           Enter the exact email address linked to your business listing. We will send a 6-digit verification code so you can set or reset your password right in this browser window.
         </p>
@@ -481,11 +481,11 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
           </button>
         </form>
         <div style="margin-top:0.95rem;text-align:center;font-size:0.84rem;">
-          <a href="/owner/login.php?mode=login<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:700;">&larr; Back to Email &amp; Password Sign In</a>
+          <a href="/owner/login.php?mode=login<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:700;">&larr; Back to Email &amp; Password Sign In</a>
         </div>
 
       <?php else: ?>
-        <h2 style="margin:0 0 0.35rem 0;color:#1D4ED8;font-size:1.2rem;">Business Owner Sign In</h2>
+        <h2 style="margin:0 0 0.35rem 0;color:#067A3D;font-size:1.2rem;">Business Owner Sign In</h2>
         <p style="margin:0 0 1.15rem 0;font-size:0.86rem;color:#4B5563;">
           Sign in with your email and password to stay logged in for 30 days and see the <strong>✏️ Edit My Business</strong> button directly on your listing card.
         </p>
@@ -501,7 +501,7 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
           </div>
         <?php elseif ($isAdminVisitor): ?>
           <div style="background:#FFFBEB;border:1px solid #F59E0B;border-radius:10px;padding:0.65rem 0.85rem;margin-bottom:1rem;font-size:0.78rem;color:#92400E;">
-            ⚙️ <strong>Admin Note:</strong> Optional Google Sign-In can also be enabled in <a href="/admin/index.php#google-sso-config" style="color:#1D4ED8;font-weight:700;">Admin Console &rarr; Google Sign-In Settings</a>.
+            ⚙️ <strong>Admin Note:</strong> Optional Google Sign-In can also be enabled in <a href="/admin/index.php#google-sso-config" style="color:#067A3D;font-weight:700;">Admin Console &rarr; Google Sign-In Settings</a>.
           </div>
         <?php endif; ?>
 
@@ -520,7 +520,7 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
           <div style="margin-top:0.85rem;">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem;">
               <label for="owner-password" style="font-weight:700;font-size:0.84rem;color:#111827;">Password *</label>
-              <a href="/owner/login.php?mode=reset<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" data-testid="owner-forgot-password-link" style="font-size:0.79rem;color:#1D4ED8;font-weight:700;">Forgot or haven't set a password?</a>
+              <a href="/owner/login.php?mode=reset<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" data-testid="owner-forgot-password-link" style="font-size:0.79rem;color:#067A3D;font-weight:700;">Forgot or haven't set a password?</a>
             </div>
             <div style="position:relative;">
               <input type="password" id="owner-password" name="password" data-testid="owner-login-password" class="input-control"
@@ -540,18 +540,18 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
 
         <div style="margin-top:0.9rem;padding:0.75rem 0.9rem;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;text-align:center;font-size:0.82rem;color:#374151;">
           Registered your business earlier without setting a password?
-          <a href="/owner/login.php?mode=reset<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" style="color:#1D4ED8;font-weight:800;display:inline-block;margin-top:0.15rem;">Set or Reset Password with a 6-Digit Email Code &rarr;</a>
+          <a href="/owner/login.php?mode=reset<?= htmlspecialchars($bizParamSuffix, ENT_QUOTES, 'UTF-8') ?>" style="color:#067A3D;font-weight:800;display:inline-block;margin-top:0.15rem;">Set or Reset Password with a 6-Digit Email Code &rarr;</a>
         </div>
 
         <div style="margin-top:0.9rem;padding:0.85rem 1rem;background:#FFFBEB;border:1.5px dashed #F59E0B;border-radius:10px;text-align:center;font-size:0.83rem;color:#78350F;line-height:1.45;">
           <strong>Listing a business for the first time?</strong><br>
           Sign in above with <strong>Continue with Google</strong> to easily manage and edit your listing anytime, or
-          <a href="/submit.php" style="color:#1D4ED8;font-weight:800;display:inline-block;margin-top:0.25rem;text-decoration:underline;">proceed directly to the listing submission form &rarr;</a>
+          <a href="/submit.php" style="color:#067A3D;font-weight:800;display:inline-block;margin-top:0.25rem;text-decoration:underline;">proceed directly to the listing submission form &rarr;</a>
         </div>
       <?php endif; ?>
 
       <div id="owner-signin-guide" style="margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid #E5E7EB;">
-        <h3 style="margin:0 0 0.5rem 0;font-size:0.92rem;color:#1D4ED8;">🔑 How Owner Sign-In &amp; Business Linking Works</h3>
+        <h3 style="margin:0 0 0.5rem 0;font-size:0.92rem;color:#067A3D;">🔑 How Owner Sign-In &amp; Business Linking Works</h3>
         <ol style="margin:0;padding-left:1.2rem;font-size:0.81rem;color:#374151;line-height:1.55;">
           <li style="margin-bottom:0.35rem;"><strong>Sign In with Email &amp; Password:</strong> Enter the email address linked to your listing and your password. Your session stays active for 30 days and can be signed out across all devices anytime.</li>
           <li style="margin-bottom:0.35rem;"><strong>Verified Business Linking:</strong> Your account automatically links to any listing matching your exact verified registration/owner email, or via a single-use Owner Access Invitation Link.</li>
@@ -585,9 +585,9 @@ $bizParamSuffix = $targetBizId > 0 ? ('&biz=' . $targetBizId) : '';
           if (remaining <= 0) {
             clearInterval(interval);
             secondsEl.textContent = '0';
-            timerBadge.style.background = '#EFF6FF';
-            timerBadge.style.borderColor = '#93C5FD';
-            timerBadge.style.color = '#1E40AF';
+            timerBadge.style.background = '#ECFDF3';
+            timerBadge.style.borderColor = '#86EFAC';
+            timerBadge.style.color = '#055A2D';
             timerBadge.textContent = '⏱️ 60s elapsed. Code didn’t arrive or expired? You can request a fresh code below.';
             if (resendLink) {
               resendLink.textContent = '🔄 Resend 6-digit code (Ready)';

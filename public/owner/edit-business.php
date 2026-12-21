@@ -129,7 +129,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <!-- 1-Click Website URL Auto-Fill -->
     <section class="autofill-box">
-      <h2 style="margin:0 0 0.4rem 0;font-size:1rem;color:#1D4ED8;">⚡ Refresh Details from Your Website URL</h2>
+      <h2 style="margin:0 0 0.4rem 0;font-size:1rem;color:#067A3D;">⚡ Refresh Details from Your Website URL</h2>
       <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
         <input type="url" id="owner-autofill-url" class="input-control" style="flex:1;"
           value="<?= htmlspecialchars((string)($biz['website_url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
@@ -295,15 +295,15 @@ $tokens = AntiSpamGate::generateFormTokens();
 
       <!-- Founder / Co-Founder Attribution (Voluntary Alumni Heritage Display #435) -->
       <div style="margin-top:1.1rem;padding:1rem;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;">
-        <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;font-weight:700;color:#1D4ED8;">
-          <input type="checkbox" id="owner_show_founder_publicly" name="show_founder_publicly" value="1" <?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? 'checked' : '' ?> style="margin-top:0.2rem;accent-color:#1D4ED8;" onchange="document.getElementById('owner-founder-fields').style.display = this.checked ? 'block' : 'none';">
+        <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;cursor:pointer;font-weight:700;color:#067A3D;">
+          <input type="checkbox" id="owner_show_founder_publicly" name="show_founder_publicly" value="1" <?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? 'checked' : '' ?> style="margin-top:0.2rem;accent-color:#067A3D;" onchange="document.getElementById('owner-founder-fields').style.display = this.checked ? 'block' : 'none';">
           <span>Show founder attribution publicly on this listing</span>
         </label>
         <p style="font-size:0.77rem;color:#6B7280;margin:0.3rem 0 0.6rem 1.6rem;line-height:1.4;">
           Optional under Kenya DPA 2019 ss. 28 &amp; 29. Unchecking this immediately hides your personal name and graduation year from public directory cards.
         </p>
 
-        <div id="owner-founder-fields" style="<?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? '' : 'display:none;' ?>margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed #93C5FD;">
+        <div id="owner-founder-fields" style="<?= in_array($biz['founder_role'] ?? '', ['founder', 'co_founder'], true) ? '' : 'display:none;' ?>margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed #86EFAC;">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.85rem;">
             <div>
               <label style="font-weight:700;font-size:0.82rem;display:block;margin-bottom:0.25rem;">Founding Role</label>
@@ -342,7 +342,7 @@ $tokens = AntiSpamGate::generateFormTokens();
         <label style="display:flex;align-items:flex-start;gap:0.55rem;font-size:0.84rem;line-height:1.45;cursor:pointer;">
           <input type="checkbox" name="owner_adult_attestation_18" value="1" data-testid="owner-edit-adult-checkbox" required style="margin-top:0.2rem;">
           <span>
-            <strong>Adult-Only (18+) Contact &amp; Photo Confirmation:</strong> I confirm that all updated contact details, social links, and uploaded photographs on this listing belong to or depict consenting adults aged <strong>18 years or older</strong> in accordance with the <a href="/privacy.php" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:600;">Privacy Notice</a>.
+            <strong>Adult-Only (18+) Contact &amp; Photo Confirmation:</strong> I confirm that all updated contact details, social links, and uploaded photographs on this listing belong to or depict consenting adults aged <strong>18 years or older</strong> in accordance with the <a href="/privacy.php" target="_blank" rel="noopener" style="color:#067A3D;font-weight:600;">Privacy Notice</a>.
           </span>
         </label>
       </div>
@@ -474,7 +474,7 @@ $tokens = AntiSpamGate::generateFormTokens();
       if (!url) return;
 
       statusBox.style.display = 'block';
-      statusBox.style.color = '#1D4ED8';
+      statusBox.style.color = '#067A3D';
       statusBox.textContent = 'Extracting metadata from website...';
 
       try {

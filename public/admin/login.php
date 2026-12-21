@@ -89,7 +89,7 @@ $tokens = AntiSpamGate::generateFormTokens();
 
     <?php if ($isAdminLoggedIn): ?>
       <section style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
-        <h2 style="margin-top:0;color:#1D4ED8;font-size:1.15rem;">🔒 Admin Session Active</h2>
+        <h2 style="margin-top:0;color:#067A3D;font-size:1.15rem;">🔒 Admin Session Active</h2>
         <p style="font-size:0.85rem;color:#4B5563;">
           Your administrator session is currently active. Confirm below if you wish to sign out of the Admin Console.
         </p>
@@ -105,7 +105,7 @@ $tokens = AntiSpamGate::generateFormTokens();
     <?php else: ?>
       <form method="POST" action="/admin/login.php" style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($tokens['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-        <h2 style="margin-top:0;color:#1D4ED8;font-size:1.15rem;">🔒 Admin Sign In</h2>
+        <h2 style="margin-top:0;color:#067A3D;font-size:1.15rem;">🔒 Admin Sign In</h2>
         <p style="font-size:0.84rem;color:#4B5563;">
           Pending alumni vetting records are strictly protected prior to their automatic post-review deletion. Enter your Admin Access Token or Password to continue.
         </p>
@@ -120,7 +120,7 @@ $tokens = AntiSpamGate::generateFormTokens();
           </div>
         </div>
         <div style="margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;">
-          <input type="checkbox" id="admin_remember_me" name="remember_me" value="1" data-testid="admin-remember-me-checkbox" style="width:16px;height:16px;accent-color:#1D4ED8;" checked>
+          <input type="checkbox" id="admin_remember_me" name="remember_me" value="1" data-testid="admin-remember-me-checkbox" style="width:16px;height:16px;accent-color:#067A3D;" checked>
           <label for="admin_remember_me" style="font-size:0.85rem;color:#374151;cursor:pointer;user-select:none;">
             Remember me on this machine for 30 days
           </label>

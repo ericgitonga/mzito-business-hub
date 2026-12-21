@@ -1933,8 +1933,8 @@ final class CategoryMatcher
             [
                 'name' => 'Mombasa Road Quantitative & Actuarial Lab',
                 'slug' => 'mombasa-road-quantitative-actuarial-lab',
-                'tagline' => 'Actuarial valuation, pension scheme modeling, and enterprise risk analytics.',
-                'description' => 'Demo BCom Entrepreneurship (Mzito Case Study) analytics and management consulting venture delivering market research, unit-economics modeling, and SME growth strategy.',
+                'tagline' => 'Sustainability & CSV strategy, enterprise risk analytics, and SME supply-chain readiness.',
+                'description' => 'Demo BCom Entrepreneurship (Mzito Case Study) analytics and management consulting venture delivering 17 SDGs alignment, Creating Shared Value (CSV) advisory, supply-chain sustainability readiness, and SME growth strategy.',
                 'school_badge' => 'BCOM-Y4',
                 'cat' => $findCat('Management Consulting'),
                 'service_mode' => 'online',
@@ -1957,8 +1957,8 @@ final class CategoryMatcher
                 'operating_hours_json' => $standardHours,
                 'phone_primary' => '+254700000106',
                 'whatsapp_number' => '+254700000106',
-                'email_public' => 'desk@simsactuarial-demo.example',
-                'website_url' => 'https://simsactuarial-demo.example',
+                'email_public' => 'desk@quantlab-demo.example',
+                'website_url' => 'https://quantlab-demo.example',
             ],
         ];
 

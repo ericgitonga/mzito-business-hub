@@ -132,7 +132,7 @@ $dailyRows = $dailyStmt->fetchAll();
   <main style="max-width:1320px;margin:1.75rem auto;padding:0 1.25rem;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
       <div>
-        <strong style="color:#1D4ED8;font-size:1rem;">📊 Reporting Window: Last <?= $days ?> Days</strong>
+        <strong style="color:#067A3D;font-size:1rem;">📊 Reporting Window: Last <?= $days ?> Days</strong>
         <span style="font-size:0.82rem;color:#6B7280;margin-left:0.5rem;">(Zero tracking for visitors who selected "Allow only Essential" or have not consented)</span>
       </div>
       <div style="display:flex;gap:0.45rem;">
@@ -148,9 +148,9 @@ $dailyRows = $dailyStmt->fetchAll();
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:2rem;">
       <?php
       $cards = [
-          ['Consented Page Views', (int)($kpis['page_views'] ?? 0), '#1D4ED8'],
-          ['Unique Consented Visitors', (int)($kpis['unique_visitors'] ?? 0), '#1D4ED8'],
-          ['Business Profile Opens', (int)($kpis['profile_opens'] ?? 0), '#1D4ED8'],
+          ['Consented Page Views', (int)($kpis['page_views'] ?? 0), '#067A3D'],
+          ['Unique Consented Visitors', (int)($kpis['unique_visitors'] ?? 0), '#067A3D'],
+          ['Business Profile Opens', (int)($kpis['profile_opens'] ?? 0), '#067A3D'],
           ['Directions Requested', (int)($kpis['route_requests'] ?? 0), '#B45309'],
           ['Searches Performed', (int)($kpis['searches'] ?? 0), '#6D28D9'],
           ['Outbound Business Clicks', $totalOutboundClicks, '#047857'],
@@ -165,7 +165,7 @@ $dailyRows = $dailyStmt->fetchAll();
 
     <!-- Per-Business Engagement Leaderboard -->
     <section style="margin-bottom:2.25rem;">
-      <h2 style="color:#1D4ED8;margin:0 0 0.75rem 0;font-size:1.15rem;">1. Business Engagement &amp; Outbound Leads Leaderboard</h2>
+      <h2 style="color:#067A3D;margin:0 0 0.75rem 0;font-size:1.15rem;">1. Business Engagement &amp; Outbound Leads Leaderboard</h2>
       <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
           <thead>
@@ -185,7 +185,7 @@ $dailyRows = $dailyStmt->fetchAll();
           <tbody>
             <?php foreach ($bizStats as $bs): ?>
               <tr style="border-bottom:1px solid #F3F4F6;">
-                <td style="padding:0.7rem 1rem;font-weight:800;color:#1D4ED8;">#<?= (int)$bs['business_number'] ?></td>
+                <td style="padding:0.7rem 1rem;font-weight:800;color:#067A3D;">#<?= (int)$bs['business_number'] ?></td>
                 <td style="padding:0.7rem 1rem;font-weight:700;"><?= htmlspecialchars((string)$bs['name'], ENT_QUOTES, 'UTF-8') ?></td>
                 <td style="padding:0.7rem 1rem;"><?= htmlspecialchars((string)$bs['school_badge'], ENT_QUOTES, 'UTF-8') ?></td>
                 <td style="padding:0.7rem 1rem;text-align:right;"><?= (int)$bs['profile_opens'] ?></td>
@@ -194,7 +194,7 @@ $dailyRows = $dailyStmt->fetchAll();
                 <td style="padding:0.7rem 1rem;text-align:right;"><?= (int)$bs['whatsapp_clicks'] ?></td>
                 <td style="padding:0.7rem 1rem;text-align:right;"><?= (int)$bs['call_clicks'] + (int)$bs['email_clicks'] ?></td>
                 <td style="padding:0.7rem 1rem;text-align:right;font-weight:700;color:#065F46;"><?= (int)$bs['booking_clicks'] ?></td>
-                <td style="padding:0.7rem 1rem;text-align:right;font-weight:800;color:#1D4ED8;"><?= (int)$bs['total_clicks'] ?></td>
+                <td style="padding:0.7rem 1rem;text-align:right;font-weight:800;color:#067A3D;"><?= (int)$bs['total_clicks'] ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -205,7 +205,7 @@ $dailyRows = $dailyStmt->fetchAll();
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:1.5rem;">
       <!-- Top Search Queries & Filters -->
       <section>
-        <h2 style="color:#1D4ED8;margin:0 0 0.75rem 0;font-size:1.1rem;">2. Top Searches &amp; Active Filters</h2>
+        <h2 style="color:#067A3D;margin:0 0 0.75rem 0;font-size:1.1rem;">2. Top Searches &amp; Active Filters</h2>
         <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1rem;">
           <?php if (empty($topSearches)): ?>
             <p style="margin:0;color:#6B7280;font-size:0.86rem;">No consented search/filter events recorded in this period yet.</p>
@@ -225,7 +225,7 @@ $dailyRows = $dailyStmt->fetchAll();
 
       <!-- 14-Day Daily Activity -->
       <section>
-        <h2 style="color:#1D4ED8;margin:0 0 0.75rem 0;font-size:1.1rem;">3. Daily Consented Activity (Last 14 Days)</h2>
+        <h2 style="color:#067A3D;margin:0 0 0.75rem 0;font-size:1.1rem;">3. Daily Consented Activity (Last 14 Days)</h2>
         <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1rem;">
           <?php if (empty($dailyRows)): ?>
             <p style="margin:0;color:#6B7280;font-size:0.86rem;">No consented daily page views recorded yet.</p>

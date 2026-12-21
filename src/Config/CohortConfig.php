@@ -28,6 +28,15 @@ final class CohortConfig
     public const FUTURE_YEAR_HORIZON = 6;
     public const DEFAULT_SCHOOL = 'MZITO';
     public const SITE_DESCRIPTION = 'Businesses owned by BCom Entrepreneurship students affiliated with the Mzito Case Study.';
+    public const CASE_STUDY_TITLE = "JM's SME and JW's company embark on a global Sustainability journey with Mzito";
+
+    /** @var list<string> */
+    public const CASE_STUDY_THEMES = [
+        'Sustainability',
+        '17 Sustainable Development Goals (SDGs)',
+        'Creating Shared Value (CSV)',
+        'Supply Chain & SME Capacity Building',
+    ];
 
     /** @var array<string, string> */
     public const SCHOOLS = [
